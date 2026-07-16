@@ -1,0 +1,157 @@
+"Explicit is better than implicit" - Zen Principle
+Python List does not support SUBTRACTION - Operator. SO, NUMPY comes into the Picture to support. 
+
+import this / arbiratry 
+
+random.seed(42)  # traditionally 42 value for Seed Random Constant 
+
+NameError is about the existence of a name, while TypeError is about the compatibility of types in an operation.
+Lists are containers, not functions - use [] for indexing, not ()
+	Functions DO things (actions)
+	Lists HOLD things (data)
+Methods of objects are callable, but the objects themselves may not be
+	Think of an object as a toolbox, and methods as the tools inside:
+	Objects (like lists, strings, dictionaries) are usually data containers - you access their contents
+	Special Case: Making Objects Callable
+	You CAN make objects callable by defining a __call__ method:
+
+No, you cannot subtract LIST directly in Python! So, Numpy library is required to subtract LIST data. 
+
+import math # this is better 
+from math import * # this is confusing in long code 
+
+# Check if something is callable (function)
+print(callable(time.time))      # True - it's a function
+print(callable(time.timezone))  # False - it's not callable
+
+# Get detailed help
+help(time.time)     # Shows it's a function with parameters
+help(time.timezone) # Shows it's a data descriptor/attribute
+
+# See everything available in time module
+print(dir(time))
+
+# Look for patterns:
+# - Names without __prefix__ are what you'll use
+# - Functions usually don't start with capital letters
+# - Constants (attributes) often are UPPERCASE or Capitalized
+
+print(type(time.time))      # <class 'builtin_function_or_method'>
+print(type(time.timezone))  # <class 'int'>
+
+Class
+
+Class variable = global variable
+self = Object instance represent
+
+The variables created in __init__() with self. CAN be accessed by all other methods in the same class. 
+
+Any method can access the SELF keyword, represented variables since it belongs to Object. 
+
+Variables declared in other methods are LOCAL to that method only and CANNOT be accessed by other methods unless you store them with self..
+
+Python functions can return multiple values, but __str__() has a specific restriction.
+
+	This restriction exists because __str__() has a specific job: to provide a clean, human-readable string representation of your object, not to return data for processing!
+
+	There's no technical restriction stopping you from using the same format in both __str__() and __repr__(). The difference is mainly about convention and intent, not syntax. 
+	  Scenario 1: User-Friendly vs Developer-Friendly
+
+	Numpy 
+		(str(n5), repr(n5)) shows the data output COMMA ,  difference for List and NP Array. 
+
+Option 1: Use a for loop (if you know how many iterations)
+Option 2: Use a while loop (if condition-based)
+
+
+The reason to use empty over zeros (or something similar) is speed - just make sure to fill every element afterwards!
+
+Simple Analogy = Think of a student in a school:
+
+	# ATTRIBUTE approach (direct):
+	student.name  # "What's YOUR name?"
+
+	# FUNCTION approach (through system):
+	school.get_name(student)  # "Tell me name OF THIS student"
+
+
+Python TRY CATCH 
+
+	try:
+	    a = input("Enter")
+	    b = input("enter")
+	    c= int(a)/int(b)
+	    l = []
+	    for i in range(5):
+	        l.append(i)
+	        print(l)
+
+	    print(f"List values {l[4]}")
+	except ZeroDivisionError as z:
+	    print(f"Input NUmverator is Zero, Kindly enter correct values {z}")
+
+	except IndexError as i:
+	    print(f"give correct index {i}")
+
+	except ValueError as v: 
+	    print(f"enter correct value>> {v} >> {type(v)}")
+
+	except TypeError as t:
+	    print(f"Values are not TYPES SUpported here. {t} >> {type(t)}")
+	except Exception as e:
+	    print(f"the exception occured {e} with its corresponding type {type.__name__}")
+	else:
+	    print("ELSE block, exception DID NOT occur")
+
+	finally:
+	    print("INside the FILE Closing Final Check-out")
+
+Comprehension: 
+	Iteration is happening for CONSTANT 
+		l = ["a", "b", "c"]
+		d = ["a" for x in l]  # Constant "a", variable x
+		# Result: ['a', 'a', 'a']
+
+	# Conditional expression: Different output based on condition
+		["Even" if x % 2 == 0 else "Odd" for x in range(5)]
+		[x for x in range(10) if x > 5]  # [6, 7, 8, 9]
+
+	# If you want assignment in condition, use := (walrus operator Python 3.8+):
+	[x for x in l if (y := x) > 0]  # Valid but weird
+
+
+
+# Call immediately with parentheses
+result = (lambda x, y: x * y)(4, 5)
+print(result)  # 20
+
+Data clean
+
+Remove duplicate 
+Remove columns 
+Remove string (Strip Values) >> Special characters.
+
+init file 
+
+	Setup initial Scripts Loaded for larger libaries. 
+	By default functions/ Variable available. 
+	Use Relative imports (. current ..parent)
+
+df["now"] = df["now"]
+series, dataframe 
+
+module / Package 
+
+
+Code Structure: 
+
+file name = lower case(with underscore)
+class Name = Pascal Case ( with Capital Word)
+
+import strcture: 
+
+3rd party import
+Builtins import 
+local project imports 
+
+
