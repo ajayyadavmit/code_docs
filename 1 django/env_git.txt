@@ -1,0 +1,140 @@
+
+$ pip3 list > requirements.txt  # this includes header file format 
+
+$ pip3 freeze > requirements.txt   # this is UNHEADER File Format. 
+
+$ pip3 install <package_name>
+
+$ pip3 uninstall <package_name>
+
+Wheels & setuptools 
+
+	PyPI - Python Package Index (PyPI)
+	A wheel file is a pre-compiled package that includes all the necessary files for installation, making it easier and quicker to install the package, especially in environments where building from source is challenging or time-consuming.
+
+command-line interfaces (CLI), single (-) and double (--) dashes 
+
+	Single Dash (-):    - Typically used to specify short options or flags. For example, in many CLI tools, you might see options like -v for verbose output or -h for help.    - Single dash options are usually single-character options and are commonly used for quick toggles or settings.
+	$ python -v 
+
+	Double Dash (--):    - Used to specify longer, more descriptive options or flags. These are often full words or phrases that provide more context.    - Double dash options are more readable and easier to understand at a glance compared to single dash options.
+	$ python --version 
+
+
+
+Virtual environment 
+
+$ python3 -m venv venv # Module name run scripts for Virutal Environments .. 
+
+$ source venv/bin/activate   # Activates the Virtual Environment for Python .. 
+
+$ deactivate 
+
+Verify Remote Branch to LOCAL System 
+	# Fetch the latest changes from the remote repository
+	$ git fetch origin
+
+	# Check out the remote branch and create a local branch tracking it
+	$ git checkout -b development origin/development
+
+	# Or, if using Git 2.23+, you can use the switch command
+	# git switch -t development origin/development
+
+$ git branch -vv      # Can verify the Branchg data Points COrrectly 
+
+GIT COmmands 
+	$ git init // Initiaized GIT Repo . It shows Untracked, Added, Tracked Files. 
+
+Clone a GIt Repo to Desktop 
+	>> Now you add a project to track 
+	$ git clone <HTTP_URL>
+
+	$ git add . 
+	$ git commit -m "Add Message "
+	$ git branch  // Shows Branch Names 
+	$ git checkout <Brach_name> // Checkout Branch Names in Git 
+	$ git pull 
+	$ git log 
+	$ git status 
+
+
+Local Project to Git Repo 
+
+	$ git remote add origin <remote_repository_url>
+	$ git push -u origin <your_branch_name>     // List the Branch Name in Git 
+
+	$ git branch -r //Remote branch 
+
+	$ git push -u origin <develop_branch_name>   // Creates a New Branch in Origin
+
+	$ git branch -d <branch_name> //Deletes the branch at local 
+
+	$ git push origin --delete branch_name // Deletes Remote branch
+
+
+
+	$ touch .gitignore  // Creates a GIT IGNORE File 
+	// You can add a list of files TYPES to be ignored 
+
+	$ git show [commit]
+
+	$ git diff [first-branch]...[second-branch]
+	Shows content differences between two branches
+
+
+	$ git --version
+
+	Set COnfig Values 
+
+	$ git config --global user.name "ajay"
+
+	$ git config --global user.email "ajayyad@gmail.com"
+
+
+	$ git config --list   // List all Values of SET Configuration GIT 
+
+	$ git show HEAD --oneline  //shows the HEAD POINTER in the GIT 
+
+
+GIT HEAD 
+
+	HEAD" is a reference to the latest commit in the current branch. It is essentially a pointer that points to the tip of the branch you are currently on.  
+
+
+	** by DEFault to the BRANCH Name , The HEAD is always ATTACHED stage ** 
+
+	Head -- Attached HEAD ( Default to branch )   
+	Head -- Dettached HEAD ( when checkout with specific SHA Commit HASH Key) 
+
+
+Detached HEAD State:
+	If you check out a specific commit (using a commit hash), HEAD will be in a detached state.
+
+	$ git checkout <commit-hash>
+
+
+DIFF command to Compare 
+
+	$ git diff branch1..branch2  <Comparison of 2 branches in GIT >
+
+	git diff --stat branch1..branch2  < This Shows the STATISTICS of the Branch Compare >
+
+
+DELTA Objects Git 
+	In Git, an "enumerating counting delta object" typically refers to one of the types of objects that can be created during the process of storing and compressing data in a Git repository. 
+
+
+IGNORE Git Files 
+	# Ignore specific files
+	filename.txt
+	directory/
+
+	# Ignore all files with a certain extension
+	*.log
+
+	# Ignore all files in a specific directory
+	directory/*
+
+	# Ignore files with a specific name in any directory
+	**/filename.txt
+

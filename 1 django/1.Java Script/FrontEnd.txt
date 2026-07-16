@@ -1,0 +1,137 @@
+HABITS of Viewing 
+  View Page source Code ( this helps to know the external library , jquery, xhp etc..)
+  NEtwork Call tab ( Ajax or Full page Load )
+  Network Status types ( 2, 3, 4,5)
+  Network Call Data JSON Response 
+
+
+CSS BOX MOdel is requird.  Margin , Padding, Border, Contents. 
+  (except for Span Tags )
+
+Bootstrap 
+
+.container
+.container-fluid
+.row
+.col 
+
+breakpoint: sm, md, lg, xl, xxl, 
+  col-sm-3  col-sm-4 col-md-6 
+
+ROW-COL-N  in a ROW Value Class 
+  Use the responsive .row-cols-* classes to quickly set the number of columns that best render your content and layout. 
+  <div class="row row-col-3 row-col-xl-6">
+
+Gutter Class applies spacing on the ROW and COLUMN Level  gx-5  gy-5 gx = Padding , gy = Margin Space
+  whereas Spacing class Margin Padding ms me mt mb ps pe pt pb applies  on the Specific ELEMENT 
+
+Front End 
+
+anchor tag  # section to specifiy section in Page.. 
+  ## >> id tag 
+
+  1. Font awesome 
+  2. css ( Bootstrap )
+  			Bootstrap TABLE / FORMS / BUTTONS code ... 
+  3. JS ( Bootstrap )
+  4. Google Fonts 
+
+Font Awesome & Google Font works on the CSS CLASS attbutes. So you can apply the DIV section and apply the CSS attrivutes to PResent informations.. 
+
+  Hierarchy of CSS LINK Tags.. from top to Bottom It OVERLAPPS the Previous defined CSS functions there... 
+
+
+  Different Sections.. 
+
+  Apply Google Fonts 
+  with different sizes.. & Shapes in the Project.. 
+
+
+Icon 
+	benefit of icon is it works as text Field Attributes. 
+	So all the Text Font , color attributes can be applied to ICON. 
+
+	: hover
+
+	    .training{
+      font-size: 140px;
+      color: red;
+    }
+
+    .training:hover{
+      font-size: 140px;
+      color: green;
+    }
+
+
+
+Buttons Class
+  .btn .btn-danger .btn-sm  .btn-lg 
+
+Background Color & Gradients 
+  .bg-info  .bg-primary  .bg-danger bg-gradient 
+  with .container-fluid ( it covers the full areas of browser windows )
+
+Border class
+  .border (having border display defualt size ) .border-primary .border-3 (size of border)
+
+  Radius 
+    .rounded-circle  .rounded-pill  (button effect )
+
+Text 
+  .text-success  .text-danger  .text-warning
+  .text-white    .text-dark  .text-danger
+  .text-uppercase .text-lowercase  .text-capitalize 
+  .text-center  .text-start  .text-end
+  .fs-1  .fs-4  .fs-6 
+
+
+Typography 
+  .h1 ( p Tag for Paragraph)
+  .h6 (p Tag for paragraph)
+
+  .display-1 (Looks Different)
+  .display-5 (Looks Different 1 to 7 types)
+
+
+Hiding 
+  .d-none ( hides on all device )
+  .d-md-block ( hides only on medium devices)
+
+Image 
+  .img-fluid  ( responsive Images)
+  .img-thumbnail
+
+Spacing 
+  margin (.m)  padding(.p)
+  .mt-5 ms-5 .ps-5 ( start s, end e, top t, bottom b pixel 5)
+
+  {property}{sides}-{size} for xs and {property}{sides}-{breakpoint}-{size} for sm, md, lg, xl, and xxl.
+
+
+.col{
+  min-width: 250px;
+}  
+
+Table 
+  .table .table-bordered .table-striped  .table-danger .table-hover 
+
+
+Card ( Text + Image )
+  title
+  subtitle
+  .body
+  Card Groups
+
+
+Carousel ( Build with JS, CSS, Animation, Slide SHOWS )
+  .carousel slide .carousel-fade
+  .carousel-inner-active 
+
+NavBar
+
+
+Forms
+
+h-50 ( height 50%)
+w-100 (width 100% )

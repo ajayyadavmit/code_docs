@@ -1,0 +1,40 @@
+Form view 
+ 	FormView is designed to handle a single form, 
+
+django.views.generic.edit.FormView
+
+	A view that display a form. On error,shows the validation error, and on success redirects to a new url. 
+
+	INherits several others Generic Views 
+
+Attributes
+
+	INitial - for initial prefill data on form 
+	form_class - to instantiate form 
+	success_url - to redirect to url onform success 
+
+
+Method 
+
+	get_initial()
+	get_form_class()
+	get_form_kwargs()
+
+
+class TeacherFormView(FormView):
+    template_name = "school/teacher_form.html"
+    form_class = TeacherRegistration
+    success_url = "/teacherthankyou/"
+
+    def form_valid(self, form: Any) :
+        print("Form is VALID")
+        print(form.cleaned_data['name'], form.cleaned_data['salary'])
+        name = form.cleaned_data['name']
+        salary = form.cleaned_data['salary']
+        experience = form.cleaned_data['experience']
+        tm = TeacherModel(name=name, salary= salary, experience=experience)
+        tm.save()
+        # return HttpResponse("Form MSG SENT")
+        return HttpResponseRedirect("/teacherthankyou/")
+
+

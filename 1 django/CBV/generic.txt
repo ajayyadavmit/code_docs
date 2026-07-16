@@ -1,0 +1,106 @@
+Generic Class Base VIEW 
+	Generic Views are to handle the Common Task. 
+
+	Generic Views handle the QuerySet objects problems. 
+
+	DisplayView - ListView, DetailView
+
+	EditingView - FormView, CreateView, UpdateView, DeleteView
+
+	DateView - ArchiveIndexView, YearArchiveView, MonthArchiveView, DateDetailView 
+
+Generic Views Common 
+	ListView: Displays a list of objects.
+	DetailView: Displays a single object.
+	CreateView: Handles the creation of a new object.
+	UpdateView: Handles updating an existing object.
+	DeleteView: Handles the deletion of an object.
+
+
+Mixins in Django 
+	>> Add Behaviours Functionality to Views 
+	LoginRequiredMixin: Ensures that a user is authenticated before accessing a view.
+	PermissionRequiredMixin: Checks that a user has a specific permission before accessing a view.
+	ContextMixin: Adds extra context data to the template context.
+	MultipleObjectMixin: Provides common functionality for views that display multiple objects.
+
+
+from from django.contrib.auth
+	>> This gives the list of URL for Login, Logout, Password Change etc.. 
+	>> all the Views Class are defined here. 
+
+
+from django.views.generic.list.ListView
+	 django.views.generic.detail.DetailView
+	 django.views.generic.list.MultipleObjectMixin
+
+LISTVIEW 
+
+	 Attribute 
+		 model 
+		 queryset 
+		 order
+		 pagination
+
+
+	 Method 
+		 get_queryset()
+		 get_ordering()
+		 paginate_queryset(queryset,page_size)
+		 get_context_data()
+
+
+
+Views.py 
+
+	from django.views.generic.list import ListView
+	from .models import Teacher
+
+	class TeacherList(ListView):
+	    model = Teacher
+	    ordering =['-salary', '-name']
+	    template_name = 'school/teacher_list.html'
+	    context_object_name = 'teacher_list'
+
+	    def get_queryset(self) -> QuerySet[Any]:
+	        return Teacher.objects.filter(name="ajay")
+	    
+	    def get_context_data(self, *args,  **kwargs: Any) -> dict[str, Any]:
+	        context = super().get_context_data(*args, **kwargs)
+	        context['value']= Teacher.objects.all()
+	        return context 
+	    def get_template_names(self) -> list[str]:
+	        print(self.request.user)
+	        if self.request.COOKIES['user']=="ajay":
+	            template_name = "school/ajay.html"
+	        elif self.request.user.is_superuser:
+	            template_name="school/superuser.html"
+	        elif self.request.user.is_staff:
+	            template_name ="school/staff.html"
+	        else:
+	            template_name = self.template_name
+	        return [template_name]
+
+
+
+Detail View >> Gives Detail of One Object Value 
+
+Views.py 
+
+	from django.views.generic.detail import DetailView
+
+	class Teacherdetailview(DetailView):
+	    model = Teacher
+
+urls.py
+
+	urlpatterns = [
+	        path('teacher/',TeacherList.as_view(), name='teacher'),
+	        path('teacher/<int:pk>/',Teacherdetailview.as_view(), name='teacherdetail'),
+
+	]
+
+
+
+
+

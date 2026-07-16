@@ -1,0 +1,50 @@
+
+Function Based View 
+
+	from django.core.paginator import Paginator
+
+	def postdata(request):
+	  p = Post.objects.all()
+	  paginator = Paginator(p,3)
+	  page_number = request.GET.get('page')
+	  page_obj = paginator.get_page(page_number)
+	  print(page_obj.has_previous)
+	  print(page_obj.has_next)
+	  return render(request, "home.html", {'data': page_obj})
+
+
+Class Based View CBV
+
+	from django.http import HttpResponse, Http404
+	class PageData(ListView):
+	    model = Post
+	    template_name = "blog/home.html"
+	    ordering = ['id']
+	    paginate_by = 5
+	    paginate_orphans = 2
+
+	    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+	        try:
+	          return super().get_context_data(**kwargs)
+	        except Http404:
+	            self.kwargs['page']=1
+	            # return HttpResponse("NO Page there")
+	            return super().get_context_data(**kwargs)
+
+
+
+HTML: 
+  {{page_obj.number}}
+{% if page_obj.has_next %}
+<a href="?page={{page_obj.next_page_number}}">Next </a>
+{% endif %}
+
+
+          {% for num in page_obj.paginator.page_range %}
+              {% if page_obj.number == num %}
+                  <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+              {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                  <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+              {% endif %}
+          {% endfor %}
+          

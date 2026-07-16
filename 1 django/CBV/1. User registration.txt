@@ -1,0 +1,118 @@
+User class has all details about the users .. 
+
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm
+
+
+Views.py 
+		def Sign_up(request):
+		    if request.method == "POST":
+		        form = UserCreationForm(request.POST)
+		        if form.is_valid():
+		            form.save()
+		            messages.add_message(request, messages.INFO,
+		                                 "information messages here")
+		    else:
+		        form = UserCreationForm()
+		    return render(request, "signup.html", {'form': form})
+
+
+User Model Gives you several fiedls like Email , username etc... 
+
+
+Forms.py 
+		from django.contrib.auth.models import User
+
+		from django.contrib.auth.forms import UserCreationForm
+
+		class SignupForm(UserCreationForm):
+		  class Meta: 
+		    model = User
+		    # fields = "__all__"
+		    fields = ['username','first_name','last_name','email']
+
+
+Views.pY
+
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth import authenticate
+from django.contrib.auth import login, logout
+	Logout ( Session CLosed )
+
+	def user_login(request):
+	    if request.method == "POST":
+	        form = AuthenticationForm(request= request, data =request.POST)
+	        if form.is_valid():
+	            uname = form.cleaned_data["username"]
+	            pw = form.cleaned_data["password"]
+	            user = authenticate(username = uname, password = pw)
+	            if user is not None:
+	                login(request, user)
+	                messages.add_message(request, messages.INFO,
+	                                 "Login success")
+	                return redirect('profile')
+
+	    else:
+	        form = AuthenticationForm()
+	    return render(request, "login.html",{'form': form})
+
+	def user_logout(request):
+	    logout(request)
+	    # return redirect('user_login')
+	    return HttpResponseRedirect('/login/')
+
+
+Views.PY ( Can'T access any New Page without AUTHENTICATIONS )
+	request.user.is_authenticated
+	
+		def profile(request):
+		    print(request.user, request.META)
+		    if request.user.is_authenticated:
+		      return render(request, "profile.html",{'user': request.user})
+		    else:
+		        return HttpResponseRedirect('/login/')
+
+
+Permission Attributes in the Django Template Display 
+
+	  {{perms}}
+
+
+User Account Login by EMAIL_ID 
+
+
+Views.py
+	Class Based Views ( loginView)
+	from django.contrib.auth.views import LoginView
+	class CustomLoginView(LoginView):
+	    template_name = 'login.html'
+
+User Type's models.py
+
+	AbstractUser, AbstractBaseUser, User
+	User: The default user model with built-in fields and methods.
+	AbstractUser: An abstract base class to extend the default user model with custom fields.
+	AbstractBaseUser: A minimal base class to create a completely custom user model from scratch.
+	PermissionsMixin: An abstract class to add permissions support to custom user models.
+
+
+	class CustomUser(AbstractUser):
+	    email = models.EmailField(unique=True)
+
+	    USERNAME_FIELD = 'email'
+	    REQUIRED_FIELDS = ['username']
+
+
+	AbstractUser:
+
+		This model provides a full implementation of a user model with commonly used fields such as username, email, first name, last name, etc.
+		It's suitable for most projects where the default fields provided by Django are sufficient.
+		By extending AbstractUser, you inherit all the fields and methods of the default user model, which can save time and effort.
+
+	AbstractBaseUser:
+
+		This model is a more low-level abstraction that requires you to define all user fields and methods from scratch.
+		It provides greater flexibility to define a custom user model with only the fields and functionalities you need, which can be beneficial for projects with specific requirements.
+		You need to define both the authentication method (usually email) and the required fields, which can be more work compared to extending AbstractUser.
+
+

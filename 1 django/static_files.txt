@@ -1,0 +1,38 @@
+
+static files Configurations .. 
+
+You can see only when ... 
+
+Settings.py
+
+    DEBUG = False
+    ALLOWED_HOSTS = ['127.0.0.1']
+
+
+    STATIC_URL = '/static/'
+
+    STATIC_DIR = os.path.join(BASE_DIR, "static")
+
+
+    STATICFILES_DIRS = [STATIC_DIR,]      # List the Directory for the static files collection command through django 
+
+    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')  # from Collect static commnds all files will be placed here... 
+
+
+
+    Now you can get the CSS collection for the Static Files in login Addmin pages.. 
+
+    // you can check the admin Panel of the Web Pages.. All since Static files are not Collected here... 
+
+
+
+Settings.py Local Time Zone Change 
+
+    TIME_ZONE = 'Asia/Kolkata'
+    USE_TZ = False 
+
+
+
+
+
+

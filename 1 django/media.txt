@@ -1,0 +1,43 @@
+MEDIA_ROOT = BASE_DIR/"MEDIA FILES"     (FIles uploaded to this Path)
+
+MEDIA_URL = "/media/"   ( for url anonymosied users )
+
+
+urls.py
+
+		from django.conf import settings
+		from django.conf.urls.static import static 
+
+		urlpatterns = [
+		    path('admin/', admin.site.urls),
+		    
+		]+ static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
+
+
+HTML FILE .URL 
+		 <div class="row">
+		      {% for pic in image %}
+		      <div class="col-md-6 col-xl-3">
+		        <img src="{{pic.upload.url}}" alt="No Image" class="img-fluid" height="300px" width="300">
+		      </div>
+		      {% endfor %}
+
+		    </div>
+
+
+       
+view Filesz 
+
+		from django.core.validators import FileExtensionValidator
+
+		# Create your models here.
+
+		ext_validator = FileExtensionValidator(['pdf','txt','png'])
+
+		class Image(models.Model):
+		  name = models.CharField(max_length=22)
+		  upload = models.ImageField(upload_to="media/")
+		  pic = models.FileField(upload_to="media/file", validators=[ext_validator])
+
+
+

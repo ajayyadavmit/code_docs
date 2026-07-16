@@ -1,0 +1,40 @@
+from django.contrib.auth.decorators import login_required
+
+# Now you Can't access the profile Page.
+from django.contrib.admin.views.decorators import staff_member_required
+
+
+# Create your views here.
+@login_required
+def profile(request):
+  return render(request, "registration/profile.html")
+
+@staff_member_required
+def about(request):
+  return render(request, "about.html")
+
+
+Decorator's Simplies the Login and Several Page Access Level in Applications.. 
+
+from django.contrib.auth.decorators import login_required
+from django.contrib.admin.views.decorators import staff_member_required
+
+
+urlpatterns = [
+    path('profile/',login_required(profile), name="profile"),
+    path('about/',about),
+    path('template/',staff_member_required(TemplateView.as_view(template_name ="try.html"))),
+]
+
+
+DISPATCH() Method in Django 
+
+  The dispatch method in Django's class-based views (CBVs) plays a crucial role in handling HTTP requests. It is responsible for determining which HTTP method (GET, POST, PUT, DELETE, etc.) was used in the request and then directing that request to the appropriate handler method (get, post, put, delete, etc.) defined in the view.
+
+  Here’s a detailed explanation of how the dispatch method works and how it can be utilized or overridden:
+
+  How dispatch Works
+  Request Handling: When a request is made to a URL mapped to a class-based view, Django creates an instance of that view and calls its dispatch method.
+  Method Routing: The dispatch method inspects the HTTP method of the request (e.g., GET, POST) and then calls the corresponding method on the view (e.g., get, post).
+  Fallback: If a method handler (e.g., get, post) is not defined in the view, dispatch will raise an HttpResponseNotAllowed error.
+

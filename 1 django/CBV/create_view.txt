@@ -1,0 +1,50 @@
+
+Models.py
+class TeacherModel(models.Model):
+    name = models.CharField(max_length=55)
+    salary = models.IntegerField()
+    experience = models.IntegerField()
+
+    def get_absolute_url(self):
+        return reverse("teacherthankyou")
+    
+
+
+View.py
+from django.views.generic.edit import CreateView
+
+class TeacherCreate(CreateView):
+    model = TeacherModel
+    # success_url = '/teacherthankyou/'
+
+
+URLS.py
+        path('teacherthankyou/',TemplateView.as_view(template_name="school/thanksteacher.html"), name='teacherthankyou'),
+        path('tcreate/',TeacherCreate.as_view(), name="tcreate"),
+
+
+
+
+CreateView simplifies the process of creating and saving model instances.
+FormView provides greater flexibility for handling more complex form submissions and custom processing logic.
+
+CreateView
+CreateView is a subclass of FormView that is designed specifically for creating new instances of a model. It comes with built-in functionality to handle the creation process, including form validation and saving the form data to the database. This makes it very convenient and concise for standard create operations.
+
+Advantages of CreateView:
+
+Built-in model handling: Automatically handles creating and saving model instances.
+Less boilerplate: Requires less code to handle common tasks like form validation and saving data.
+Success URL: Automatically redirects to a success URL upon successful form submission.
+Context data: Provides model-specific context data by default.
+
+FormView
+FormView is a more generic class-based view that handles displaying and processing forms. It does not tie the form to a specific model, giving you more flexibility. You have to explicitly define how the form data should be handled and saved. This can be useful when you need to perform custom actions with the form data that go beyond simple model creation, or when you need to use a form that isn't directly tied to a single model.
+
+Advantages of FormView:
+
+Flexibility: Allows for more complex form processing logic that isn't tied to a single model.
+Custom processing: Useful for forms that require custom actions on submission (e.g., sending an email, processing payments).
+Multiple models: Can handle forms that interact with multiple models or other non-model data.
+
+

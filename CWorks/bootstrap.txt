@@ -1,0 +1,515 @@
+Color Palatte >> Primary ( Dominant) 60% || Supporting 30 %  || Accent 10%
+
+Q. what is LINT in coding ?
+>> Linting is the automated checking of your source code for programmatic and stylistic errors. This is done by using a lint tool (otherwise known as linter). A lint tool is a basic static code analyzer.
+>> Linting highlights syntactical and stylistic problems in your Python source code, which often helps you identify and correct subtle programming errors or unconventional coding practices.
+ A lint tool is a basic static code analyzer
+ 
+id >> identifier by which you can identify the Web Elements by uniquely. 
+
+class >> you can have multiple classe's for the 1 web elements.. So Each classe's have the properties and attributes that 
+you can specify to make the web ELEMENTS make a BETTER way UNIQUE.... 
+
+    <button type="button" class="btn btn-primary">Primary</button>
+
+for example -  in the elements there are 2 class btn  separted by SPACES and another btn- primary it overrides the properties of web element. 
+
+Base 64 for Image: 
+
+        Base64 can be used if you want to embed image in single html file or transfer wither safer side. 
+
+Tag for base64 
+
+        <img src = "data:image/png;base64,VALUES_HERE" > 
+
+
+SCRIPT TAG ::: 
+ <!-- script tag can be written on TOP or DOWN of the body Tag . it depends upon the application developer choices.. 
+    like if you want to show some USABILITY part of the UI Fixes then put the script TAG code at the start of HTML element body 
+so that you can work out with the tags.. For the small things, you can work out with the before body sections .  -->
+
+CLASS >> you can be memeber of any groups like football baskeball volleyball etc.... 
+
+id >> whatsapp viberid specific part... 
+
+Block level button >>> Will take the full width of BLOCK Space.. or any CONTAINER spaces.. Container spaces.. 
+for ex - SIGN UP pages buttons, Log IN button etc... 
+
+color types: 
+
+primary 
+secondary 
+info 
+success
+warning
+danger
+dark
+light
+
+Cards >> to have data & Picturs components 
+
+Carousels >> have the pictures STACKED together. These pictures will be animated with different data types. like corss frade, transitions types.. etc... 
+
+Container >> where it contains OTHERS code data's...  We can build and Put any code INSIDE the Container web elements. 
+
+GRID SYSTEM 
+>> Grid is the BOX layout system.. Contains 12 BOXES in the Grid systems.. 
+
+Grid system has 12 COlumns in 1 Row.. you can specify col-3   / col-8 
+
+Devices Types::
+    Extra small (xs)
+    Small (sm)
+    Medium (md)
+    Large (lg)
+    Extra large (xl)
+    Extra extra large (xxl)
+
+BreakPoints (BP) - BP will specify the layout portion after certain screen sizes. 
+
+extra small xs small sm medium md large lg extra large xl  extra extra large xxl 
+
+class= col-3  3 size  col-sm-3 col-lg-6 col-xl-4 
+Modal Components  >> MOdal  ( It will OPEN in the MODAL system and it CLOSES There X) Modal closes there XX 
+
+you can put elements in the div.CONTAINER class with MARGIN "Y-axis values" 
+    <div class="container my-5">
+
+div >> division part 
+container >> BOX that CONTAINS the DATA's... 
+
+col-3 col-4 sm md xl lg xxl 
+color types >> primary secondary danger wraning info success dark light link 
+
+Remove the SVG image and put with the IMG TaG there IMG there ... 
+
+Go to EXAMPLES of bootstrap SITE ... 
+
+>> Click on EDIT >> copy the HTML CODE and Paste the CODE in CONTAINER section, you will get it .... 
+
+d-flex >> d for display class 
+
+order-md-1  >> Puts the order of Web Elements in the different order types. 
+
+order-md-2 >> Second Order Number for Web Elements 
+
+active >> active TAB indicators 
+
+img-fluid >> fluid class makes the image responsiveness ... 
+
+
+GITHUB Pages >> You can HOST a small website for Showcase to DEPLOYMENTS.... 
+
+
+What is BOX model ? 
+box model of cSS is for the WEB ELEMENTS. it contains 
+-> Contents actual >> Padding >> BOrder >> Margin 
+>> Margin is used to give the GAP between WEB ELEMENTS.. 
+
+what is CONTAINER ?
+>> Container is like a BOUNDARY WALL. inside that Boundary wall, you provide a list of web elements. 
+.container class >> is with specific dimensions 
+.container-fluid class >> is with the viewport of 100% width... 
+
+.container (xtra small devices >> xs is by Default for extra small devices )
+.container-sm (small devices ) 
+.container-md (medium devices )
+.container-lg (large devices )
+.container-xl  (extra large)
+.container-fluid ( for any devices like size's.. )
+
+what is bootstrap GRID feature ?
+>> 12 GRID system layout in the Bootstrap 
+
+to use grid system.. Firs use CONTAINER >> WRAP , then rows >> Then have CLASSES >> then columns to WRAP's DATA's... 
+>> GRID system >>>> CONTAINER  >> ROWS >> COLUMNS ( WRAPS data's )
+
+col-1  col-1 
+col-12
+col-4 col-8 
+.col  .col-sm  .col-md .col-xl 
+
+Viewport in meta tags defines the TAGS for devices.. like taking the FULL WIDTH of devices 100%... 
+
+Class of .container >> contains the width of breakEven Points of screen sizes.. 
+.container-fluid  >> Contains the FULL WIDTH of devices as per Screen Sizes... 
+
+Bootstrap Layout Structure 
+1. Container
+2. Rows 
+3. Columns 
+>> Grid structure of 12-col in the Grid system in BOOTSTRAP .....
+
+<div class="container">
+        demo 
+</div>
+
+<div class="container-fluid">
+    demo
+</div>
+
+Variable types in Bootstrap 
+--bs-- tags  ( var --bs-- tags name )
+
+Display of the valuein the HTML page is thorugh the COL attributes col-4 col-md-6 col-xl-4 PROPERTIES devices....
+
+Container 
+Rows
+COl  class 
+
+OFFSET class >> To positon elements. 
+ORDER class >> Order first / .order-last >> for different breakpoints of screens. 
+
+.order-xl-first  .order-xs-last  >> order of COL in the FIRST and LAST Order's numbers... 
+.order-number .order-1   .order-2 >> bootsrtrap order number for row class  .row .row 
+
+Padding Class .p   >> Padding Class BreakPoints as per Screen Size's  
+padding right .pr-  padding left .pl-   padding top  .pt-     padding bottom  .pb-  
+
+
+BreakPoints as per screen 
+Extra Small 
+Small
+Medium 
+large
+extra large
+extra extra large 
+
+padding .p extra large   .p-xxl-  .p-sm- .pr-xxl-  .pl-xxl-  
+no is from 0 to 5 only...  .p-xxl-1 
+
+
+Bootstrap is the GRID based system . Here there are 12 COLUMN's system GRID.  in which we can PLACE the CONTENTS inside the classes.. 
+
+.col-md-8 
+
+CSS CUSTOM Variables / Styles properties.. 
+
+CSS is not a programmign language. It is jus a style sheet.. 
+
+
+Table Tags 
+<table> 
+<th>  
+<tr>
+<td> 
+</table> 
+
+Semantic Tags of  the Table are 
+>>   <thead> <tr> <td> </thead>
+>>  <tbody> <tr>  <td>  </tbody>
+>> <tfoot> <tr> </tfoot> 
+
+By these Semantics tags you can SEGGREGATE the parts of the web Pages to be Developed there.. 
+
+
+The <thead> tag is used to group header content in an HTML table.
+
+The <thead> element is used in conjunction with the <tbody> and <tfoot> elements to specify each part of a table (header, body, footer).
+
+Browsers can use these elements to enable scrolling of the table body independently of the header and footer. Also, when printing a large table that spans multiple pages, these elements can enable the table header and footer to be printed at the top and bottom of each page.
+
+HTML5 Semantics Tags 
+main >> Section >> article >> aside 
+
+header 
+main 
+footer 
+--------------------------
+<header>
+<nav>
+<main>
+<article>
+<section>
+<article>
+<aside> 
+<footer>
+
+Semantic Tags of the HTML5 .. It will be meaningful of the Semantic tags in the HTML. 
+
+<form action="">
+    <input type="text">
+    <button type="reset" name="resetbutton" onclick="alert('you')">reset</button>
+    <button type="submit" name = "submitbutton" disabled>Submit</button>
+
+</form>
+
+Button types = reset / submit   , properties of button >> disabled, name ( for server values )
+
+Non Semantics Tags
+- DIV ( Division blocks )
+BLOCK Elements >> That elements takes the full space of the width... 
+
+
+Label Usage::  
+- Label is used as of TAGS 
+- Benefit for the ScreenReader . Device automatically detects the Labels and READ OUTS.  
+- Can be benefit for the TICK Options of the user ( TO select RADIO BUTTON in any BLOCK width part)
+
+
+class and ID 
+
+id for individual 
+name attribute for the server purposes
+class is for the GROUPING category... 
+
+<html>
+<head>
+<!-- head tag usually contains the META Data information about the Web Pages. Meta Data is the Data about the data for pages.  -->
+</head>
+
+<body>
+<!-- body tag contains what is DISPLAYED in the web pages section's. i.e. Browser page sections with boDY tag -->
+
+</body>
+</html>
+
+COntainer Tags >>  DIV , H1  
+- Tags those contains others HTML elements inside are container tags. 
+
+Non- Container Tags >> These tags does NOT contains any html elemetns inside. 
+hr 
+
+HTML >> is the SKELETON structure of the web pages.. 
+
+CSS >> is the Styling sheet of the pages.. 
+
+JavaScripts >> is the EMOTION of the pages. How Pages should behave on what commands types.. 
+like Human Emotions of Happy , Sad, Angry.. 
+
+HTML Tags Attributes that defines the properties of the tag elements. 
+
+ol - ordered list 
+ol type - type of ordering no of the list with Number, Roman , Character A,b,C... 
+ul - Unordered List of Data Type 
+
+em - emphasized text 
+del - delete text part of html CROSS WORD 
+
+<code> Tag for the COde insertion in the Pages... 
+<sup> <sub> Superscripts and SUBSCRIPTS in the HTML Pages text document. 
+
+# is ID. if only # used in the <href> tag then the Page will be REFRESHED here... 
+
+<a href="#">go to TOP</a>
+<a href="#one">one section</a>
+<a href="#two">two section</a>
+
+<meta http-equiv="refresh" content="5">
+MEta Tag for the AUTO Refresh of the Pages in the 5 seconds here.. 
+
+Meta Charset 
+<meta charset="ISO-8859-8">
+<meta charset="utf-8">
+
+With the ISO Format of CHARSET, we can NOT use the Nepali language . SInce it confimed with the ENlgish Language only. 
+with UTF-8 CharSET , you can use the several FONTS, Language, Scripts. 
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+MEta TagName , Attribute of View Port is CONTENT. Properties of Content are WIDTH, INITIAL SCALE 
+
+<!DOCTYPE html>
+<!DOCTYPE html> html 5 uses the shorthand notation of Document TYpes in the HTML. 
+
+<html lang="en">
+lang attributes is used by the default by the browser to detect the language of the web page. 
+Default lang is ENGLISH here. en 
+
+iframe tag >> Sub COntainers for the web pages. 
+<a href="http://google.com" target="_blank"> GOOGLE page </a>
+<iframe src="" frameborder="0"></iframe>
+Anchor Tag's for the Reference LINK of web pages there... 
+
+<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+link relation type is ICON ... i.e. FavICON with the HREF tag. image is of icon type. 
+
+Block-level Elements
+
+A block-level element always starts on a new line, and the browsers automatically add some space (a margin) before and after the element.
+
+A block-level element always takes up the full width available (stretches out to the left and right as far as it can).
+
+Two commonly used block elements are: <p> and <div>.
+
+Inline Elements
+
+An inline element does not start on a new line.
+
+An inline element only takes up as much width as necessary.
+
+This is a <span> element inside a paragraph.
+
+<audio controls autoplay src=""></audio>
+
+PRELOAD &  PREFETCH sets the priority of the ASSETS used in the WEB Page. 
+
+<link rel="preload" href="/Users/ajay/Downloads/road.jpg">
+<link rel="prefetch" href="html1.html">
+
+<input type="text" value="455" name="age" placeholder="Please Enter your AGE ?" id= "One">
+label should be tied with the ID Tag ONLY .. Name is used for the SERVER side IDENTIFICATIONS ONLY... 
+
+<label for="77"> Enter your Address</label>
+<input type="text" id="77" name="adds" placeholder="Enter your address HERE" value="GAURINAGAR">
+
+<pre> tag in Html Lets you to write the text wherever you want to display and how... 
+
+<del> tag
+<sup> tag 
+<sub> tag 
+
+Form Tags
+<fieldset>    To Make the BORDER for the FORM 
+<legend>Name Details Form </legend>   this is CAPTION of the FORM 
+
+HTML5 New Property time 
+
+color 
+number
+range
+date
+time 
+datetime-local
+week
+month
+email 
+url
+
+    <a href="mailto:ajayyadav.mit@gmail.com?cc=ajay.aimsa@gmail.com&subject=test here "> Email here</a>
+
+Anchor Tag can be used to create INTERNAL LINKS, EXTERNAL LINKS & mailto links directly.. 
+
+audio tag >> You can hide the AUDIO file tag with CSS Controls style tag.. 
+AUto Play of Audio files is enabled through controls. 
+
+  <audio style="display: none;" controls="controls" autoplay>
+    Your browser does not support the audio element.
+    <source src="https://www.w3resource.com/html-css-exercise/basic/beach.ogg" type="audio/ogg">
+  </audio>
+
+
+
+
+<style>
+.container2{
+    background-color: aqua;
+    width: 50vw;
+    height: 100vh;
+    border: 1px dashed green;
+    margin-top: 15px;
+    margin-bottom: 22px;
+    padding: 13px;
+}
+
+.inner-container{
+    width: 100%;
+    height: 50%;
+    background: goldenrod;
+}
+</style>
+
+100vh === 100%   (vh  >> viewPORT height )
+100vw === 100%  (vw   >> view PORT Width )
+
+container >>> inside container can be mentioned with Relative percentage values.... 
+
+
+Events in the Web Browser : 
+
+ commonly used events supported by modern web browsers:
+
+    Mouse Events:
+        click
+        dblclick
+        mouseover
+        mouseout
+        mousedown
+        mouseup
+        mousemove
+
+Keyboard Events are KeyDown KeyUp KeyPress events in the  
+
+    Keyboard Events:
+        keydown
+        keyup
+        keypress
+
+    Form Events:
+        submit
+        input
+        change
+        focus
+        blur
+
+    Touch Events (for touchscreen devices):
+        touchstart
+        touchend
+        touchmove
+        touchcancel
+
+    Window Events:
+        load
+        resize
+        scroll
+        unload
+
+    Document Events:
+        DOMContentLoaded
+        readystatechange
+
+    Media Events:
+        play
+        pause
+        ended
+        volumechange
+
+    Drag and Drop Events:
+        dragstart
+        dragend
+        dragenter
+        dragleave
+        dragover
+        drop
+
+    Focus Events:
+        focus
+        blur
+
+    Animation Events:
+        animationstart
+        animationend
+        animationiteration
+
+    Transition Events:
+        transitionstart
+        transitionend
+        transitioncancel
+
+Pseudo Element in css with double Colon :: in id property tags 
+Pseudo-elements:
+
+    Denoted by the double colon (::) notation (e.g., ::before, ::after).
+    Used to style specific parts of an element, such as the first line or first letter of a block-level element.
+    They create virtual elements that can be styled independently of the actual document structure.
+    Commonly used pseudo-elements include ::before, ::after, ::first-line, ::first-letter, ::selection, etc.
+    
+#abc::before{
+    content: "new World" ; 
+    background_color : red;
+}
+
+#abc:focus{
+    background_color: green;
+}
+
+Variable Defined in css is with dobule minus sign -- 
+
+pseudo-elements are used to style specific parts of an element. 
+pseudo-classes are used to select elements based on a specific state or relationship to the document tree DOM. 
+
+Pseudo-classes:
+
+    Denoted by a single colon (:) notation (e.g., :hover, :nth-child()).
+    Used to target elements based on a specific state or condition, such as when the element is hovered over or is the nth-child of its parent.
+    They select elements based on their relationship to the document tree or user interaction.
+    Commonly used pseudo-classes include :hover, :active, :visited, :focus, :nth-child(), :first-child, :last-child, etc.

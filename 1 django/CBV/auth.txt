@@ -1,0 +1,67 @@
+Django User Management 
+
+AUTH Class >> Class USER 
+		( only 1 class manages all users with different attributes permissions )
+
+
+is_stafff  >> authorized to ADMIN system 
+
+Permission 
+ 		>> to Models in the Django Created System.. 
+
+
+ 		>> All Models have by DEFUALT 4 Permissions Level Created ... 
+ 			-- ADd 
+ 			-- Change 
+ 			-- Delete
+ 			-- View 
+
+APplication Name || Model Name || Permission Category ( 4) 
+
+	{%   if perms.applicationname.ACTIONNAME_modelNAME % }
+
+	{% if perms.enroll.delete_school %}
+
+
+## Adding Permission of GROUPS to the Objects 
+		group = Group.objects.get(name = "Editor")
+
+		user.groups.add(group)  
+
+SimpleLazyObject is used to lazily load the User object based on the current request. The get_user function is responsible for determining the user associated with the request, and SimpleLazyObject ensures that this determination is deferred until request.user is accessed. This lazy loading mechanism can help optimize performance by avoiding unnecessary database queries or computations until the user object is actually needed.
+
+
+
+
+
+In a Django view function, the request object is an instance of django.http.HttpRequest. Some of the common attributes of the request object include:
+
+request.GET: A dictionary-like object containing all the GET parameters sent with the request.
+request.POST: A dictionary-like object containing all the POST parameters sent with the request.
+request.FILES: A dictionary-like object containing all the files uploaded with the request.
+request.method: A string representing the HTTP method used in the request (e.g., 'GET', 'POST').
+request.path: The full path of the requested resource, excluding the domain name and any GET parameters.
+request.META: A dictionary containing all available HTTP headers sent with the request.
+request.user: The user object associated with the current request, if any. This is populated by Django's authentication middleware.
+request.session: A dictionary-like object representing the session data associated with the current request.
+request.COOKIES: A dictionary-like object containing all cookies sent with the request.
+request.is_ajax(): A method to check if the request was made via AJAX.
+These are just a few examples. The request object provides a wealth of information about the incoming HTTP request, allowing you to access and manipulate various aspects of the request within your Django view functions.
+
+
+
+Time Zone : 
+
+
+TIME_ZONE = 'Asia/Kolkata'
+
+what is meaning of this line 
+USE_TZ = False
+ChatGPT
+The USE_TZ setting in Django's settings.py file determines whether Django should use time zone support or not. When set to True, Django will use time zone-aware datetimes internally, which means it will store and handle datetimes in UTC format and convert them to the current time zone whenever necessary based on the TIME_ZONE setting.
+
+However, when USE_TZ is set to False, Django will use naive datetimes, which don't have any time zone information associated with them. In this case, Django will assume all datetimes are in the time zone specified by the TIME_ZONE setting and won't perform any automatic conversion to or from UTC.
+
+So, setting USE_TZ = False means that you're opting out of Django's time zone support, and Django will treat all datetimes as naive and assume they're in the time zone specified by TIME_ZONE. This might be useful in situations where you have strict control over the time zone of your application and prefer to handle time zone conversions manually.
+
+

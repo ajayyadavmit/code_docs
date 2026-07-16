@@ -1,0 +1,121 @@
+internationalization¶
+	Preparing the software for localization. Usually done by developers.
+localization¶
+	Writing the translations and local formats. Usually done by translators.
+
+
+Template Trans Tag
+	{% trans "Language Translations" %}
+	<p> {% trans "HAPPY" %} </p>
+	>> This will show in the Rosetta Admin Panel in the Real Time after Compile Message in Particular Language && makemessages 
+	>> Real Time Translations Update in Django
+
+Compile and Translate Messages
+
+	django-admin makemessages -l es  # For Spanish, add other languages similarly
+	django-admin compilemessages
+
+	Generation of translation files (.po and .mo files) in Locale Folder Individual for LANGUAGE.
+
+	PO File: Portable Object
+
+		Purpose: PO files are used to store human-readable translations. They contain the original strings and their corresponding translations in different languages.
+		Format: Text-based, making it easy for translators to read and edit.
+
+	MO File: Machine Object
+
+		Purpose: MO files are the binary compiled version of PO files. They are used by the application at runtime to provide translations.
+		Format: Binary, which makes them faster to read by the application but not human-readable.
+
+1. Language Addition in Django 
+
+	Ensure Internationalization Middleware is Enabled
+	Make sure you have the LocaleMiddleware in your MIDDLEWARE settings in settings.py:
+
+	'django.middleware.locale.LocaleMiddleware',  # Ensure this is enabled
+
+2. Define Supported Languages
+	In your settings.py, define the languages your site will support and set the LOCALE_PATHS:
+
+	LANGUAGE_CODE = 'en'
+
+	LANGUAGES = [
+	    ('en', 'English'),
+	    ('es', 'Spanish'),
+	    ('ne', 'Nepali'),
+    	('hi','Hindi'),
+	    # Add other languages here
+	]
+
+	LOCALE_PATHS = [
+	    os.path.join(BASE_DIR, 'locale'),
+	]
+
+3. Add URL Configuration for Language Setting
+	In your urls.py, include the URL configuration for the set_language view:
+
+
+	from django.urls import path, include
+
+	urlpatterns = [
+	    # Your other URLs
+	    path('i18n/', include('django.conf.urls.i18n')),
+	    path('rosetta/', include('rosetta.urls')),
+
+	]
+
+
+4. Create the Language Switcher Form
+
+    {% load i18n %}
+
+
+    <header>
+        <!-- Your site's header content -->
+        <form action="{% url 'set_language' %}" method="post">
+            {% csrf_token %}
+            <input name="next" type="hidden" value="{{ request.path }}" />
+            <select name="language">
+                {% get_current_language as LANGUAGE_CODE %}
+                {% get_available_languages as LANGUAGES %}
+                {% for lang_code, lang_name in LANGUAGES %}
+                <option value="{{ lang_code }}" {% if lang_code == LANGUAGE_CODE %}selected{% endif %}>
+                    {{ lang_name }}
+                </option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="{% trans 'Go' %}" />
+        </form>
+    </header>
+
+
+
+Rosetta 
+
+	Django Rosetta is a web-based interface that makes it easier to manage translations for your Django project.
+	Web-Based Translation Interface:
+	Role-Based Access:
+	Rosetta doesn’t create any tables in your project’s database.
+	It uses the same translation files (.po and .mo files)
+	Rosetta also provides an option to compile the .po files into .mo files, which Django uses at runtime.
+
+	http://127.0.0.1:8000/rosetta/
+
+	Install Apps:  'rosetta'
+
+
+Check Locale Directory Structure for Nepali Language
+
+	Ensure that the directory structure for translations is correct. The structure should look like this:
+
+	your_project/
+	├── locale/
+	│   ├── ne/
+	│   │   └── LC_MESSAGES/
+	│   │       ├── django.po
+	│   │       └── django.mo
+
+
+	django-admin makemessages -l ne
+
+

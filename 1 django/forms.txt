@@ -1,0 +1,133 @@
+Modal Form: 
+	while creting modal if BLANK = FALSE, then required == TRUE on the Front End. 
+
+DISPLAYING FORM 
+
+    {{form}}
+    {{form.as_p}}
+    {{form.as_table}}
+    {{form.as_ul}}
+
+    
+In Django forms, widgets are responsible for rendering the HTML for form fields.
+Widgets also allow customization of the HTML attributes for form fields, making it possible to style them with CSS or control their behavior with JavaScript.
+
+INSTANCE in ModalFORM for the database Update: 
+    form = StudentForm(request.POST, instance=student)
+
+    In Django, the instance parameter is used in forms to specify an existing instance of a model that you want to update.
+        Retrieve the Existing Instance: Get the instance of the model that you want to update from the database.
+        Pass the Instance to the Form: When you create the form, pass the instance as an argument.
+        Save the Form: When the form is submitted, save the form, which will update the existing instance with the new data.
+
+
+from .models import Student
+from django import forms
+from django.core import validators 
+
+class StudentForm(forms.ModelForm):
+    class Meta:
+        model = Student
+        fields = ['name', 'roll']
+        error_messages = {
+            'name': {
+                'required': 'NNNNNN'
+            },
+            'roll': {
+                'required': 'RRRRR'
+            }
+        }
+
+def start_valid(v):
+    if v[0] != 's':
+        raise forms.ValidationError("name should start with S sss ")
+        
+
+class Teacher(forms.Form):
+    name = forms.CharField(max_length=55, min_length=34, strip= False, help_text="Enter FULL NAME HERE", error_messages={'required': 'NO Name'})
+    name = forms.CharField(min_length=5, max_length=55,
+                           error_messages={'required': 'NO Name'})
+    agree = forms.BooleanField(label=" I agree this Conditions",
+                               error_messages={
+                                   'required': "Check this value"
+                               })
+    comment = forms.SlugField()
+    description = forms.CharField(widget=forms.Textarea(
+        attrs={'class': 'bg bg-danger', 'id': 'unique1'}))
+    spouse = forms.CharField(validators=[validators.MaxLengthValidator(5)])
+    adds = forms.CharField(validators=[start_valid])
+
+
+
+
+
+
+Form in the Loop Values 
+	{{form.non_field_errors}}
+	FOR LOOP in form     {% for field in form %}
+	{{field.label_tag}}
+	{{field}}
+	{{field.errors  | striptags }}
+	      {% for error in field.errors %}
+	      <span class="errorlist"> {{error }} </span>
+	      {% endfor %}
+
+
+	
+  <form action="" method="POST" novalidate>
+    {% csrf_token %}
+    {{teacher.non_field_errors}}
+    {% for field in teacher %}
+
+    <div>
+      {{field.label_tag}} {{field}}
+      {% comment %} {{field.errors | striptags}} {% endcomment %}
+      <span class="errorlist"> {{field.errors | striptags }} </span>
+    </div>
+    {% endfor %}
+
+    <input type="submit" value="SUbmit Here">
+  </form>
+
+
+
+Form Loop Error 
+	  <form action="" method="POST" novalidate>
+    {% csrf_token %}
+    {{teacher.non_field_errors}}
+    {% for field in teacher %}
+
+    <div>
+      {{field.label_tag}} {{field}}
+      {% for error in field.errors %}
+      <span class="errorlist"> {{error }} </span>
+      {% endfor %}
+    </div>
+    {% endfor %}
+
+    <input type="submit" value="SUbmit Here">
+  </form>
+
+
+SPAN Tags in HTML 
+
+	In HTML, the <span> tag is a generic inline container used to group and style inline elements. It doesn't have any semantic meaning of its own, unlike other tags like <p> for paragraphs or <div> for divisions.
+
+    Styling: <span> is often used to apply CSS styles to a specific section of text or inline content without affecting the surrounding elements. For example, you can apply a different font color, size, or style to text within a <span>.
+
+
+Q. WHy Django is MVT and not MVC 
+
+    The distinction lies in how Django separates the responsibilities of handling requests, processing data, and rendering output. While MVC combines the presentation logic and user interface in the View, Django’s MTV separates these concerns more distinctly, with Templates handling the presentation and Views handling the control flow.
+
+    MVC (Conceptual)
+
+    Model: Defines the data structure.
+    View: Handles the display logic and the user interface.
+    Controller: Processes user inputs and updates the model.
+
+    MTV (Django)
+
+    Model: Defines the data structure.
+    Template: Defines how data is presented to the user (HTML with DTL).
+    View: Handles the business logic, processes requests, and returns the response (typically involving rendering a template).

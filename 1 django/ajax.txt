@@ -1,0 +1,167 @@
+Ajax works with the XHR object XMLHTTPREquest object. You can see the data in the JSON format. Ajax works on the background. 
+
+Content Types in Ajax
+	In AJAX, the contentType parameter is used to specify the type of data being sent to the server. It tells the server how to interpret the data contained in the body of the request. 
+
+	$.ajax({
+	  url: '/your-url/',
+	  method: 'POST',
+	  data: {
+	    name: 'John',
+	    email: 'john@example.com'
+	  },
+	  contentType: 'application/x-www-form-urlencoded', // Default content type
+	  success: function(response) {
+	    console.log('Form data sent successfully', response);
+	  },
+	  error: function(xhr, status, error) {
+	    console.error('Error sending form data', error);
+	  }
+	});
+
+Status Code in AJAX
+	In AJAX, the status parameter in the callback functions (such as success, error, or complete) refers to the HTTP status code returned by the server. 
+	a. 2xx Success  
+	b. 3xx Redirection  ( use HttpResponseRedirect object or CACHED Files CSS )
+	c. 4xx Client Errors  ( give WRONG Image Name which is not found in server )
+	d. 5xx Server Errors ( shows the Database Model error or any Code based error on Server )
+
+AJAX call in Form 
+
+        <form action="" novalidate>
+
+          {{teacher}}
+
+          <input type="button" value="Submit Teacher" id="tbtn">
+        </form>
+
+
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+
+POST DATA AJAX 
+
+	@csrf_exempt
+	def save_data(request):
+	  if request.method == 'POST':
+	    form = StdForm(request.POST)
+	  if form.is_valid():
+	    name = form.cleaned_data['name']
+	    des = form.cleaned_data['des']
+	    roll = form.cleaned_data['roll']
+	    # print(name,des, roll)
+	    std = Student(name= name, des = des, roll=roll)
+	    std.save()
+	    return JsonResponse({'status':"Student Data saved successfully"})
+	  else:
+	    # return JsonResponse({'status': "Student Failed"})
+	    return JsonResponse({'status': "Failed", 'errors': form.errors.as_json()})
+
+
+	AJAX Code .html File ( include Tags )
+
+	<script>
+			$('#addstudent').click(function(){
+			console.log("Button Click add student");
+
+			let nm = $('#id_name').val();
+			let em = $('#id_email').val();
+			let rn = $('#id_roll').val();
+			console.log(nm, em, rn)
+
+			mydata = {name: nm, email: em, roll: rn }
+
+			$.ajax({
+			  url: "{% url 'save' %}",
+			  method: "POST", 
+			  data : mydata, 
+			  success: function(d){
+			    console.log(d)
+			  }
+
+			})
+
+			});
+
+	</script>
+
+
+
+GET DATA AJAX
+
+
+	<script>
+	  $(document).ready(function(){
+	    $('#stdbtn2').click(function(){
+	      console.log("Button Click: Fetch Students");
+
+	      $.ajax({
+	        url: "{% url 'get_students' %}",  // URL for the view
+	        method: "GET", 
+	        success: function(data){
+	          console.log(data);
+	          // Assuming you want to display the data on the page
+	          let students = data.students;
+	          let studentsHtml = "";
+	          students.forEach(function(student) {
+	            studentsHtml += "<p>Name: " + student.name +  ", Roll: " + student.roll + ", Des: " + student.des  + "</p>";
+	          });
+	          $('#studentsContainer').html(studentsHtml);  // Assuming you have a div with id studentsContainer
+	        },
+	        error: function(xhr, status, error) {
+	          console.error("Error: ", error);
+	        }
+	      });
+	    });
+	  });
+	</script>
+
+
+VIEWS FILE AJAX GET
+
+	def get_students(request):
+    if request.method == 'GET':
+        students = Student.objects.all().values('name','roll', 'des')
+        students_list = list(students)  # Convert QuerySet to list
+        return JsonResponse({'students': students_list})
+    else:
+        return JsonResponse({'status': 'Invalid request'}, status=400)
+
+
+HTML GET BUTTON ADD 
+	  <button type="button" id="stdbtn2">Fetch Students</button>
+
+
+
+JSON Data returned to Fron End 
+
+	json.load(json_file)  # function required
+
+	from django.conf import settings   # include in Header Files 
+	import os
+	import json
+
+
+
+
+	def get_students(request):
+	    if request.method == 'GET':
+	        students = Student.objects.all().values('name', 'roll', 'des')
+	        std = Student.objects.all()
+	        students_list = list(students)  # Convert QuerySet to list
+	        print(std)
+	        # return JsonResponse({'students': students_list})  # Data returend in Json Format
+	        # return JsonResponse({ "name": "ajay", "marks": [45,34,45], "is_admin": True,    "license": True, "shopitem": ["oil", "rice","dal"], "country":{ "name": "nepal", "capital": "kathmandu" }})   # data returned in JSON Array
+
+	        file_path = os.path.join(settings.BASE_DIR, 'blog/data.json')
+
+	        # Read the contents of the JSON file
+	        with open(file_path, 'r') as json_file:  # data loaded from file and then returned to Front End .
+	            data = json.load(json_file)
+	        return JsonResponse(data)
+
+	    else:
+	        return JsonResponse({'status': 'Invalid request', 'errors': form.errors.as_json()})
+
+
+

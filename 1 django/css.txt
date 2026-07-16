@@ -1,0 +1,49 @@
+
+/* Writing CSS Selector and Property Values
+SEMICOLON ; is required to seggregate the Properties .
+*/
+
+#selector {
+  /* property: value;  */
+  font-size: large;
+  background-color: aqua;
+
+}
+
+Ways of Writing CSS Styles. 
+
+	a. Inline 
+	b. External 
+	c. Embeded 
+
+Inline CSS Style Attributes 
+	  <h1 style="font-size: 55px; background-color: brown ;font-family: Verdana, Geneva, Tahoma, sans-serif;">Bootstrap Grid</h1>
+
+
+Pseudo-Class 
+	Pseudo class is used to define the SPECIAL State of SELECTOR elements. List of Pseudo-class are: 
+		active, hover, focus, visited, Link. 
+
+	selector:pseudo-class{ property: value; property_2 : value; }
+
+	p:hover{background-color: red}
+
+    p:active {
+      color: green;
+    }
+
+    #ball1:focus {
+      background-color: chocolate;
+    }
+
+    a:visited {
+      color: purple;
+    }
+
+    a:link {
+	  color: blue;
+	  text-decoration: none;
+	}
+
+
+

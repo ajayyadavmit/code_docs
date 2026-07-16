@@ -1,0 +1,110 @@
+Installed app =  'appname.apps.Classname '
+
+django.dispatch.Signal
+    class Signal(arg= list)
+
+    Signal.send(sender, **kwargs)
+    
+1. built in signals
+    1. Login in LoG OUT signals ( AUTH library)
+        django.contrib.auth.signals 
+
+        user_logged_in(sender, request, user)
+        user_logged_out(sender, request, user)
+
+
+
+signals.py 
+        from django.contrib.auth import user_logged_in, user_logged_out, user_login_failed
+
+        from django.contrib.auth.models import User
+
+        def login_sucess(sender, request, user, **kwargs):
+          print("++++++++")
+          print(sender)
+          print(request)
+          print(user)
+          print(f'{kwargs}')
+          print("+++++++++=")
+
+
+        user_logged_in.connect(login_sucess,sender=User)
+
+
+apps.py
+    class Data2Config(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'data2'
+
+    def ready(self):
+        import data2.signals
+
+
+
+2. Model signals 
+
+    django.db.models.signals
+
+    pre_init(sender,args,kwargs)  - Instantiate the model object when you view the model 
+    post_init(sender,args)
+
+
+@receiver(post_init, sender= Course)
+def course_call_post_init(sender, *args, **kwargs):
+    print("POST PosT POST iniT object created ")
+    print(sender)
+    print(f'{args}')
+    print(f'{kwargs}')
+
+
+@receiver(post_save, sender= Course)
+def course_call_api_save(sender, instance,created, **kwargs):
+    print("Course object created ")
+    print(sender, "===",instance ,"====",kwargs)
+    print(created)
+
+
+3. Request / Response HTTP Signals 
+
+    django.core.Signals 
+
+    request_started(sender, environ)
+
+    request_finished(sender)
+
+
+    from django.core.signals import request_finished, request_started, got_request_exception
+    from django.dispatch import receiver 
+
+    @receiver(request_started)
+    def at_start_request(sender, environ, **kwargs):
+        print("Request started.  ")
+        print(sender, "===",environ )
+        print(f'{kwargs}')
+
+    @receiver(request_finished)
+    def at_end_request(sender, **kwargs):
+        print("End request.  ")
+        print(sender, "===" )
+        print(f'{kwargs}')
+
+    @receiver(got_request_exception)
+    def at_end_request_fail(sender,request,  **kwargs):
+        print("fAIled fAILE..  ")
+        print(sender, "===" )
+        print(request)
+        print(f'{kwargs}')
+
+        
+
+use cases for Django Signals include:
+
+        User Authentication: Send email notifications when a user signs up or changes their password.
+        Logging: Recording important events or changes in a log file or database.
+        Cache Invalidation: Clearing the cache when data is updated.
+        User Profile Updates: Updating user profiles when related data changes.
+        Database Integrity: Enforcing data integrity rules or constraints.
+        Custom Signals: Creating custom signals for specific application needs, like triggering actions upon specific user interactions or external events. etc.
+
+
+

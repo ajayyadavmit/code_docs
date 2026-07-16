@@ -1,0 +1,332 @@
+LInters 
+		>> Gives warning to user which is used or Not
+		>> False Warning 
+		>> Good for Productions 
+		>> flake8 ( python)
+
+
+
+$ python manage.py makemigrations ( create the Migrations file that convets Python Class to SQL statement)
+
+$ python manage.py showmigrations ( shows the list of migratins )
+
+$ python manage.py sqlmigrate blog 0001  ( shows the SQL Statements Generated )
+
+	From AppName.model import TableName 
+	s = Students.objects.all()
+	s.query
+
+
+Model querys 
+
+		Modelname.ModelManager.action 
+
+		student.objects.all()  # gets all Query set returned  Select * 
+
+		student.object.get(id=4) # WHERE Clause in Query
+
+		    s1 = Student.objects.get(pk=15)    #  pk is short form for the PRIMARY_KEY attribute. 
+
+		    Using pk is advantageous because it abstracts away the actual name of the primary key field. This means that if you ever change the primary key field's name, you don't have to update your queries. For example, if you explicitly set the roll_number as the primary key:
+
+Model Admin Register
+
+	class stdAdmin(admin.ModelAdmin):
+	  list_display= ('id','name','roll','des')   # id works here in the URL Format. 
+
+	admin.site.register(Student,stdAdmin)
+
+
+Model STR Method 
+	class Student(models.Model):
+  name = models.CharField(max_length=11)
+  roll = models.IntegerField()
+  des = models.TextField()
+
+	  def __str__(self) -> str:
+	    return str(self.id)     #ID integer values gives URL Error There... 
+
+
+Displaying in ADMIN PANEL the Related Table Data
+		class BookAdmin(admin.ModelAdmin):
+	  	list_display = ('id', 'title','author_name','publisher_name')
+	  def author_name(self, obj):
+	      return obj.author.name
+
+	  def publisher_name(self, obj):
+	     return obj.publisher.name
+
+		admin.site.register(Book, BookAdmin)
+
+
+Model Relationship Benefits 
+
+		In Django, model relationships are used to define how different models (tables) are connected to each other within the database. While it's technically possible to create tables without defining any relationships between them, leveraging model relationships brings several advantages and enhances the functionality and maintainability of your application.
+
+		Benefits of Using Model Relationships
+			Data Integrity and Consistency:
+
+			ForeignKey: Ensures that a record in one table can only reference an existing record in another table, maintaining referential integrity.
+			OneToOneField: Ensures a one-to-one relationship, preventing the duplication of related data.
+			ManyToManyField: Efficiently handles many-to-many relationships without duplicating data.
+
+	Primary Key Atributes 
+
+		class picture(models.Model):
+		    picture_id = models.AutoField(primary_key=True)
+
+
+Many to Many Relationship ( M 2 M)
+
+		class Course(models.Model):
+		    title = models.CharField(max_length=100)
+
+		class Student(models.Model):
+		    name = models.CharField(max_length=100)
+		    courses = models.ManyToManyField(Course)
+
+One to One Relationship ( 1 2 1 )
+
+		class User(models.Model):
+		    username = models.CharField(max_length=100)
+
+		class Profile(models.Model):
+		    user = models.OneToOneField(User, on_delete=models.CASCADE)
+		    bio = models.TextField()
+
+
+One to Many Relationship (Foreign Key ) ( 1 2 M )
+
+		class Publisher(models.Model):
+		    name = models.CharField(max_length=100)
+
+		class Author(models.Model):
+		    name = models.CharField(max_length=100)
+
+		class Book(models.Model):
+		    title = models.CharField(max_length=100)
+		    author = models.ForeignKey(Author, on_delete=models.CASCADE)
+		    publisher = models.ForeignKey(Publisher, on_delete=models.CASCADE)
+
+
+
+Django Shell Commands 
+
+	In [2]: from data2.models import Student, Course
+
+	In [11]: b = Student.objects.all().values('name')
+	In [9]: Student.objects.get(pk=2)
+					print(b.query)
+
+
+Viewing the Query Create in the Query SET objects. 
+		In the VIEW Functions. -- you can write. 
+
+		def home(request):
+			s = student.objects.all()
+			print(s.query)
+
+
+Joins Queries: 
+
+1. select_related
+			1 to 1 relationship 
+			1 to M relationship (FOreign key relationship )
+
+
+			select_related is used for single-valued relationships (i.e., foreign keys and one-to-one relationships). It works by creating an SQL join and including the fields of the related object in the SELECT statement, thus fetching the related object in a single query.
+
+			When to Use select_related
+			ForeignKey: When you have a foreign key relationship and you know you'll need to access related objects frequently.
+			OneToOneField: When you have a one-to-one relationship.
+					Exampl: you can use for the BOOK and AUTHOR Table relationships. 
+
+
+					books = Book.objects.select_related('author').all()
+
+					for book in books:
+					    print(book.title, book.author.name)  # Accessing the related author does not cause an additional query
+
+
+2.  Prefetch Related 
+				M to M relationship 
+				Reverse Foreign key Relations 
+
+				- related_name attribute is required or else it set to "modelname_set"
+
+			prefetch_related is used for multi-valued relationships (i.e., many-to-many and reverse foreign key relationships). It works by performing a separate lookup for each relationship and doing the "joining" in Python, rather than in the database.
+
+			When to Use prefetch_related
+			ManyToManyField: When you have many-to-many relationships.
+			Reverse ForeignKey: When you are accessing the reverse side of a foreign key relationship.
+
+			s = Student.objects.prefetch_related('course').all()
+
+
+			Enables the Query Logging in Django 
+				from django.db import connection, reset_queries
+
+
+DJango TOp Queries: 
+
+
+		Entry.objects.filter(headline__istartswith="Lennon")
+
+		SELECT ... WHERE headline ILIKE 'Lennon%';
+
+
+		Entry.objects.filter(headline__iendswith="Lennon")
+
+		SELECT ... WHERE headline LIKE '%Lennon';
+
+		Entry.objects.get(headline__contains="Lennon")
+
+		SQL equivalent:
+
+		SELECT ... WHERE headline LIKE '%Lennon%';
+
+
+		Entry.objects.filter(id__in=[1, 3, 4])
+		Entry.objects.filter(headline__in="abc")
+
+		SQL equivalents:
+
+		SELECT ... WHERE id IN (1, 3, 4);
+		SELECT ... WHERE headline IN ('a', 'b', 'c');
+
+
+		SELECT * FROM student WHERE age != 20;
+		Django ORM:
+
+		students = Student.objects.exclude(age=20)
+
+
+		SELECT * FROM student ORDER BY age DESC, name ASC;
+		Django ORM:
+
+		students = Student.objects.order_by('-age', 'name')
+
+
+
+		gt¶
+
+		Greater than.
+
+		Example:
+
+		Entry.objects.filter(id__gt=4)
+
+		SQL equivalent:
+
+		SELECT ... WHERE id > 4;
+
+		gte¶
+
+		Greater than or equal to.
+		lt
+
+		Less than.
+		lte¶
+
+		Less than or equal to.
+
+
+		import datetime
+
+		start_date = datetime.date(2005, 1, 1)
+		end_date = datetime.date(2005, 3, 31)
+		Entry.objects.filter(pub_date__range=(start_date, end_date))
+
+		SQL equivalent:
+
+		SELECT ... WHERE pub_date BETWEEN '2005-01-01' and '2005-03-31';
+
+
+		Entry.objects.get(id=14)
+		SELECT ... WHERE id = 14;
+
+
+
+		SELECT * FROM student LIMIT 10;
+		Django ORM:
+
+		students = Student.objects.all()[:10]
+
+		SELECT COUNT(*) FROM student;
+		Django ORM:
+
+		count = Student.objects.count()
+
+		Count with Conditions 
+		Post.objects.filter(published=True).count()
+
+		Distinct Filter 
+		In [14]: s =Student.objects.values('name').distinct()
+
+
+8. Aggregate Functions
+		Sum, Max, Min, Avg, StdDev, Count, Variance 
+
+		c = Student.objects.count()
+
+		SELECT SUM(age) FROM student;
+		Django ORM:
+
+		from django.db.models import Sum
+		total_age = Student.objects.aggregate(Sum('age'))
+
+
+		SELECT AVG(age) FROM student;
+		Django ORM:
+
+		from django.db.models import Avg, Sum, Min, Max
+		average_age = Student.objects.aggregate(Avg('age'))
+
+
+		Latest , earliest, First 
+
+		Entry.objects.latest("pub_date")
+
+		p = Article.objects.order_by("title", "pub_date").first()   # Returns First object matched 
+
+		blogs.delete()
+		blogs.save()  # save query 
+
+
+Q object 
+
+		Q objects are a way to encapsulate query expressions that can be combined using logical operators (&, |, and ~). Used for Query Abstraction.
+
+		from django.db.models import Q
+
+
+		Without Q objects, combining multiple conditions with OR is not straightforward:
+
+		# Using Q objects
+		posts = Post.objects.filter(Q(published=True) | Q(title='Specific Title'))
+
+		# Without Q objects, it's not directly possible to use OR
+		# You would need to chain two separate queries and combine them in Python, which is inefficient:
+		posts = Post.objects.filter(published=True) | Post.objects.filter(title='Specific Title')
+
+		Logical NOT Queries
+		posts = Post.objects.filter(~Q(published=True))
+
+
+Annotate() Function 
+
+		-Can Populate the Additional Data Column Informations in the Model 
+			It allows you to enrich queryset results with additional information derived from the data itself, making it a valuable feature for data analysis, reporting purpose.
+		- Example> Student COUNT For Enrolled Courses 
+		> Total Marks Obtained for the Courses by Students 
+
+		students_with_course_count = Student.objects.annotate(course_count=Count('courses'))
+
+		  for student in students_with_course_count:
+		    print(f"Student: {student.name}, Enrolled Courses: {student.course_count}")
+
+		# Annotate each course with the total marks of all students enrolled in that course
+		courses_with_total_marks = Course.objects.annotate(total_marks=Sum('student__marks'))
+
+		for course in courses_with_total_marks:
+		    print(f"Course: {course.title}, Total Marks: {course.total_marks}")

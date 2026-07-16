@@ -1,0 +1,57 @@
+
+handling JSON data typically involves scenarios where you need to send data to or receive data from a client-side application (e.g., a web page using JavaScript). The JSON.stringify and JSON.parse methods are used in JavaScript for converting between JavaScript objects and JSON strings. 
+
+1. Sending JSON Data from Django to JavaScript:
+
+    When you need to pass Python objects to JavaScript on the client side, you first convert the Python object to a JSON string in your Django view and then send it to the template. On the client side, you might use JSON.parse to convert this JSON string back to a JavaScript object if needed.
+
+2. Receiving JSON Data from JavaScript to Django:
+
+    When you receive data from the client-side (e.g., through an AJAX request), the data is often sent as a JSON string. On the server side, Django can parse this JSON string back into a Python object.
+
+
+Python: 
+
+    json_data = json.dumps(data)  # Convert Python object to JSON string (send to FronEnd)
+
+    return JsonResponse(response_data)   # Send to Frond End 
+
+
+Javascript 
+
+	        let jsObject = JSON.parse(jsonData);  // Convert JSON string to JavaScript object (Receive Backend)
+
+
+	        let jsonData = JSON.stringify(data);  // Convert JavaScript object to JSON string (send to Backend)
+
+
+	JSON.stringify(object): Use this in JavaScript to convert a JavaScript object to a JSON string before sending it to the server (e.g., in an AJAX request).
+
+	JSON.parse(jsonString): Use this in JavaScript to convert a JSON string to a JavaScript object, typically after receiving JSON data from the server.
+
+
+Functionality:
+
+    json.dump(): Serializes Python objects to a JSON-formatted stream, such as a file or file-like object.
+    JsonResponse(): Converts Python objects to JSON and returns them as an HTTP response.
+
+Context of Use:
+
+    json.dump(): Used when writing JSON data to files or other streams.
+    JsonResponse(): Used in Django views to send JSON data to clients via HTTP.
+
+
+with open('data.json', 'w') as file:
+    json.dump(data, file)
+
+Backend 
+json dump >> TO Save data in File 
+json dumps >> to save in Strings format 
+
+json load 
+json loads 
+
+Front End 
+JSON.Stringfy()
+JSON,.parse()
+    

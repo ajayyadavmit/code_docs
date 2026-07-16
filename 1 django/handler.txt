@@ -1,0 +1,53 @@
+* Write correct way for the APP NAME in INSTALLED_APPLICATION settings.py. 
+	see.apps.SeeConfig 
+	appname.apps.ClassName 
+
+
+	DEBUG = False
+	ALLOWED_HOSTS = ['127.0.0.1']
+
+>> Only if DEBUG = FALSE, then only you will be able to view the HANDLERS Function fn() in a Django. 
+
+
+handler function in django 
+
+	In Django, handler500 is a special view used to handle server errors, specifically HTTP 500 errors, which indicate that an internal server error has occurred. This view is triggered when there is an unhandled exception in your code that propagates up to the web server, resulting in a server error.
+
+Custom Error Handlers
+		handler400: Customize responses for bad requests. Useful for catching and providing feedback on malformed requests.
+		handler403: Customize responses for permission denied errors. Useful for providing user-friendly messages when access is restricted.
+		handler404: Customize responses for page not found errors. Useful for guiding users back to the main site or search page.
+		handler500: Customize responses for internal server errors. Useful for maintaining a consistent user experience and logging errors for debugging.
+
+
+# urls.py
+from .views import custom_400_view, custom_403_view, custom_404_view, custom_500_view
+
+handler400 = custom_400_view
+handler403 = custom_403_view
+handler404 = custom_404_view
+handler500 = custom_500_view
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    # other URL patterns
+]
+
+
+# views.py
+from django.shortcuts import render
+
+def custom_400_view(request, exception):
+    return render(request, '400.html', status=400)
+
+def custom_403_view(request, exception):
+    return render(request, '403.html', status=403)
+
+def custom_404_view(request, exception):
+    return render(request, '404.html', status=404)
+
+def custom_500_view(request):
+    return render(request, '500.html', status=500)
+
+
+

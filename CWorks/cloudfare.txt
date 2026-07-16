@@ -1,0 +1,66 @@
+CloudFare 
+  >> is between Domain Management System << >> Hosting Provider. 
+  >> hides the Hosting provides the IP Address. No One knows where the sit is HOSTED on. 
+  >> Cloudfare provides it's own IP Address. So the request First 1st goes to the Cloud Fare >> then from CloudFare to the Hosting providers Server's. 
+
+Request >> Cloudfare >> Hosting providers ( Github)  
+
+Cloudfare ( Name Server Set ) in the DNS >> Register Mercantile System.. 
+
+Cloudfare Features.. 
+
+  >> uses the HTTPS FULL level protections there.. 
+  >> Minifies the Javascript , CSS Files at the Server level. 
+  >> Cached the file system for STATIC files. 
+  >> Security at MANAGED SYSTEM level security files... 
+  >> Need to Enter the CAPTCHA CODE for the security files system there... 
+  >> Events in the Cloud Fare cached system level... 
+
+  Can have Several Domains in the Single CloudFare Hosting levels... 
+
+
+Library vs Frameworks 
+
+    Library >> helps to build the system in MORE FLEXIBLE elvels.. Developers need to know in details which Libarey to uses for which purposes.. 
+
+    Framework >> helps to build the system in more ORGANIZED way's.. Less FREEDOM for developers to build the system level... 
+
+    Framwork >> Django 
+    library >> react libarary levels... 
+    Library is like a Developer Library where you can take a book and use a build parts as per your reuirements.. 
+    Framework is more focussed part of any programming lanaguges.. 
+
+
+Proxy Server : 
+
+  Proxy Server is any Server in Between. 
+  Proxy acts as a MEDIATOR in between for the communications mechanisms. 
+
+  2 parts of internet communications are CLIENT & SERVER.. 
+
+FORWARD PROXY SERVER
+  Forward proxy server acts on behalf of Client proxy. 
+  It hides the iP Address of the Client on the communications from where the requests are communicating.. 
+  forward proxy is useful for the client communications. 
+
+Reverse Proxy server : 
+
+  Reverse Proxy works in between Server. 
+  It hides the Server IP address. 
+  It helps in the Load balancing purpose. 
+  It helps in the CACHE part of applications for static files.. ( java script, css, html )
+  CloudFare acts as a Reverse proxy server. 
+  What ever request comes in reverse proxy server, it gets requests from Server and gives to the client. Client does not communicate directly with Server. 
+
+
+
+CloudFare  Sub Domain 
+  >> To add a Sub-Domain in CloudFare we have to use the "A" or "CNAME" record and you can use the GIT HUB Code Repository to point the code in the applications there.... 
+
+  >> you can add easily the SubDomain.. Add in Cloudfare first then go to GITHUB and add the subdomain website in the Code. Your website will be live online hosted... 
+
+  
+Cloudfare Free Email DOmain Setup 
+
+
+  

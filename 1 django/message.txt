@@ -1,0 +1,40 @@
+Message Frameworks in Django 
+- USES WSGI SERVER communications 
+		- Message used with Forms 
+
+		message Levels >> 5 Levels of messages (DEBUG, INFO, SUCCESS, WARNING, ERROR )
+		Message Tags >> for CSS pruposes 
+					 >> 5 tags avaiable ( debug, info, success, warning, error)
+
+
+
+Write Message 
+
+	add_message(request, level, message)
+
+	from django.contrib import messages 
+
+	messages.add_message(request, message.INFO, "information messages here")
+
+
+Write Message in Shortcuts 
+
+	messages.debug(request, "hthe debugs messages ")
+	messages.info(request, "INFORMATION mssages ")
+	messages.success(request, "Success mssages ")
+
+
+Display Messages 
+
+	{% if messages %}
+
+	{% for m in messages %}
+
+	{% if messages.tags %}
+	{{messages.tags }}
+	{% endif % }
+	{{m}}
+
+	{% endfor %}
+	{% endif %}
+

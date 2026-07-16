@@ -1,0 +1,58 @@
+Template View 
+	from django.views.generic.base import TemplateView
+
+	
+	TemplateView is specifically designed for rendering templates with context data, so it abstracts away common tasks and reduces boilerplate code.
+
+	Using TemplateView saves you from writing repetitive code like handling the request object and rendering the template manually.
+
+	less Code in Writing Code. 
+
+	TemplateView and other generic views come with built-in methods and attributes that make common tasks easier. For example, get_context_data is specifically designed to add context data, and you can override it to customize the context without altering the basic view logic.
+
+	While TemplateView is useful for simple template rendering tasks, you should avoid using it in scenarios involving complex business logic, form handling, API endpoints, or advanced authentication and permission checks.
+
+    path('abc/', TemplateView.as_view(template_name ="template.html")),
+    >> TemplateView Can lets you to Display Template File without writings the View Code. 
+
+View.py
+	from django.views.generic.base import TemplateView
+		get_context_data()
+		extra_content = {}
+		template_name 
+		template_engine 
+
+	class HomeView(TemplateView):
+	    template_name = "home.html"
+
+	    def get_context_data(self, **kwargs):
+	        context = super().get_context_data(**kwargs)
+	        context['marks'] = [45, 34, 78]
+	        context['location'] = "Kathmandu"
+	        return context
+
+
+
+url.py
+
+	urlpatterns = [
+    path('', StdHome.as_view(template_name="home.html", value ="5555"), name="home"),
+    path('home/', HomeView.as_view(template_name="template.html",extra_context ={'name': 'ram kumar', 'salary': 45000}), name="hv"),
+	]
+
+
+
+    path('cb/<int:rolla>/',Rollc.as_view(), name='rollc'),
+
+
+
+	class Rollc(TemplateView):
+	  template_name ="roll.html"
+
+	  def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+	    context = super().get_context_data(**kwargs)
+	    print(kwargs)
+	    context['roll']= kwargs['rolla']
+	    return context
+
+

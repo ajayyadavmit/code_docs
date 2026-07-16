@@ -1,0 +1,115 @@
+Server Side timezone = UTC TIme zone 
+Time is not isolated, it is with Time ZOne. 
+
+Front End ( USer Side timings ) always need to convert in the FrontEnd FE side. Back End store common DateTime DT in the field.
+
+    image_album = models.FileField(
+        upload_to="file/", max_length=255, null=True, default=None)
+
+Q. Documentation questions ( which is optional or mandatory )
+
+ boolean_f1 = models.BooleanField(
+        default=True)
+>> without defulat value it throws message... 
+
+
+null = True ( Already Created Table, and if you adding a New Columns, then previous value can be "NULL" But any New Values in a Column should have VALUE present in a Column...)
+
+
+blank = True ( any additional Values in a new ROW can have BLANK values in a Table )
+
+null is purely database-related, whereas blank is validation-related. If a field has blank=True, form validation will allow entry of an empty value. If a field has blank=False, the field will be required.
+
+
+blank = True 
+	>> this parameter is required for the Class ImageField , Class FileUploadField 
+
+
+	>> Even if the file is not uploaded it does not gives an Error. 
+
+Slug Field 
+	>> Slug field comes from the normal text data. eg: you are cool .>> you-are-cool
+
+
+Q. Why Data Types ? 
+	>> Since Data Types helps in the Data Consistency, and Less in programming Mistakes. 
+
+
+Database Tables
+
+>> Put COnstraints on Tables ( like ON DELETE oeprations ). 
+
+1 to 1 
+1 to M *  ( on Many Side , Put the FOREIGN KEY THere )
+M to 1 ( on Many side, put the Foreign key there)
+
+M to M (Here there is Intermediate Table Created ) .. It has just the relationship data there... 
+
+
+Now put in the Database Entity Relationship diagram format.... 
+
+
+Django Models 
+
+models.OneToOneField()   >> 1 to 1 
+
+models.ForeignKey()   >>> 1 to Many 
+
+models.ManyToManyField(CLASS_NAME)  >> Many to Many Concepts... 
+
+
+		ON Delete (Rules of Business)  
+		Cascade 
+		Constraints on Specific Field 
+
+
+
+META Class in DJANGO 
+
+	In Django, a meta class is used to provide metadata about a class. When applied to Django models, the Meta class is used to define some properties or configurations that cannot be expressed by fields themselves. Here's how it's used and what it's used for:
+
+	Customizing Model Metadata: The Meta class allows you to specify metadata about your model that isn't a field. This can include things like database table name, ordering of results, unique constraints, permissions, and more.
+
+	Database Table Name: By default, Django creates a database table name by joining the app label and the model name with an underscore. However, you can specify a custom table name using the Meta class.
+
+	Ordering of Results: You can specify the default ordering of objects returned by the model's manager using the ordering attribute in the Meta class.
+
+	Unique Constraints and Indexes: You can specify unique constraints and indexes using the unique_together and indexes attributes in the Meta class.
+
+	Permissions and Access Control: You can specify permissions and access control related metadata using the permissions attribute.
+
+	Verbose Name Plural: Django automatically creates verbose name plural for models. However, you can override this by setting verbose_name_plural in the Meta class.
+
+
+
+FIXTURES Databases 
+
+$ python manage.py loaddata fixtures/db_admin_fixture.json
+		(( Shows the Message for the Load Data Commands ))
+
+on the Project Level Django Folder Hierarchy >> Create the Folder's... 
+1. Name the Folder as "Fixtures/db_admin_Fixture.json"
+	>> Here the App name is Listed in the Folder ... 
+
+Run the Command by Specifying the ACTUAL Location of Files & Folders... 
+
+	>> Fixtures are Useful to LOAD THE INITIAL DATA to the TABLE OBJECTS.... 
+
+
+gettext as _ 
+
+		In Django, the gettext function is used for translating text strings in internationalization (i18n) and localization (l10n) processes. When you import gettext from django.utils.translation as _, it's a common convention to alias the function as _. This is often done to make the code more concise and readable, as _ is a widely recognized shorthand for translation functions in Python.
+
+		Here's how it works:
+
+		Internationalization (i18n): Django allows you to write your web application using a default language (usually English), and then translate it into other languages. The gettext function is used to mark the strings that need translation.
+
+		The alias _ is used as a convention because it's shorter and commonly used in internationalization and translation contexts across programming languages. It doesn't have any special meaning in Python; it's just a variable name like any other.
+
+
+
+
+
+
+
+

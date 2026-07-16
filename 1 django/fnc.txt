@@ -1,0 +1,101 @@
+Function Based View 
+
+
+fun >> Browser ma URL halnu  >>  GET () Method 
+CONTEXT >> FORM nai Pathunu Paryo ... 
+
+SUbmit >> Post >> Form 
+
+
+Class Based View 
+
+
+Form Class >> No need to Use other fields Manually there... So you Save the Fields there ons.. 
+
+Class Based >> Helps to Save you the Data there.... 
+
+
+
+django 1 Server Only 
+	Backend 
+	Front End both 
+	>> By default Django works on all these... 
+
+
+Django 2 Separate Server (( Here Django ENGINE does not works ))
+	Backend ( 1 Server )
+	Front End ( HTML CSS 2nd Server )
+	>> By Default Django Works on these 2 Separate Server's... 
+
+
+Authorization   v/s Authentications (Session in Django -- manged by Tokens )
+
+User AUthorized ( Types >> Student, Teacher, Admin )
+
+Resources Authentication ( Same URL COpied and Do others have access ???? >>> No Access because of Authentications .... )
+
+
+Django Default Class >> Dont Modify >> Since it is not SAFE... 
+
+Use Django DECORATOR Class >>  
+
+
+Django Static , MEDIA Folders >> 
+
+	Static Folder >> Server Side Data's 
+	MEdia Folder >> User UPLOADED data Types >> eg::  Image, Video's etc... 
+
+
+Top Level Seggregations >> From the URLS directly One.... 
+
+
+
+
+Authentication v/s   Authorization Systems 
+
+ TOKEN based System 
+
+	Token are used to 2 connect separate systems like API from another Data Systems. 
+
+	API communications ==>> Tokens based system 
+	JWT >> token changes and expires 
+	Small token >> Long live 
+
+
+	Django token >> managed by Django System only.. User cannot see it ... 
+
+
+	CART based system to add in Cart >> Session Based Token matching datas. 
+
+
+
+CSS External File >> INternal File 
+
+	>> External Benefits >> Cached the STATIC Css files... on the static Files.. like a Bootstrap ( you can download from external Separate Servers )... 
+
+
+User Uploaded Files >> Media 
+
+Application Static Files >> CSS, HTML etc... 
+
+
+
+LMS UBL Applications 
+>> From the URL of Front End, You can find code... with User Roles Types... 
+	>> 3 Applications as per User ROLES ( Center Admin, Teachers , Students ) ... Only 1 uRLS. py files... 
+
+	>> Common Applications ( Quiz, Assignments ) >> Has 3 URL Files for the individuals User Types... 
+
+
+	TEMPLATES 
+		>> Common to the Front End Coding Developments... 
+
+	Application Specific Templates 
+		>> only to the Speicifc Front End Code in Templates... 
+
+
+>> FOlder "UBLCLOUD"  is not APP but PROJECT since it has Settings.py File... 
+
+	URL.py of UBLCLOUD list 
+		>> Project Levels URLS ( mainly Backend Purposes ) like API, Zoom, CloudFare etc... 
+

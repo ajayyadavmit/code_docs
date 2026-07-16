@@ -1,0 +1,88 @@
+USer.objects.get(pk = id)
+User.objects.all() // shows all files 
+
+
+STATICFILES_DIRS
+
+    So, to summarize, STATICFILES_DIRS is a variable that you define in your Django project's settings file to specify additional directories where Django should look for static files. It's not a system-defined variable or setting.
+
+
+Reverse URL ( Redirect Class)
+    In Django, the concept of "reverse URL resolution" is used to convert view names and optional parameters back into URL paths. This is particularly useful for generating URLs dynamically within templates or views, ensuring that you always use the correct and current URLs defined in your urls.py files. Let's look at an example to see how reverse URL resolution works in Django.
+
+
+    class Geekyshowredirect(RedirectView):
+    pattern_name = 'geeks'
+    permanent = True
+    query_string= False
+
+    path('one/<int:pk>/',PatternOne.as_view(), name="one"),
+    path('<int:pk>/',TemplateView.as_view(template_name ="template.html"), name="onetwo"),
+    path('two/<slug:abc>/',Geekyshowredirect.as_view(), name = "geek"),
+    path('<slug:abc>/',TemplateView.as_view(template_name="roll.html"), name = "geeks"),
+
+
+
+URL Name Different Applications 
+    in django how to give url names where different applications has same url name ?
+
+    In Django, when you have multiple applications with URLs that have the same name, you can use namespaces to differentiate between them. Namespaces allow you to organize URLs by providing a unique identifier for each URL pattern.
+
+    Here's how you can define and use namespaces in your Django project:
+
+    Define URL namespaces in your app's urls.py:In each of your app's urls.py files, you can define a namespace for the URLs by adding the app_name attribute and assigning it a unique name.
+    python
+    Copy code
+    # app1/urls.py
+
+    from django.urls import path
+    from . import views
+
+    app_name = 'app1'
+
+    urlpatterns = [
+        path('some-url/', views.some_view, name='some-url'),
+        # Other URL patterns...
+    ]
+    python
+    Copy code
+    # app2/urls.py
+
+    from django.urls import path
+    from . import views
+
+    app_name = 'app2'
+
+    urlpatterns = [
+        path('some-url/', views.some_view, name='some-url'),
+        # Other URL patterns...
+    ]
+    Include URLs with namespaces in your project's urls.py:In your project's main urls.py file, use the include() function to include the URLs from each app, and specify the namespace parameter.
+    python
+    Copy code
+    # project/urls.py
+
+from django.urls import path, include
+
+urlpatterns = [
+    path('app1/', include('app1.urls', namespace='app1')),
+    path('app2/', include('app2.urls', namespace='app2')),
+    # Other URL patterns...
+]
+Referencing URLs with namespaces in templates or views:In templates or views, you can refer to specific URLs using the {% url %} template tag or the reverse() function, providing the namespace and URL name.
+html
+Copy code
+<!-- Template example -->
+<a href="{% url 'app1:some-url' %}">Link to App1</a>
+<a href="{% url 'app2:some-url' %}">Link to App2</a>
+python
+Copy code
+# View example
+from django.urls import reverse
+
+url_app1 = reverse('app1:some-url')
+url_app2 = reverse('app2:some-url')
+By using namespaces, you can avoid conflicts between URLs with the same name across different applications in your Django project. Each URL is uniquely identified by its namespace and name combination.
+
+
+

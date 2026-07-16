@@ -1,0 +1,29 @@
+Debugging the Dango App: 
+
+1. Get the uRL in the Frond end applications 
+		for eg:   /course/
+
+		2. Search this URL in the APplication Code 
+		2.1 You will get a list of URL files related to it.... 
+
+3. in URLS.pY file you will get the Views Code.. 
+4. Navigate tot he Views Code File.. 
+5. In the View.py file, yuou will get the template files . 
+
+*** Now in that TEMPLATE file *** you will get an ERROR list .. 
+
+
+
+...  ..  Velzon Theme Practice .. ... 
+
+dist >> distribution folder for the Production Deployment's... 
+
+src >> for the writing source code related... 
+	>> src >>> libarary INIT files >> it is written well.. 
+	>> src >> html file includes the features of @include.. 
+			>> you can CUT and PASTE the Code from this Folder << 
+
+
+...  Server Config ... IN the COnfiguration File ... Create >>> 
+
+

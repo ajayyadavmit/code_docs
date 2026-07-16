@@ -1,0 +1,474 @@
+EMMET Abbrebiations
+
+HTML Entity Name / Entity Number ... 
+
+&#8749;  //  ASCII values 
+&#x222D;  // Hexa Decimal 
+Unicode Character >>  (U+222D)  >> &#x222D;
+
+HTML Tags EMMET language
+
+Child   >  Greater than symbol 
+Sibling + PLus sign 
+Parent CLIMB UP  ^ Power Sign
+Text Values {Text_values_here}
+Grouping values with BRACKETS () Brackets ()  
+Multiplication Sign * * to multiply values here >> . 
+Id sign # Hash Single Hash #  To Refresh Web Page. 
+Hash Sign with Certain Division >> To Reach certain Areas of the Web Page. 
+CLass sign with DOT Signal. 
+
++ > ^ * ()  {} 
+FRAMEWORK v/s THEME'S ... 
+        Framework are the structure foundation to build an applications. Framework provides the basic set of authentication, server run, build test deploy configuraiton 
+        to run an applications... 
+        Framework can be developed only by seeing the Developer writing LESS CODE and EFFECTIVE approach like Responsive design. 
+        Themes are mainly on the Look and Feel UX part. Theme is focussed on the Design part of applications. Theme lets you to customize the designing of the applications like LTR RTL horizontal Vetical Bottom Layouts. 
+        Themes focussed user on the designing part of the appications.. 
+
+DOcument OBject Model (DOM )
+
+Document >> Full Web Pages 
+
+Object >> Web Elements of HTML Page is an Object. 
+
+Model >> Full structure is the Model . 
+HTML Tag === ROOT tag >>> CHILD elements Objects 
+
+
+Q> How does Java Script interact with Web Page Documents ?
+Through use of Document object Model ways. 
+
+css is for cascading style sheet 
+css is used to style web elements displyaedin the web pages.. 
+
+css can be used with 3 selectors HTML TAGS, ID #,  CLASSNAME . DOT SIGN. 
+SELECTOR {
+    PROPERTY: VALUE; 
+}
+
+HTML IS CASE insenstivite languge. You can use either the CAPITAL or lower case letters there... 
+
+3 types of css used 
+a. inline css (with the specific html tags elements )
+b. external css ( .css files used at external files. This files can be used by multiple html file document. HElpful at the PROJECT SITE LEVEL where 1 file can be used at PROJECT WIDE LEVELS.. )
+c. internal css ( style tag used > Can be used with only the internal file documents )
+
+Priority of Highercial Order of CSS Styles are >>>
+INLINE CSS >>  Internal CSS >> External CSS 
+
+INLINE CSS ===  STYLE tag property 
+
+** THis is the ORDER of priority of the CSS FIles USED ** 
+
+ID TAG >> HAS More PRIORITY than >>  CLASS TAG >> 
+
+****** CSS UNITS **** 
+Px   -- SCREEN is made with small pixels. SCROLL areas are shown for the components. 
+%  -- components ADJUSTED as per % areas of screen automatically. 
+EM - relative to the font size of parent units 
+REM  - relative em .This is used for BROWSER RESPONSIVE FONT SIZE. user can set the FONT SIZE for BROWSER. 
+VH - VIEWPORT HEIGHT 
+100VH == 100% 
+VW - VIEWPORT WIDTH 
+VH & VW has fixed Value always. 
+% can have values as per PARENT class. 
+
+Absolute length size is fixed and cannot be used for the display since screen sizes varies. However ABSOLUTE length has 
+uses in the PRINT Medium where the OUTPUT is fixed to the certain display units. 
+
+
+h1{
+    font-size: larger;
+    color: aqua;
+    font-style: italic;
+    border: 5px solid red;
+    padding: 3px;
+}
+
+BOX model of CSS  
+
+CONTENTS >> PADDING >> BORDER >> MARGIN 
+MARGIN >> PLAYS the role of Between WEB ELEMENTS there... 
+
+ROOT Class in CSS >> :root class in css is used to define the variables in the css . 
+A variable is the data container that stores the values in the root class of css property. 
+You can use the variables with the naming conventions of --dashdashvariablenames. --main-color: red; 
+
+/* root is the similar as the html tag.. root is the ROOT element of DOM in web page. ROOT === html tag */
+/* root has more specity than html tag. since root is treated as CLASS variable wise . HTML is treated as TAG web ELEMENTS */
+
+html{
+    background: grey;
+    --text-color: rgb(0, 128, 79);
+}
+
+CSS Variables declared in the ROOT Elements .. 
+
+:root{
+    --font-color : orange;
+}
+
+#two{
+    color: var(--font-color);
+}
+
+NOT() function in CSS 
+    body :not(h1, p){
+        /* color: red; */
+    
+    }
+
+EMPTY() function in CSS 
+    div:empty{
+    background-color: var(--text-color);
+    width: 400px;
+    height: 100px;
+    }
+
+** GREATER THAN ARROW SIGN > FOR THE CHILD CLASS  ** 
+
+/* Only IMMEDIATE CHILD of the DIV CLASS */
+
+/* .divclass > h1 {
+    color: red
+} */
+
+/* All the child class of DIV CLASS i.e. h1 tag */
+/* .divclass  h1 {
+    color: red
+} */
+
+/*  All the Web Elements present inside the DIV CLASS */
+/* .divclass  * {
+    color: red
+} */
+
+
+Why pixel Px units in the browser ?
+since px is the absolute unit 
+
+FLOAT property in CSS >> Helps to DISPLAY THE data in 1 LINE FORM.
+float and clear property should be used TOGETHER. float makes the web element to be floated either right or left side. Clear will make subsequent web element to be down there placed on the right way's. 
+
+float : right / left attributes of the property.. 
+    .one{
+        outline: 2px solid red;
+        width: 300px;
+        float: right;
+        margin: 5px;
+    }
+
+#computer {
+            float: left;
+            width: 45%;
+        }
+#shop {
+            float: left;
+            width: 45%;
+        }
+#box {
+            clear: left/ right / both;   >> This will make the web element to be shown in right way. It will make impact of FLOAT diluted with clear property. 
+            text-align: center;
+            text-align: left/ right / center;
+        }
+
+CSS Z-Index property
+
+X axis >> moving on the HORIZONTAL line 
+Y axis >> moving on the VERTICAL line 
+Z axis >> moving on the AHEAD or Backward of any Objects. 
+
+Z-INDEX can be used in combined way with the FLOAT, RELATIVE , absolute property only. 
+with the ZINDEX , you need to specify the top and LEFT attribute in the css.  
+
+CSS position types >> FIXED  RELATIVE ABSOLUTE 
+RELATIVE position should always be there for the PARENT ELEMENT. 
+
+ABSOLUTE position is there for the CHILD elements. 
+
+css container property  >> This will MAKE CONTENTS inside the DIV elements.. 
+{
+    overflow: scroll;
+    background-color: rgba(200,12,23,0.7);
+    border: 8px outset #040;
+    background-image: url('photo/sun.png');
+    background-size: cover;
+    background-image: url('photo/sun.png'), url('photo/peacock.png');
+    background-repeat: no-repeat, no-repeat;
+    background-size: 50px, 400px;
+    background-position: top left, center;
+}
+
+color defining in css 
+1. HEXA DECIMAL CODE ways 
+    2 digits for RED, 2 digit for GREEN , 2 digit for BLUE 
+    #ffaa77 
+2. RGB Function method 
+    rgb(255,255,255)
+    rgba(255,255,255,0,8)
+    a is the ALPHA value for transparecny Range from 0 to 1 . 
+    hsl()
+    hsla(HUE- SATURATION - LIGHTNESS - ALPHA) 
+
+
+Position RELATIVE absolute fixed sticky 
+relative >> in relatino with ORIGINAL Position
+Absolute >> with relation of other 3rd party web elements. 
+Fixed 
+Sticky 
+
+Navigation Bar >> CSS STICKY Position Types Made... 
+
+
+
+GRADIENT >> Transition between 2 or more colors in the web pages images files.. 
+
+background-image: we can use diffeent funtion of GRADIENTS.... 
+linear-gradient; 
+repeating-linear-gradient; 
+radial-gradient; 
+conic-gradient; (Start and End the COLOR of PORTION in IMAGES )
+Funtion in the IMAGE Background for DIVISION Section: : 
+
+.grad{
+            height: 600px;
+            width: 300px;
+            /* background-image: linear-gradient(red,green); */
+            /* background-image: radial-gradient(pink, green);
+             */
+            background-image: conic-gradient(red,green,orange,pink,blue);
+
+             background-image: linear-gradient(rgba(233, 18, 65,0.4),rgb(33,89,56));
+        }
+
+BLEND MODE of the IMAGES in CSS 
+
+            background: url('photo/sun.png'),green;
+            background-blend-mode: multiply;
+
+OVERFLOW property of css 
+        .flow{
+            height: 300px;
+            overflow: scroll;
+        }
+
+FLEX PROPERY OF CSS 
+>> FLEX direction is by default HORIZONTAL rather than VERTICAL 
+>> BLOCK ELEMENTS HAS VERTICAL DIRECTION BY DEFUALT 
+
+FLEX CONTAINER >> FLEX ITEM 
+    display: flex 
+    main-axis
+    cross-axis 
+    main-start main-End
+    cross-start cross-end 
+    main-size
+    cross-size
+
+.container3{
+    /* Initialization of the FLEX with Display: flex */
+    display: flex;
+    height: 700px;
+    border: thin dashed rgb(30, 32, 32);
+    flex-direction: column-reverse;
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-content: space-evenly;
+    justify-content: space-between;
+    align-items: center;
+    align-items: end;
+
+}
+        .item1{
+            order: 4;  >> Change order of items 
+            flex-grow: 3;  >> Maximize the Size 
+            flex-shrink: 3;
+        }
+
+
+CSS FONT SIZE 
+
+Base to Other size Relative size ZOOM 
+    body{
+        font-size: xx-small;
+    }
+
+    #one{
+        font-size: 200%;
+    }
+    #two{
+        font-size: 4em;
+        line-height: 66px;
+        font-style: italic;
+        font-weight: 100;
+        font: italic small-caps bold 42px/30px Georgia, serif;
+    }
+
+EM and % are the computed elements. These elements shows the Data as per Computation wise. 
+Font >> Property to be Mentioned in ONE Line form. 
+
+COLOR property in the CSS . 
+TEXT property in CSS 
+
+        color: rgba(245, 3, 3,0.6);
+        letter-spacing: 3px;
+        word-spacing: 10px;
+        text-indent: 40px;
+        text-align: justify right left;
+        text-indent: 40px;
+        text-align: justify;
+        text-decoration: underline, overline, line-through;
+        text-transform: capitalize, lowercase;
+        text-shadow: 5px 2px 10px gray;
+        font-family: Arial, Helvetica, sans-serif;
+
+Font is the Group of Property 
+
+CSS SIMPLE selectors 
+> ID selector  ( 1 web element )
+> CLASS selector  ( Multiple Web elements )
+> TAG selector  (HTML elements )
+> UNIVERSAL selector  ( asterik sign * )  #box * { }
+
+combinator Selectors 
+> DESCENDENT selector (id li {} ) ( selects all the descents elements )
+> DIRECT CHILD selector  ( greater sign > )  #box > li {}
+> ADJANCENT SIBLING selector ( plus SIGN + first Sibling select ) #box + li {}
+> GENERAL SIBLING selector (tidle sign ~ ) #box ~ li {} 
+
+
+CSS SELECTOR SPECIFITY RULES 
+
+CSS SPECITY has rules of ID > Class > tags. Thus even if you write at bottom these css specity will override the rules. 
+CSS SPECITY has 4 numbers. 
+
+Zero specity 0,0,0,0  
+            Inline_style_CSS , ID_Tags ( # ) , Class_element ( . ), Web_Element ( h1, tbody, thead )
+
+1. OVERRIDING the css Property 
+    > css READS from TOP to BOTTOM. Thus Bottom one css properties Overrides the Top. 
+    > if you define the properties of TAGS in CSS with different attributes then it will override and 
+    Take the LAST DEFINED Values... 
+
+2. !important (attributes )
+    > this !important attributes will override the values of CSS properties. 
+
+
+Inheritance in CSS property 
+"inherit" attributes of the color in CSS property will make all elements to be same colors. 
+
+"initial" attribute is the Browser BYDEFAULT attribute for web Page. 
+
+
+BOX model "Overflow" attributes will make the FIXED size. Text will be SCROLLABLE if it exceeds the limits. 
+
+
+Media QUeries 
+
+Media queries helps to display Responsiveness with the Device SIZE requirements. 
+
+@media screen and (min-width / width / max-width : 600px ){
+    body{
+        color: red;
+    }
+}
+
+SYNTAX of Media Query 
+
+@media screen / print / audiovisual and (media feature-rule )
+{
+    
+}
+
+
+Animation PRoperty  has 2 main attributes 
+    1. DIV Tag 
+    2. Keyframes Tag >> where we SPECIFY the TIMING Factors , tranistions. 
+
+        #sq1 {
+            height: 100px;
+            width: 100px;
+            background-color: brown;
+            margin: 10px;
+            animation: square 1.5s ease 0s infinite alternate both;
+        }
+
+            @keyframes square {
+            0% {
+                bottom: 0;
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            }
+
+            100% {
+                bottom: 450px;
+                box-shadow: 0 50px 50px rgba(188, 217, 55, 0.1);
+            }
+        }
+TRANSITION property in CSS 
+
+ANimation Property using the DIV COntainer and Keyframes Tag in CSS Style. 
+
+ <style>
+        .container {
+            /* display: flex; */
+            background-color: greenyellow;
+        }
+
+        .box {
+            background-color: green;
+            width: 200px;
+            height: 200px;
+            position: relative;
+            animation-name: ajay1;
+            animation-duration: 5s;
+            animation-iteration-count: 2;
+            animation-fill-mode: alternate;
+            animation-delay: 0.5s;
+            /* FIll mode FORWARD will take the "TO" property of Keyframe  "ALTERNATE" will take the original/ FROM property  */
+            animation-timing-function: ease-out;
+            /* ease-in will start SLOW and END Fast.  ease-out will start FAST and end SLOW.  */
+            animation-direction: alternate-reverse;
+            /* animation direction will shows the filling of the property directions here */
+            /* animation SHORTHAND property lets you to see all attributes of animation in 1 LINE Mode */
+            /* animation: name duration timing-function delay iteration-count direction fill-mode; */
+            /* shortHand writing for TRANSITION Property : property Name, duration, Easing function, Delay */
+
+
+        }
+
+        @keyframes ajay1 {
+            0% {
+                width: 50px;
+                background-image: linear-gradient(red, pink);
+            }
+
+            25% {
+                width: 200px;
+                background-image: radial-gradient(blue, orange);
+                top: 200px;
+                left: 50px;
+            }
+
+            50% {
+                width: 400px;
+                background-image: linear-gradient(aqua, green);
+                top: 300px;
+                left: 100px;
+            }
+        }
+
+        @keyframes ajay {
+            /* keyFrames can be written with KeyWord FROM or To OR Either by the Percentage 0% 25% 50% 75% 100% Mapping way's */
+            from {
+                width: 50px;
+            }
+
+            to {
+                width: 600px;
+            }
+        }
+    </style>
+
+
+

@@ -1,0 +1,94 @@
+
+
+html is Tag based langauge. so it is not progrmaming langauge. 
+i.e. thats why ? it deos not even calcualte " 7+9" values.. 
+
+Javascript works on behavirous, actions and variables on web pages. 
+
+  bheaviours == click, single, dobule clicks .. 
+
+  actions == Form Open , Form Closing etc... 
+
+<script> Tags >> to know that you are writing the Javascript Programming Lagnague. 
+
+
+document.write("Hello")
+console.log("this is console Message")
+document.write(5.+89)
+alert("this is alert ")
+
+document.write( prompt("Enter value here"))
+confirm("hello hare r you")
+
+
+document.write( confirm("hello hare r you"))  //Function returns Value true or false 
+
+document.getElementById("mycontent").innerHTML="Inner HTML Dynamic Elements"
+
+
+console.log("hellos")
+
+// ES6 Features new 
+// 1. let (block level)
+// 2. const (block level)
+// 0. var keyword (function scope variables )
+
+let a = 56
+a
+a = 77
+a
+const b = 345
+b
+// b = 567  //Can't Assign a Constant variables 
+
+// 2. Arrow functions ( lambda function ) pass function as an Argument values here. 
+// (arguments) => (expressions)
+
+// 3. Multi Line Setups Back TICKS Strings data .... 
+// Multi Line String can be used for FORM Data's...
+
+abc = `how are you 
+doing in life 
+this is good 
+good bad 
+bad bad bad bad`
+
+abc
+// Template literals {temple_variables}
+x1 = 45
+y1 = 999
+console.log(`${x1} and ${y1} sum is`, x1+y1)
+//  similar to Python Languages. 
+
+value = `
+Template: They serve as templates for generating strings. Instead of building strings through concatenation and manually adding variables, template literals provide a way to define a string structure with placeholders for dynamic content.
+
+Literals: The term "literal" refers to a notation for representing a fixed value in code. Template literals
+`
+value
+
+// 6. Destructring assignment in JS like Python 
+
+let [x,y] = [45,67]
+x
+y
+
+// 6.1. Object Destrcuturng in JS 
+
+let ob = {
+  "name": "ajay yadav",
+  "db": "Kathmandu"
+}
+
+let {name, db}= ob
+name
+db
+
+//7. Star Value assignment like in Python 
+
+let [a1,b1, ...rest]= [4,5,2,3,4,5,4,444,5]
+a1
+rest
+b1
+
+

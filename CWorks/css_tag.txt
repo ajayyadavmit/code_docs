@@ -1,0 +1,169 @@
+Ligature fonts
+Ligatures are special characters in a font that combine two (or more) troublesome characters into one. For instance, in serifed text faces, the lowercase f often collides with the lowercase i and l. To fix this, the fi and fl are often combined into a single shape (what pros would call a glyph).
+
+
+CLI 
+RegEx can be used to move several files. 
+CLI loads Fast , does not consumes ram . 
+
+node -v // Node Version 
+$ npm -v  // NPM version 
+
+npm init  // Initilise the project with NPM 
+
+$ npm i moment   // i for install package:: moment 
+
+
+Header File >> Only declare the Function, Variables. BUT NOT Define it. 
+
+C file >> ALl the defintins of files are here.. 
+
+header file, you can declare multiple times from several sources files but PRAGMA_ONE include only 1 time in the Code for COMPILATONS. 
+
+
+$ objdump -t a.out    // SYMBOL Table of COMPILED OBJECT CODE.. 
+
+
+$ strip a.out // Removes the Debugger information in BINARY for REVERSE Engineering. 
+
+$ xxd pg2 | less   // SHows the HEXA DECIMAL Format for ELF File. 
+
+ELF (Executable and Linkable Format)
+
+
+
+course.py // for the course details views... 
+
+
+html Tag 
+
+<tagName>  Contents  </tagName>
+Doctype: A Doctype or Document Type Declaration is basically the first line of code that is required when you create an HTML document. It tells the browser about the specific HTML version in which the current web page is written
+
+
+<!doctype html>  // Defines document type for HTML for webpage correction functions.. HTML 5 
+
+<head Tag>  // Provides additoinal information about web page related to META TAGS.. page title etc. 
+
+
+<header> Tag // inside the body section , that contains main header of page like LOGO, Navigation, Type of things... 
+
+ <a href="#"> Not Refresh page Just navigate to Top of page</a>  // Hash # will point to nothing. So it will remain on the same current page. Refresh page. 
+Yes, all that will do is take you to the top of the current page.
+
+
+<section >  divides the page into different sections elements </section> 
+
+<footer> have the footer elements in page </footer> 
+
+<p> Copyrights &copy; ajay yadav </p>  // HTML Reserved words  &copy    
+
+
+CSS Class & ID 
+
+Id is unique to the elemment in the Single page. You cannot have same ID to multiple elements. 
+
+Class can be applied to the multiple HTML elements. 
+
+When to use class ? 
+>>  When you need to apply SAME Style to the multiple HTML elements then use the Class Identifier. 
+
+3 ways to add style sheet to web project?
+a. Inline Style 
+b. Internal Style sheet 
+c. External style sheet 
+
+CSS Box model  
+
+    Content box
+         All content image, text, heading etc goes inside this content box
+    Padding Box 
+        Padding is used to generate space around content
+    Border box  
+        Border box is just border around content
+    Margin Box 
+        Margin generates space around the content but outside of boarded box
+
+
+Cascading Style Sheets is a style sheet language used for describing the presentation of a document. 
+CSS is independent of HTML and can be used with any XML-based markup language.
+
+HTML describes the structure of page. CSS describe the style of the webpage.
+
+
+Javascript 
+- make the client side webpage interactive. 
+- through <script> tag . alert("Welcome")
+
+        <script>
+            $(document).ready(function(){
+                alert("Welocme to Ajay page");
+            })
+        </script>
+
+
+Jquery 
+- very light weighted Javascript library. 
+
+$(document).ready(function {})   // DOllar $ sign for the JQuery Code . In the function parameter you can add CUSTOMIZED code here.. 
+
+ What is JavaScript?
+
+    JavaScript is a programming language used to  make web pages interactive.
+
+What is JQuery?
+
+    jQuery is a JavaScript Library
+    jQuery is a lightweight, "write less, do more", JavaScript library
+
+
+Bootstrap 
+- Alpha Version >> Code is currently in Test, Several BugS would be there. 
+- Beta Version >> Code is good to Use but there might be Production Bugs. 
+
+Normal Version >> Code is fully tested. Not assumed any Bugs. 
+
+
+Bootstrap’s grid system uses a series of containers, rows, and columns to layout and align content. 
+
+Bootstrap’s grid system can adapt across all six default breakpoints, and any breakpoints you customize. The six default grid tiers are as follows:
+
+    Extra small (xs)
+    Small (sm)
+    Medium (md)
+    Large (lg)
+    Extra large (xl)
+    Extra extra large (xxl)
+
+What Is Bootstrap Framework?
+
+    Bootstrap is the most popular HTML, CSS, and JS framework for developing responsive, mobile first projects on the web.
+
+Bootstrap Grid Is Made Up of 3 Things
+
+    Container
+    Rows
+    Columns
+
+
+
+The required rel attribute specifies the relationship between the current document and the linked document/resource.
+ <link rel="stylesheet" href="styles.css"> 
+
+Font awesome 
+
+To use the Font Awesome icons, add the following line inside the <head> section of your HTML page:
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+You place Font Awesome icons by using the prefix fa and the icon's name.
+
+>>> Font Awesome is designed to be used with inline elements. The <i> and <span> elements are widely used for icons.
+
+
+overlay{
+    background-color: rgba(31,31,31.0.75);   //Overlays the color of background contents data. 
+}
+
+
+

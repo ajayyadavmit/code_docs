@@ -1,0 +1,366 @@
+Path of Module in Python 
+import os 
+print(os)  # this print the ABSolute Path for the Module name in Python. 
+os.listdir()  # list the file in the directory current 
+os.getcwd()   os.chdir()  # Get current directory / Change Directory in the OS module 
+a , b = os.path.splitext(a)   # this split file name + file Extensions in the Tuple format in OS Module / Now a, b are of String types... 
+
+
+Django TRANSLATIONS languages
+
+$ $ python manage.py makemessages --all
+// Creates the .po file ( Compiled message file ) for lanaguages types... 
+
+$ python manage.py compilemessages
+// Creates the .mo File with Compiled format so that we can use the messages.. 
+
+>> Install the DJANGO - ROSETTA packages. 
+$ pip install django-rosetta 
+>> Add in the Settings.py File (Check the Documentations )
+
+*** ROSETTA is just a UI tool to edit the TRANS Translate Tag in the file *** 
+You dont need to touch the code to edit files. Rosetta can help UI translators to edit LANGUAGE types. ***
+
+### ROSETTA will provide the CODE no ## for putting the file details ###
+msgid "  "  &&  msgstr "  "  [ message_id  & message_string >> to inputting the string message there ]
+#: lang/templates/home.html:57
+msgid "Heading 01"
+msgstr "पशुपति "
+
+In Django, both .po (Portable Object) and .mo (Machine Object) file types are used for handling translations.
+.po files are human-readable text files that contain the original strings (source strings) and their corresponding translations in different languages.
+.mo files are binary files compiled from the .po files using the "compilemessages" management command or external tools like gettext.
+
+    Rosetta is a web-based translation management tool provided by Django. It allows translators to easily update translations directly through a web interface, without the need for managing .po files manually.
+    When translators make changes using Rosetta, the .po files are updated automatically. Developers can then compile the updated .po files into .mo files, which Django will use to display the translations in the application.
+
+>> Fuzzy is the Keyword in Rosetta to make a note for Translaor that these words needs REVISION..     
+
+$ python manage.py collectstatic
+>> Management Command in Django 
+
+In summary, STATICFILES_DIRS is used to specify additional directories where static files can be found, while STATIC_ROOT defines the location where collected static files will be stored for production use. Together with the collectstatic command, these settings help you manage and serve static files effectively in your Django project
+
+
+Q. Proxy function f() in python ?
+   pt = print 
+   pt("new")  # this will give the new name for print functions in python 
+
+Q. exit()  quit() function in python code >> allows you to TERMINATE the program. 
+
+Q. Tuple can be created by this way 
+        v = 1,    # this is by default tuple of value  (1, )  
+
+Q. Dependencies Injection of Code ?
+>> in Traditional Fashion, Code is Executed LINE BY Line. Even the code execution occurs line by line if there is no use. 
+>> with Dependencies injection PATTERN >> Code executed by FUNCTION PARAMETERS wise Where Parameters Values are passed & Only when Required then the Code Gets Executed here... 
+
+Q. what is first class object in python ?
+
+In Python, a first-class object is an object that can be assigned to a variable, passed as an argument to a function, and returned as a value from a function. In other words, everything in Python is an object, but some objects have special status as first-class objects because they can be manipulated like any other object in the language.
+Functions, classes, and modules are examples of first-class objects in Python. You can assign them to variables, pass them as arguments to other functions, and even return them as values from functions. For example:
+
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet_copy = greet   # Assigning a function to a variable
+
+greet_copy("John")   # Calling the function using the variable
+# Output: Hello, John!
+
+Similarly, you can pass a function as an argument to another function:
+
+DJANGO MVT (Model View Template)
+
+MVT is the Software Design Pattern. 
+Model == Database which store the data objects. Model is generated through ORM (object relation mapper )
+VIEW = View is a FUNCTION that handles the processing CODE of the User interactions. 
+
+TEMPLATE >> is the web User interface what you see in the Browser that is Render in the Web Page.
+
+JINGA Template >> Django uses the JINJA template to render the dynamic value to the html. 
+
+Admin Model : 
+
+class Article(models.Model):
+    headline = models.CharField(max_length=100)
+    pub_date = models.DateField()
+    reporterTagID = models.ForeignKey(Reporter, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.headline
+    
+        def __str__(self):
+        return f" {self.headline}  || {self.pub_date}   || {self.reporterTagID} "
+>>> You can USE the FORMATTED STRING as an OPTIONS for the DISPLAY Data In TABLE's.  
+
+    class Meta:
+        # ordering = ['headline']
+        ordering = ['pub_date']
+
+************************************************************************
+from friend.models import *
+from django.contrib import admin
+
+class articleAdmin(admin.ModelAdmin):
+    list_display = ["headline", "pub_date", "reporterTagID"]
+
+admin.site.register(Article, articleAdmin)
+
+>>>> Order of fields should be included as ( Parent Table, Child Table ) as in HIERARCHY Order's. 
+
+************************************************************************
+
+Database Table Relationship in DJango :: 
+
+1. One to One relationship 
+2. Many to One relationship (with FOREIGNKEY)
+3. Many to Many relationship (Intemediate Table will be Created by DJANGO )
+
+Fetching Data Forward and Backward Relationship 
+
+    p1 = models.OneToOneField(Person, on_delete=models.CASCADE)
+    c1 = models.ForeignKey(City, on_delete=models.CASCADE)
+    i1 = models.ManyToManyField(Interest)
+
+
+
+routing.py >> CHat web socket 
+
+Recursion v/s Iterations 
+
+Recursion is Space and Time Complexity more than Iterations. 
+Recursion uses the Function . Function are maintained inside the STACK Memory thus >> to use the RECURSION it will be MORE of time & space complexity. 
+
+TIme complexity is denoted by the Big O Notations. 
+Iterations is Linear order fashions. so the Complexity is O(n) for Iteratinos  . 
+Recurision is the 2 power of N. O(n ) increases with the complexity. 
+
+Space Mangement >> It requires more space . since the function are mainted in the stack memeory. 
+Recursioh  >> Crashes the System due to Memory problem . 
+
+Iteratins >> just CRASHES the applications ONly. So NO IMPACT in the system. 
+
+
+Q. what is the use of app.py file ?
+>> App.py file makes sure that the app created are listed in the app.py file in the appconfig. 
+How will the Python knows that some are APPS and some ARE NOT ? these is through the app.py file. 
+
+                from django.apps import AppConfig
+                class EmpConfig(AppConfig):
+                    default_auto_field = 'django.db.models.BigAutoField'
+                    name = 'emp'
+
+** You can Modify the DEFAULT field values here to any TYPE ** 
+
+Q. What is use of different SHELL types in the Termnial like BSH, ZSH etc. ?
+>>  All the Different Shell Types provides the Different variables & Commands Files in the Simulators. 
+
+
+Q. What is DOT FIle ?
+DOT File helps to Generate the Database MODELLING for the Files. 
+Database Modelling are the Logically GROUP of DB Objects. 
+
+DOT File help to MAKE the DB OBjects Inter-connected way's. 
+
+Q. Generator are like a Function but with "YIELD"  keyword... Function has "Return" keyword.
+to get the output print for Generator you have to use the next(parameter) function 
+
+        def gen(value):
+            a,b = 0,1
+            while True:
+                c = a + b
+                if c < value: 
+                    yield c 
+                    a = b
+                    b = c
+                else:
+                    break
+                
+        generator = gen(10)
+        print(type(generator))  ## it shows the type of object as Generator's... < class Generator >
+        print(type(gen),"function types") ## it shows the type of object as function < class Function > 
+
+
+Q. what is cursor in the database ?
+    Cursor is the Exact Pointer to the Data in the database table. with cursor you can have the data on hand for your purpose of executing. 
+
+
+Q. why django translation replaces gettext() with  gettext_lazy()?
+    In Django, the use of gettext_lazy() instead of gettext() is recommended for several reasons. Here are a few key reasons for using gettext_lazy() in Django translations:
+
+    Lazy Evaluation: gettext_lazy() provides lazy evaluation of translation strings. This means that the translation will only be evaluated and resolved when the string is actually used or rendered, rather than at import time. Lazy evaluation improves performance by deferring the translation until it is necessary, reducing unnecessary overhead.
+
+    Deferred Translation in Template Rendering: When translating strings in Django templates, using gettext_lazy() ensures that translations are deferred until the template is rendered. This is important because the translation is context-dependent and may vary based on the current language or other dynamic factors.
+
+    Compatibility with Translation Utilities: gettext_lazy() is compatible with various translation utilities and tools used in Django, such as Django's internationalization framework and management commands like makemessages and compilemessages. It ensures that translations are correctly extracted and compiled during the localization process.
+
+Q. What is XHR in youtube ?
+    In the context of YouTube, XHR stands for XMLHttpRequest. XMLHttpRequest is a JavaScript API that allows client-side web applications to send HTTP requests to a server and receive responses. It enables the exchange of data between a web browser and a server without requiring a full page reload.
+
+    YouTube utilizes XHR requests extensively to fetch and update data asynchronously, providing a dynamic and responsive user experience. When you interact with various elements on YouTube, such as liking a video, commenting, or loading additional content through pagination, XHR requests are made behind the scenes to send data to the server or retrieve new data.
+
+    For example, when you click the "Like" button on a YouTube video, an XHR request is made to the YouTube server to update the like status of the video. Similarly, when you scroll down a YouTube page and new videos or comments are loaded, XHR requests are used to fetch the additional content without refreshing the entire page.
+        
+
+Q. List the Django Package Hierarchy ?
+
+In Django, the package hierarchy organizes the various components of the framework and its built-in apps into a structured directory layout. The following is a high-level representation of the Django package hierarchy:
+
+```
+django/
+├── contrib/
+│   ├── admin/
+│   ├── auth/
+│   ├── contenttypes/
+│   ├── sessions/
+│   └── ...
+├── core/
+│   ├── management/
+│   └── ...
+├── db/
+├── forms/
+├── http/
+├── middleware/
+├── shortcuts/
+├── template/
+├── test/
+├── urls/
+├── utils/
+└── ...
+```
+
+1. `django.contrib`: This package contains various built-in Django applications and features that can be included in your project by adding them to the `INSTALLED_APPS` setting. Some notable packages inside `django.contrib` include:
+   - `admin`: The Django admin interface for managing models and data.
+   - `auth`: Provides authentication-related functionalities like user management and permissions.
+   - `contenttypes`: Framework for handling content types in a flexible manner.
+   - `sessions`: Handling user sessions and session data.
+
+2. `django.core`: This package contains the core components of Django that provide the fundamental functionality of the framework. It includes various subpackages like `management` for handling management commands.
+
+3. `django.db`: The database-related functionalities and ORM (Object-Relational Mapping) components are located in this package.
+
+4. `django.forms`: This package contains form-related classes and utilities for handling HTML forms.
+
+5. `django.http`: Components related to handling HTTP requests and responses are located in this package.
+
+6. `django.middleware`: Middleware components are stored in this package. Middleware allows you to modify request/response objects globally in the Django application.
+
+7. `django.shortcuts`: This package includes various shortcut functions for common tasks in Django, such as rendering templates or redirecting URLs.
+
+8. `django.template`: Template-related components, including the template engine, are located in this package.
+
+9. `django.test`: Components for writing and running test cases are placed in this package.
+
+10. `django.urls`: The URL-related components, including the URL routing system, are in this package.
+
+11. `django.utils`: Various utility functions and classes used internally by Django are located in this package.
+
+
+Q. Difference between Django and Flask ?
+
+Django and Flask are both popular web frameworks for Python, but they have different design philosophies and cater to different needs. Here are the main differences between Django and Flask:
+
+1. Level of Abstraction:
+   - Django is a full-featured, high-level web framework that follows the "BATTERIES-included" philosophy. It provides a lot of built-in features, including an ORM (Object-Relational Mapping) for database management, a robust admin interface, authentication, and more. Django aims to make it easy for developers to build complex web applications rapidly.
+   - Flask, on the other hand, is a micro-framework that provides only the essential tools for web development. It follows a "minimalistic" philosophy, giving developers more flexibility and freedom to choose components and libraries as needed. Flask is often considered a good choice for small to medium-sized projects or when you prefer to have more control over the components used.
+
+2. Size and Complexity:
+   - Due to its "batteries-included" approach, Django is larger and more complex than Flask. The Django codebase includes many built-in components, which can be beneficial for large-scale projects or when you need a wide range of functionalities out of the box.
+   - Flask is lightweight and easy to understand. It doesn't come with as many built-in features as Django, but this simplicity allows developers to add only the components they need, making it suitable for smaller projects or projects with specific requirements.
+
+
+Q.  DJANGO project structure ?
+
+As of my knowledge cutoff date in September 2021, the standard Django project structure follows a certain directory layout, which is designed to organize various components of the project. Below is an overview of the typical Django project structure:
+
+```
+project_name/
+├── manage.py
+├── project_name/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── app1/
+│   ├── migrations/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── models.py
+│   ├── views.py
+│   └── ...
+├── app2/
+│   ├── migrations/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── models.py
+│   ├── views.py
+│   └── ...
+├── static/
+├── templates/
+└── ...
+```
+
+Let's explain each component of the project structure:
+
+1. `project_name/`: This is the root directory of your Django project. The name of the directory is the name you specified when creating the project using the `django-admin startproject` command.
+
+2. `manage.py`: A command-line utility that allows you to interact with your Django project. You can use it to run the development server, create database tables, perform migrations, and more.
+
+3. `project_name/`: This is the inner project directory that shares the same name as your project. It contains the project's settings and configuration.
+
+   - `__init__.py`: An empty file that makes the directory a Python package.
+   - `settings.py`: Configuration settings for your Django project, such as database settings, installed apps, static files configuration, etc.
+   - `urls.py`: URL configuration for the project. It defines the mapping between URLs and views for the entire project.
+   - `wsgi.py`: Entry point for the WSGI (Web Server Gateway Interface) server when running your application in production.
+
+4. `app1/`, `app2/`: These are individual Django applications that you create within your project. Each app is a modular component that can be reused in different projects or included in multiple projects.
+
+   - `migrations/`: A directory containing database migration files generated by Django when you create or modify models.
+   - `__init__.py`: An empty file that makes the directory a Python package.
+   - `admin.py`: Configuration for registering models in the Django admin interface.
+   - `models.py`: Defines the data models for the app using Django's ORM (Object-Relational Mapping).
+   - `views.py`: Contains view functions that handle HTTP requests and return HTTP responses.
+   - Other files: You may add additional files for other app-specific functionalities.
+
+5. `static/`: This directory is used to store static files such as CSS, JavaScript, images, etc., which are served directly by the web server in production.
+
+6. `templates/`: This directory is used to store HTML templates for rendering dynamic content in your Django views.
+
+The Django project structure can be extended or modified as needed based on the requirements of your specific project. However, following the standard structure helps maintain consistency and makes it easier for other developers to understand and work with your code.
+
+Q.  List of Commands in Django Python Manage.py File ?
+
+In a Django project, the `manage.py` file is a command-line utility that provides access to various Django management commands. These commands allow you to perform a wide range of tasks related to your Django project, such as creating database tables, running the development server, managing database migrations, and more. You can execute these commands using the following syntax:
+
+```
+python manage.py <command>
+```
+
+Here are some common Django management commands available through `manage.py`:
+
+1. `runserver`: Starts the development server, allowing you to test your Django application locally. By default, the server runs on `http://127.0.0.1:8000/`.
+
+2. `startapp <appname>`: Creates a new Django app with the given `<appname>`. Apps are modular components that encapsulate different functionalities in your project.
+
+3. `makemigrations`: Creates new database migration files based on the changes you've made to your models. Migrations help synchronize your database schema with your models.
+
+4. `migrate`: Applies pending database migrations, updating the database schema based on the changes specified in migration files.
+
+5. `createsuperuser`: Creates a superuser account for the Django admin interface. You'll be prompted to enter a username, email, and password for the superuser.
+
+6. `shell`: Starts an interactive Python shell with your Django project's settings loaded, allowing you to interact with your models and data.
+
+7. `collectstatic`: Gathers all static files from your apps and copies them to the `STATIC_ROOT` directory for serving in production.
+
+8. `test`: Runs all the test cases in your Django project.
+
+9. `startproject <projectname>`: Creates a new Django project with the given `<projectname>`. This is typically used to start a new Django project from scratch.
+
+10. `dbshell`: Launches the command-line database shell for the database specified in your project's settings.
+
+11. `showmigrations`: Lists all the migrations and their statuses for your apps.
+
+12. `check`: Checks for any issues and potential problems in your Django project configuration.
+
+

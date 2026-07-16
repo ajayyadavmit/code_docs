@@ -1,0 +1,25 @@
+urls.py 
+	        path('tdelete/<int:pk>/',TeacherDelete.as_view(), name="tdelete"),
+
+
+Views.py
+
+	from django.views.generic.edit import DeleteView
+
+	class TeacherDelete(DeleteView):
+	    model = TeacherModel
+	    success_url = '/tcreate/'
+
+
+HTML
+	<body>
+	  <p>Are you sure ?</p>
+	  <form action="" method="POST">
+	    {% csrf_token %}
+	    <input type="submit" value="Delete">
+	    <a href="{% url 'tupdate' teachermodel.id  %}"> Cancel</a>
+	  </form>
+	</body>
+
+
+	

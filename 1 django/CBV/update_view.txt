@@ -1,0 +1,28 @@
+
+
+Models.py
+
+  admin.site.register(Teacher, TeacherAdmin)
+
+  @admin.register(TeacherModel)
+  class TeacherModel(admin.ModelAdmin):
+    list_display = ['name','salary']
+
+  class StdForm(models.Model):
+    def get_absolute_url(self):
+      return redirect("/succsess/")
+
+
+
+Views.py
+from django.views.generic.edit import UpdateView
+
+  class TeacherUpdate(UpdateView):
+      model = TeacherModel
+      fields = ['name', 'salary', 'experience']
+      form_class = 
+      template_name = 
+      success_url = "/"
+
+
+

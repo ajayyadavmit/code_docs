@@ -1,0 +1,42 @@
+JSON is JAVASCRIPT OBJECT 
+Key Value pairs 
+Double Cotes " to be used". 
+true false ( javascript )
+
+data.json file
+        {
+        "name": "ajay",
+        "marks": [45,34,45], 
+        "is_admin": true, 
+        "license": null, 
+        "shopitem": ["oil", "rice","dal"],
+        "country":{
+          "name": "nepal",
+          "capital": "kathmandu"
+        }
+
+        }
+
+
+browser COnsole Windows 
+
+    myjson =`{
+        "name": "ajay",
+        "marks": [45,34,45], 
+        "is_admin": true, 
+        "license": null, 
+        "shopitem": ["oil", "rice","dal"],
+        "country":{
+          "name": "nepal",
+          "capital": "kathmandu"
+        }
+
+        }`;
+        a = JSON.parse(myjson);
+        a;
+        a['name'];
+        a['country']['capital'];
+        a['marks'];
+
+
+

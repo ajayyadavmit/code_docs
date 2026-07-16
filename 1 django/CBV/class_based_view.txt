@@ -1,0 +1,83 @@
+CBV has advantages of INheritance of Class OBjects. 
+	Code Better ORganized here. 
+	> All features can be done in CBV like FBV. 
+
+	The django.views.generic package in Django provides a collection of class-based views (CBVs) that aim to simplify the implementation of common web development tasks. The primary objectives of the django.views.generic package include:
+
+	    Reduce Boilerplate Code:
+	        The generic views provide reusable views that handle common patterns, allowing developers to avoid writing repetitive code. For example, views for displaying a list of objects, handling forms, or performing CRUD operations.
+	    Enhances the Concept of OOP features 
+
+
+
+Urls.py 
+
+		urlpatterns = [
+		    path("home/",home, name="home"),
+		    path('chome/',Myhome.as_view(name ="AMAN"), name="chome"),
+		    path('sub/',SubMyhome.as_view(), name="subcl"),
+		    path('render/',Student.as_view(), name='render'),
+		    path('form/',TeacherForm.as_view(), name="form"),
+		    path('parameter/',parameter,{'args':'home.html'}, name='funcparameter'),
+		    path('cparameter/',cparameter.as_view(template_name="home.html"), name='cparameter'),
+
+		]
+
+Views.py
+
+from django.views import View
+from django.http import HttpResponse
+
+		# Create your views here.
+		def home(request):
+		  print(" I am VIEW")
+		  # Get the current date and time
+		  current_datetime = datetime.now()
+		  # a = 1/0
+		  # Display the current date and time
+		  print("Current Date and Time: ", current_datetime)
+		  return render(request, "home.html", {'dt': current_datetime})
+
+
+		class Myhome(View):
+		  name= "ajay"
+		  def get(self, request):
+		    # return HttpResponse("VIEW HOME HERE ")
+		    return HttpResponse(self.name)
+		  
+		class SubMyhome(Myhome):
+		  def get(self,request):
+		    return HttpResponse(self.name)
+
+		class Student(View):
+		  def get(self, request):
+		    return render(request, "class.html", {'render':"Rndered values"})
+		  
+		from .forms import Teacher 
+
+		class TeacherForm(View):
+		  def get(self, request):
+		    form = Teacher()
+		    print("Inside GET")
+		    return render(request, "class.html", {'form': form})
+		  
+		  def post(self, request):
+		    form = Teacher(request.POST)
+		    if form.is_valid():
+		      name = form.cleaned_data['name']
+		      salary = form.cleaned_data['salary']
+		      print(name, "====", salary)
+		      # form.save()
+		      return render(request, "home.html")
+		    else: 
+		      return HttpResponse("Form not Valid")
+
+
+		def parameter(request, args):
+		  args =args
+		  return render(request, args)
+
+		class cparameter(View):
+		  template_name = ''
+		  def get(self, request):
+		    return render(request, self.template_name)

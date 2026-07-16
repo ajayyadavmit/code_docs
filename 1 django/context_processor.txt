@@ -1,0 +1,69 @@
+Built-in Context Processors
+Django provides several built-in context processors that are commonly used:
+
+	django.template.context_processors.debug: Adds variables related to debugging.
+	django.template.context_processors.request: Adds the request object to the context.
+	django.contrib.auth.context_processors.auth: Adds user, perms, and messages to the context.
+	django.contrib.messages.context_processors.messages: Adds messages from the messages framework.
+	django.template.context_processors.i18n: Adds translations to the context.
+	django.template.context_processors.media: Adds MEDIA_URL to the context.
+	django.template.context_processors.static: Adds STATIC_URL to the context.
+	django.template.context_processors.tz: Adds time zone information to the context.
+
+
+How to Use Context Processors
+1. Define a Context Processor
+A context processor is simply a Python function that accepts a request object and returns a dictionary.
+
+
+# myapp/context_processors.py
+
+def example_processor(request):
+    return {
+        'example_variable': 'This is an example variable'
+    }
+
+
+2. Add the Context Processor to Settings
+You need to add your custom context processor to the context_processors option in the TEMPLATES setting in your settings.py file.
+
+# settings.py
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+                # Add your custom context processor here
+                'myapp.context_processors.example_processor',
+            ],
+        },
+    },
+]
+
+
+3. Access Context Variables in Templates
+Once you have defined and added your context processor, the variables it returns will be available in all your templates.
+
+
+<!-- example_template.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Example</title>
+</head>
+<body>
+    <p>{{ example_variable }}</p>
+</body>
+</html>
+
+
+

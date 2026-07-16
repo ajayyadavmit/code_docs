@@ -1,0 +1,1048 @@
+Software Architecture is at the Highest Level of Designing the Software Product solution. Architecture includes infrastrucure Server, Backend COde running at Server, Front End Code running at the User machines and several different end points Devices Platforms. 
+
+Design Pattern is at lowest Level of Code that comes for developer writing code efficiency way's. How we organize the code so that it is easier to Refactor/ maitain easiness. 
+
+Software Architecture is about Assembling various Component of Code and how we Modularize the Code and COmmunication between those components. 
+Design Pattern is how we write the code for the better ways. 
+
+some of design patterns are >> MVC (MODEL VIEW CONTROLLER )  MVT (Model View Template) 
+model === for data storing 
+View == for calling Functions() which helps to Send Data's to function. 
+Template == for Displaying at the User Page's (HTML, CSS, JavaScript) 
+
+
+Difference between MVC and MVT
+The main difference between MVC and MVT is that in a Model View Controller pattern, we have to write all the control specific code. But in an MVT, the controller part is taken care of by the framework itself.
+
+Let me explain this with an example. Imagine you have to display a list of books you have in a library, stored is a table named books. In MVC architecture, you have to write the code to fetch the list of books from the database, write the presentation layer (I am talking about HTML, CSS), map it with a URL and send it to the user.
+
+But in frameworks like Django (It uses MVT architecture), you don't have to write any code related to fetching data from the database and mapping it with the URL. All these activities are handled by the framework itself. The only thing that you have to do is to tell the framework what data should be presented to the user (Books table). The framework will then create a view based on the data and send it to the user.
+The classic MVC pattern works by managing the state of an application. When a user performs an action or makes a request, an action in the Controller is called. The Controller then either tells Model to make changes and update the View or returns a View based on a Model. Hence we can say that the View is controlled by the Controller and Model.
+
+However, MVT takes a slightly different approach. When a user makes an HTTP request, the corresponding view performs a query on the Model and collects the result set from the Model. The View then fills the result in a template and sends it to the user.
+
+
+Data Structure  
+DS is the way to organize the data in the system. We can arrange the data as per our requirements ways. 
+
+Data Structure are of 2 types. Built-in DS &&  User - Defined DS 
+
+Built-IN data Structure 
+    List 
+    Tuple
+    Dictionary
+    Set
+
+User Defined Data Structure 
+    Stack 
+    Queue
+    Linked List (Single LL, Double LL, Circular LL )
+    Tree
+    Graph
+    Max - Heap ( Root Node is Greater than Child Node )
+    Min - Heap ( Root Node is Minimum than Child Node )
+
+
+Operations on the Data Structure are 
+    Insertion 
+    Sorting
+    Searching 
+    Deletion
+
+These Operations are performed in the data types to arrange the data in specific structure i.e. is called Data Structure.
+Cost of these Algorithms in the different Data Structure can be computed in 2 ways. 
+a. Space Complexity >> How much Space it Consumes in the data structure ?? 
+    >> These space cost can be calculated in different ways. E.G. -- Space can be Calculated with RECURSIVE function. 
+    >> Recursive Function takes the Cost of space more in the MEMORY of the Computer... 
+b. Time Complexity >> TIme is the factor of the Searching the data that is arragned in the data structure. 
+TIme complexity is calculated with the Big O factor. Big O factor takes only the Highest Order of Time in a FUNCTION. 
+
+Big(O) = function(Time_Factor(f(n)))
+Big O has several types of Values 
+O(1) = It is always the constant values of the time taking even if the number is increased. Time is always CONSTANT here. 
+O(n)  >> Time factor is with respect to the number of variables here. Time increases as per the number is increased here. 
+O(n2)  >> Time increases with the Square function of the Time Variables here. 
+O(n3)   >> Time increases with TRIPLE Factor with the number of variables here.. 
+
+Rules for big O () notations
+1. keep FASTEST Growing Term. 
+    y = ax + b 
+2. Drop the Constant Values 
+    Drop "b" 
+3. Now the Final Formula for Big O notations Big(O) = O(n)
+
+size(100) elements = 0.22 milliseconds 
+size(1000) elements = 0.23 milliseconds 
+
+Thus here the Time complexity is CONSTANT Values i.e.   O(1)  Big Oh!! Order of 1 === Time Complexity Values.. 
+
+def abc(list,eps, index):
+    pe = list[index] / eps[index]
+    return pe
+
+Thus we see here that EXACT number is transmitted to the LIST values with INDEX values to calcualte here. 
+Time remains same 
+>> Here INDEX is the CONSTANT value that is Supplied to the LIST DT; thus the Order of Time Complexity is CONSTANT i.e.   O(1)  
+
+with For loop append the O(n) 
+with INdex >> O(1)
+
+O(n2)  Time COmplexity of Order of N Square i.e. 2 values >>
+
+
+The fastest possible running time for any algorithm is O(1), commonly referred to as Constant Running Time. In this case, the algorithm always takes the same amount of time to execute, regardless of the input size. This is the ideal runtime for an algorithm, but it’s rarely achievable. 
+
+Algorithmic Examples of Runtime Analysis: 
+Some of the examples of all those types of algorithms (in worst-case scenarios) are mentioned below: 
+
+    ▪ Logarithmic algorithm – O(logn) – Binary Search. 
+    ▪ Linear algorithm – O(n) – Linear Search. 
+    ▪ Superlinear algorithm – O(nlogn) – Heap Sort, Merge Sort. 
+    ▪ Polynomial algorithm – O(n^c) – Strassen’s Matrix Multiplication, Bubble Sort, Selection Sort, Insertion Sort, Bucket Sort. 
+    ▪ Exponential algorithm – O(c^n) – Tower of Hanoi. 
+    ▪ Factorial algorithm – O(n!) – Determinant Expansion by Minors, Brute force Search algorithm for Traveling Salesman Problem. 
+
+b. SPACE Complexity 
+>> This SPACE complexity analyzes the amount of SPACE consumed by the Algorithms when executed. 
+ Two aspect is there for SPACE Complexity 
+    1. Recursive vs Iterative Function 
+        Recursive consumes more space than Iterative . 
+    2. as the INPUT size "n" grows >> then the algorithm PERFORMANCE is analyzed here. 
+
+    Algorithm interms of WROST - to - BEST performance in terms of SPACE Complexity..  
+
+    ▪ Ideal algorithm - O(1) - Linear Search, Binary Search,
+    Bubble Sort, Selection Sort, Insertion Sort, Heap Sort, Shell Sort.
+    ▪ Logarithmic algorithm - O(log n) - Merge Sort.
+    ▪ Linear algorithm - O(n) - Quick Sort.
+    ▪ Sub-linear algorithm - O(n+k) - Radix Sort.
+
+Two Factor f @Space @Time Complexity are OPPOSITE and END Point Factors where there is TRADE OFF in the algorithms. 
+
+Analysis of Algorithms: 
+
+# Python program to findtime complexity for single for loop
+a = 0
+b = 0
+# declare size
+N = 5
+M = 5
+# This loop runs for N time
+for i in range(N):
+	a = a + 5
+# This loop runs for M time
+for i in range(M):
+	b = b + 10
+# print value of a and b
+print(a, end=" ")
+print(b)
+
+***
+Here the 1st loop runs for N time so O(N)  and second loop runs for M time so O(M) 
+and the calculation processing is CONSTANT factor so O(1). 
+Thus the Time Complexity is O(N) + O(M) + O(1) === O(n) factors 
+
+
+Big Oh Notiation is used for both the Time and Space Complexity. Both of these 2 factors uses the same approach for MEASURING the SPace and TIME complexity. 
+
+Constant Factor >>  O(1)  -- This is CONSTANT Factor of the NOtations . 
+with INput Size "n" >> O(n)  -- As the input grows thus the Big OH Time and Space Complexity Grows there.. 
+Space Complexity increases with the Temporary Variables created in the Function Program. 
+
+Time Complexity measures the TIME TAKEN To Execute the pRogram . whereAS 
+Space complexity measures the amount of Memory consumed by the program. 
+
+Time Complexity is measured by the LOOPING Factor (for / While Loop )
+Space Complexity is measued by the variables creations Factor in the Program. How much Temporary variables you create in a Program and How those Variables are used in the program. 
+
+Space COmplexity has the Factor of 
+1. Variables created inside program >>Assinging Variables 
+2. Calling of Function (recurivse / internal call in program )
+3. Creating New Data Structures in the program . 
+
+SPACE Complexity === Total SIZE of the INPUT's in the Algorithms === Input Size + Auxillary Space 
+Auxillary Space >> means Space consumed by the "function" , "return" keyword's. 
+Auxillary Space would be MORE and MORE if there is RECURSIVE call to the Function's.. 
+Space COmplexity can be calculated with BYTES . 
+Graph for SPACE COmplexity can be drawn with ( X-axis == input size ("n")  Y-axis == BYTE's SIZE  )
+
+TIME Complexity  === Total TIME taken to EXECUTE Algorithms. 
+
+Data Structure SAVES things in the MEMORY whereas v/s  ALOGRITHM takes ACTION in the Memory. 
+and you use Big OH O to determine the BEST COurse of Action to Determine the values in the Memory for Data Structure and Algorithm Actions. 
+
+Operators 
+
+infix operators and operands eg :        a + b + (4 -5 )
+postfix operors             eg:          a + b  >>   ab+    
+
+Operator Precedence and associative 
+
+Precedence ? Which Operator should be evaluated First. as PRIORITY ... part... 
+
+If operator has SAME precedence then we will check the ASSOCIATIVITY..
+ASSOCIATIVITY tells how the expression should be evaluated i.e.  L to R   /   R to L order... 
+
+Uniary Operator >> Requires only 1 operands 
+
+Binary oprator >> requires 2 operands 
+Expression >> Combination of the operator & Operands.. 
+
+Operator Precedence and associativity is very critical for Programming Langauge since it helps to Scan Program easily. 
+like the function () parenthesis operator has Higher precedecne and it helps to arragne the program. 
+
+# Precedence of or & and
+meal = "fruit"
+
+money = 0
+
+if meal == "fruit" or meal == "sandwich" and money >= 2:
+    print("Lunch being delivered")
+else:
+    print("Can't deliver lunch")
+
+*** Even the Money is 0 , the results comes to be TRUE ***
+** role of operator PRECDENCE (priority part)  ** 
+
+Most of Binary operators have left-to-right associativy. 
+Exponent has Right-to-Left Associativity. 
+
+
+Data Strucuture (DS )
+
+DS is the way for Arranging, organizing data so that it can be MANIPULATED, ACCESS easily. 
+2 factors are there time and space complexity for data structure. 
+
+Several Data Strucutre are there - 
+Array , stack , queue, single linked list, double linked list, Tree, Graphs, Directed / Non Directed Graphs 
+
+
+Storage 
+
+RAM vs |||  Persistent Storage 
+RAM is FAST .eg:: browser variables Cache , let a, b, c 
+
+Persistent Storage >> Image, Video , Audio Files stored in the Memory CPU. 
+
+Big OH's O(n)
+Time v/s Input_Size(n)  >> Tells about the Big OH's Factors. 
+O(1) -- Flat Line , Does NOT care about INput SIze here. MOST EFFICIENT Algorithm. 
+O(n)  -- Linear Curve , As the input size grows thus the Time factors grows here. 
+Python Program - Constanct Time for LIST Access , List Index Insert values. 
+
+Avearage Case -- Wrost Case -- Best Case ( time and Space Factors ) taken an Account of Big OH's ... 
+
+TIme COmplexity 
+with the MATRIX of dimensions 3 X 3 >> there is Nested Loop's three 3 times... for loop ... 
+    - you will iterate it 3 times FOR loop in the row by row order's dimension's. 
+
+Big O helps to know the EFFICIENY of the algorithm. 
+Efficiney of algorithm can be analyzed through TIME & SPACE complexity. 
+TIME complexity >> helps to denote the TIME Factor Taken to execute the algorithm ( with INPUT SIZE Grow's)
+Space Complexity >> helps to determine the SPACE factor taken to execute algorithm ( with INPUT size Grow's )
+
+Algorithm >> is the STEP by STEP to Solve the SOlution Problems.. 
+
+DYNAMIC PROGRAMMING === RECURSIVE Programming 
+    >> Dynamic programming is the approach to solve Problem with BASE_CASE first 1st then reaching the CHILD-SOLUTION . 
+    for eg- to climb up 5th stairs the BASE_CASE would be no == 5 ( for stairs ) and reach to CHILD_SOLUTION. 
+    >> Every STEP you take a DECISION in DYNAMIC programming. 
+    >> You have the BASE Case and you take a DECISION as per the Base Case to solve the problem. 
+    >> MEMORIZATION of FUNCTION Values are there for the DYNAMIC Programming. You get to MEMORIZE the values of the function. 
+
+Recursion is the TOP DOWN APPROACH for the function calls and FILLING the values in result array. 
+
+Dynamic Memorization is the BOTTOM UP Approach where you FILL the function values with LOWEST MOST Values.. 
+>> YOu create an ARRAY where you FILL UP the Values and Previous Called Functions here. 
+>> Dynamic Programming LETS you to STORE The results Values >> this Helps to REDUCE TIME COMPLEXITY >> EXPONENTIAL to Linear Values. 
+
+OPTIMIZATION problem >> Is the Findout the MINIMUM or MAXIMUM Values... 
+
+Greedy Method >> you have PREDEFINED approach here.. So the decision is taken by the Predefined apporach while traversing the path from Node A to Node B. 
+But in the DYnamic programming >> you don't have predefined approach. DP traverse through all the PATH's and find the FINAL Solution to problem. 
+
+
+Data Structure is the way to organize DATA's so that data can be accessed effectively and efficiently. 
+
+Q. WHat is algorithm analysis ?
+Algo Analaysis is the THEORITICAL implication of the STEPS performed to certain Tasks with OPTIMAL uses of RESOURCES EFFICIENCY. Efficiency 
+is related to the usages of time and space resources. 
+
+In Terms of Algorith analysis, there are generally TWO approach for algorithm's. 
+    a. Iterative approach >> LOOP way's (for, while loops) , with this iterative approach >> it goes one by one elements in ITERATIVE Fashion. 
+    b. Recursive approach >> Calling itSELF the function >> i.e. (that. is. ) in RECURSIVE fashion ways. 
+
+Q. What is Better Algorithm ?
+    Good Algorithm focus on : 
+    > Faster ( Less Time for Execution ) - Time Complexity 
+    > Less Memory - Space Complexity
+    > Easy to Read 
+    > Less Line of Code LOC 
+
+Q. Types of COmplexities ?
+    > TIme Complexity 
+    > Space Complexity 
+
+
+
+Q. Why Good Algorithm Matters ?
+    Algorithm depends upon the SOLUTION of the problem... 
+
+suppose for the graph mapping you have stored in the 
+    a. Matrix Form 
+        [
+            [0,1,0,1],
+            [1,0,0,0],
+            [0,0,1,1],
+            [0,0,0,0]
+        ]
+    b. List Form  >> Sparse Graph ( To Save Memory Space )
+        [
+            [2,4],
+            [1],
+            [3,4],
+            []
+        ]
+    Q## Check if EDGES exists in Graph?
+        Ans:  for checking of the EDGES exist, MATRIX algo is Faster than list. 
+    Q## Find Neighbours in the Graph ? What Nodes are you Connected to ?
+        ANs:  with the LIST Form it is easy since it is directly written
+    Q##  Sparse Graph vs Dense Graph ?
+        Ans:  With SParse graph LIST form is better since less data are stored. 
+                with Dense graph MATRIX Form is better since it is easy to RETRIEVE elements. 
+    
+Q. what is Hash FUnction ?
+
+Hash Function reduces the BIG CHunks of data to the Small Size. 
+MOd of 10 .. Divide the Number by 10 digits >> store the Reminder value. 
+
+567 Mod 10  = 7 
+in COLLISON form, uses the LINKED LIST LL values. 
+
+for Insertion >> NOde will be inserted first and mapped to the last . 
+For Insertion >> Time Complexity is O(1)
+FOr searching >> Time Complexity is O(1)
+
+Data Structure (DS) is the subject of the organizing and Managing data in the system. 
+Organing affects searching, inserting, deletion, arrangement of the datas. 
+
+In PYTHON , we can have 2 types of Data Structure (DS). 
+a. Built-IN's data structure (4) 
+    >. List 
+    >. Tuple 
+    > Dictionary 
+    > Set  
+
+b. User Defined data structure 
+    > stack
+    > Queue 
+    > linked List 
+    > Tree 
+    > Graphs 
+
+a.1. LIST
+    List is collection of elements within square brackets []
+    list() Constructure 
+    list can be NESTED  ( useful for the Matrix forms of data's )
+    list can be MUTABLE ( can be deleted , inserted, changed )
+    Postive / Negative Indexing. 
+
+a.2. Tuple 
+    Tuple elements are enclosed within the Parentheseis () 
+    Tuple can have single elements with COMMA sign  ( 4,)
+    tuple() constructor 
+    Tuple are IMMUTABLE. It can't be changed DATA's. 
+    Tuple is FASTER than LIST. 
+    if values needs to be CONSTANT for the program life >> then it is better to use TUPLE. No More accidential data modification in Tuple DS. 
+
+a.3. Dictionary 
+    Defined using Key-values pairs using Curly braces { }
+    Dictionary KEY can be of any IMMUTABLE Objects ( string, number, Tuples ) . You can NOT assign LIST data-type in the KEY form.
+    d1 = {"name":"ajay", "n1": "kbkb", "n1": 345343, (4,5):"new", 5: "five" }
+    Dictionary are UNORDERED data type. So you can NOT access elements using INDEX list list / tuple. 
+    DUPLICATE KEYS in dict data will retain only the Last key element. 
+    thus dictionary data matches with the different ordering. 
+    dictionary cannot be accessed with INDEXES NO. 
+
+        l3 = [4,5,6]
+        l4 = [5,4,6]
+        l5= [5,4,6]
+        print(l3 == l4)
+        print(l5 == l4)
+
+        d3 = {"np" : "nepal", "in": "India"}
+        d4 = {"in": "India", "np": "nepal"}
+
+        print(d3 == d4)
+
+    Dicitonary is MUTABLE object. So you can access using d["key_Name"]
+    del d["key_Name"]  for deleting the objects in Dictionary... 
+
+    Dictionary can be Nested Order. you can access with the KEY parameters in NESTED order.   
+        d5 = {'country' : {"np" : {"3": "KTM", "2" :"Madhesh pradesh"}}}
+        print(d5['country']['np']['2'])
+
+a.4.  SETS 
+    Defined using CUrly Braces {} 
+    use SET() constructor for empty set since {} empty means dictionary. 
+    set("iuteraldkd")  s2 = {5,4,6 }   s1 = {4,4,4,5,6}  >> Removes DUPLICATE Part of data's. 
+
+    set is MUTABLE. you can ADD Delete Elements in set. 
+    set is Unordered data collections. So you cannot use INDEX to access Data in Set. 
+    print( s2 == s1 )  >> Returns  "TRUE" since the data elements are unordered and Matched. 
+    set can have IMMUTABLE objects inside like Tuples   s4 = {4,4,5,5,(3,4,4,5)} 
+
+    Set cannot be accessed using INDEX since it is unordered data. 
+        use of Loop FOR to access
+        use of "IN" opertor to know data present in set. 
+
+
+
+USER DEFINED DATA structure in python 
+
+a. STACK 
+    Addition or Removal of items always takes place at the Same End ( BASE / HEAD ). from BASE elements are placed, HEAD elements are OUT there... 
+    Ordered collection of item 
+    It is First In Last Out (FILO)  or Last In First out ( LIFO) 
+
+    Operations in Stack 
+        1. Push  >> append() 
+        2. Pop   >> pop() 
+        3. Peek or top ( checks the top most elements there in Stack ... ) >> with index no # [-1]
+        4. isEmpty  (Checks whether the Stack is empty or Not Empty)  >> len() == 0 or not Stack 
+
+        Stacks can be used to REVERSE STRING >> String can be reversed easily with the First In Last Out operations. 
+        even the Function Call there in the Stacks... 
+        Stack are BackBone of Data structure. Reverse String Push and POP .. 
+        expression Evaluation and Expression Conversion .. like infix to Prefix , Browser Arrow button . 
+
+    Stack in Python 
+    Push >> append 
+    Pop >> pop() method in Python 
+    Operations are Peformed in the Same END here. So it is Last In First Out (LIFO) or FIrst In Last Out (FILO) order. 
+
+    Stack can be implemented 
+    1. Collection -> Deque() class 
+
+        for deque method, it is same as List method. 
+        Push Deque >> append() 
+        pop Deque >> pop() method can be used... 
+        >> all the method of DEQUE() Class are SAME as of LIST append, pop, index methods.. 
+
+    2. Queue Module -> lifoQueue() Class 
+        lifoQueue(maxsize= ##)  >> maxsize for the Lifo QUEUE is there in the Stack... 
+        Push operation >> put() method 
+        for pop operation >> get() method 
+        
+b.  Queue Data Structure 
+        Queue DS is Linear Data Structure where element's are INSERTED from one End and Removed from Other End. 
+        Queue uses both the end of the Data structure. 
+        Queue follows the First IN First Out (FIFO) / Last In Last Out (LILO) principles. 
+
+        >> Adding data portion of Queueu is called >> BACK / REAR / TAIL of queue. 
+        >> removing data portion of queue is called >> HEAD / FRONT of queue. 
+        Enqueue >> Enqueue is the process of Adding Elements in the queue.  >> append () method
+        Dequeue >> Dequeue is the process of Removing elements from the queue.  >> pop (Index NO) method
+        isfull 
+        limit to queue 
+        isEmpty conditions. >> not operator to check ( not queue)
+        Element present at Front / Rear Position . Use INDEX values to detect Position in queue. 
+
+        Uses: 
+        > Used where  you want to process 1 data in chain at 1 time. eg: image uploading.. 
+        Enqueue >> append()  >> insert(index_no, object)
+        Dequeue >> pop()  >> pop(0) index no 
+
+    . Queue can be implemented using Modules 
+        1. Collections Module >> Dequeue method () 
+        appendleft 
+        pop
+        append 
+        popleft 
+        not queue >> To check if queue is Empty or NOT 
+
+        2. Queue module >> queue(maxsize)
+
+        3. Priority queue >> Queue is a Linear data structure that works on the First in First Out Methodology. Here the data 
+        items are assigned with some PRIORITY number's. if the two data is of same priority then it works with the order inserted numbers here. 
+
+        lowest element >> Low Priority 
+        Highest element >> highest priority 
+
+        a. List class >> Helps to sort() element and remove the elements in queue. 
+        >> Take a LIST Element >> Append data to the list element >> SORT() the data here... 
+        after sort you can use the pop() or pop(-1) index values. 
+
+        b. PriorityQueue module from >> Queue >> Module. 
+            >> Here by defualt the elmeent are inserted as per the numbers.. 
+
+        c. PRIORITY QUEUE can be implemented by using the TUPLE inside List. 
+        l = [] 
+        l.append((1,"one"))   >> 1 is the priority and other index is the VALUE.. 
+
+c. Linked List (LL) 
+        Linked List (LL) contains following things 
+        Node >> contains ( Data + reference values )
+        Reference values >> NULL or Address of another "NODE" element. 
+        HEAD >> 1st Node of Linked List(LL) 
+        TAIL >> last Node of Linked List (LL) 
+        >> Linked List is a DYNAMIC Data strcture. so the size of linked list is not Fixed. 
+        Since it is dyanmmic thus it is not stored in continous memory locations. 
+
+        Benefit of Linked List 
+        > Insertion and Deletion is O(1) in the Linked list. 
+        > No need to change the Shift of values in the linked list. 
+        > linked list can be used to implemnt the Stack, queue, graphs . 
+
+        Disadvantage: 
+        > takes Extra Memory space in LL since Each Node contains the Reference ADDRESS. 
+        > No Random acess is possible here since TRAVERSAL of node in LL is required. 
+        Linked List types are - 
+        a. Singly Linked List 
+        b. Double linked list 
+        c. Circular Linked List 
+
+        Add Insertion at following places: 
+            1. Begining
+            2. End
+            3. In Between 
+
+        Adding Elements at the Begining of the Node: 
+        Steps: 
+        1. create Node ( Node contains : Data and NULL address )
+        2. change new Node ( contains to Head reference )
+        3. Change Head Reference
+
+        Adding Element at END 
+        1. Create Node ( Data & NULL address )
+        2. Point the Last Node of LL to the Newly created Node 
+
+
+ Types of DS 
+
+ 1. Linear DS 
+Linear means arranging in terms of data in terms of some Order's. 
+- Traversal of all  data items in Single Run 
+- Stack, QUeuue, 
+- Only 1 Level in the linear dS.
+
+ 2. Non Linear DS 
+- Not arranged in the sequential orders.. 
+- Tree & Graph 
+- Not all data items are TRAVESERED in a Single run. 
+- No Sequential 
+- No Idexes.. 
+- Multiple LEVELS of elements & Depth in data strcuture. 
+
+Q. Why Data Structure Tree is called as Non-Linear DS?
+ Tree DS has a Physical shape of ROOT, branches, Leaves .. 
+ ROOT lies at the BELOW Ground SOIL Level. 
+ Tree is relationship between NODES. 
+ Every Nodes are connected by Edges and Weight there... 
+ NOde (Data & address Reference ) .. Tree has Several Nodes there with the Hierarchical Orders. 
+ Parent >> Child Node's Relationship is there.... 
+ Edges & Weight is there in the Tree... 
+
+
+Tree Data Structure is the Doubly Linked List data structure. Left child | Key | Right Child .. 
+Key contains the data values. 
+Left Child contains the Left child of Tree. 
+Right Child contains the Right child of Tree. 
+Tree is Non Linear DS. Tree traversal is from linear path ways. 
+
+
+
+
+Doubly Linked List 
+
+Insertion ( at Start, at End, at Middle values )
+Deletion ( at Start, at End, at Middle values )
+Traversal ( going through linked list ) 
+
+NOde ==== 3 values ( data, pref, previous reference,  nref >> next reference value's ) 
+3 values in a Node ( pref, data, nref ) >> Node() class... 
+
+
+head None None 
+Node [pref, data, nref ] values here... 
+
+
+new_node.nref  = head 
+1stnode.pref = new_node 
+
+GRAPH data strcuture can be created using DICTIONARY and LIST options. .
+List stores the values of Nodes in the Graphs where it makes the traversal operations.. 
+Dictionary is the complete struacutre of the Graph data types... 
+
+Graph >> you can go from one to another NODE by multiples Paths. 
+Tree >> you can go from one Node to another Node by only 1 Path operations. by only 1 path operaitons... 
+
+Graph | Tree >> Thus Ticket Prices are ways for the Graph directions... 
+
+*** Approach to SOLVE PROBLEM *** 
+
+1. Re - State the Problem. 
+2. Identify the Input and Output Parameters and Data Format's. 
+3. Write the Soluiton in English. 
+4. Identify the Complexity of the solution with Data Structure DS knowledge of TIME & SPACE , Big O notations O(1) constant, O(n)  >> increases with n number objects,  O(n2)  inreases TWICE Complexity with the n no objects inputs.
+5. Re-Factor the Problme Solution with general approach to solve the problem..
+
+DS Knowledge to solve problem 
+
+Stack
+Queue
+SIngle Linked List 
+Dobule Linked List 
+Circular Linked List 
+Linked List >> Sequence of Data Structure but stored at different Memory locations.. 
+Array >> Stored at the continuous memory locations... 
+Double / BOth Ended Linked List Field.. 
+Linked List contains Node >> Data  Ref fields... 
+SIngle Linked List ( Data | Ref Values ) 
+Tree DS ( Tree is in Hiearchical order Tree has 3 types left_child Data Right_child ) values... Left_child contains Pointer to the LEFT Side of Node. Right Child contains pointer to right node. Data is Value. 
+Tree has only way to Reach Leaves. Tree ROOT has only 1 way to reach Leaf Node. You cannot Reach from 2 paths to the leaves node here. 
+
+Graph DS >> Graph is the you cna reach to Nodes from the Multiple Path structure. Graph can be created using DICT and LIST functions in python. 
+
+Graph >> List & DIcT function. 
+
+
+
+
+Requirements 
+
+1. Functional 
+
+2. Non Functional 
+> Scalability 
+> Daily Active users 
+> Concurent 
+> performance 
+> Storage Capacity 
+Latency >>> READ to DB should be Faster (<1s)  WRITE is fine.. 
+
+
+High level Design .. 
+
+Lot of Auxillary Services >> like authentication 
+
+Units Time & Space  
+Time ( s / ms / microseconds )
+
+space (byte, bytes, Kilobytes, MegaBytes, )
+>> 1s  === 1000 miliscenc  
+
+Latency Number in terms of Accessing the Data from the DISK Types.. 
+
+L1 Cache  /  L2 Cache / Main Memory  / Disk Reference Access / primary storage 
+
+system design >> Hardware >> software >> latecnyc >> Components Building BLOCKS of system there... 
+
+CIRCULAR LINKED LIST CLL
+ circular linked list is a linked list where the last node points to the first node, forming a circular loop. This data structure has several use cases:
+
+    Implementation of circular buffers: A circular buffer is a data structure that uses a fixed-size buffer, where the oldest data is overwritten by the newest data once the buffer is full. A circular linked list can be used to implement a circular buffer by linking the last node to the first node.
+
+    Circular navigation: In certain applications, it is useful to have a circular navigation, such as a slideshow or a circular menu. A circular linked list can be used to represent the items in a circular order, allowing for easy navigation through the items.
+
+    Resource allocation: In certain systems, resources may need to be allocated in a circular manner. For example, in a round-robin scheduling algorithm, tasks are assigned to resources in a circular order. A circular linked list can be used to represent the resources and their allocation order.
+
+    Music playlists: A circular linked list can be used to represent a music playlist, where the last song points to the first song, allowing for continuous playback.
+
+
+Single Linked List SLL 
+    A singly linked list is a fundamental data structure in computer science that consists of a sequence of nodes, where each node stores a value and a reference to the next node in the sequence. In Python, singly linked lists can be implemented using classes and instances, where each instance represents a node in the list.
+
+    One use of singly linked lists in Python is to implement dynamic data structures that can grow or shrink in size at runtime. Unlike fixed-size arrays, singly linked lists can accommodate a variable number of elements and can be resized as needed, which makes them useful for implementing certain algorithms and data structures such as stacks, queues, and hash tables.
+
+    Another common use of singly linked lists in Python is to implement graph algorithms, where nodes are represented as vertices and edges are represented as pointers to the next nodes. Singly linked lists can also be used for representing sparse arrays, where most of the elements are zero and only a few non-zero elements are stored in memory.
+
+Double Linked List DLL 
+    DLL is a set of DS that contains pointer to the forward and backward nodes element. DLL can be useful for the music playlist >> forward and backward Songs can be accessed. 
+    Cache implementation is used to find the least accessed element of nodes and fast accessed element of node. 
+    Browser History can be maintained in the forward > and backward < arrow access features. 
+
+Levels of Memory access in Computer ... 
+Processor > L1 Cache > l2 Cache > RAM memory size > Secondary Storage Size ...
+
+Types of Data Structure 
+a. Linear (Sequential)  
+    Stack, Queue comes in Linear DS. 
+    Traversal of Data Items can be in SIngle run. 
+    Single Level in Linear DS. 
+
+b. Non - Linear DS (Un-sequential DS)
+    Tree , Graph
+    Cannot be Transerved in Single Run
+    Multiple Levels in the Non Linear DS 
+
+Tree DS: 
+    Family Tree. Organization strcture in Real world. 
+    Non Linear DS, Multiple Levels are there... 
+    Tree is collection of Nodes and every Node is connected by Edges and it may have or May Not Childerens.. . 
+    Tree contains Link or Reference to Childrens... NOde >> connected by EDGES >> Node ( Data | Values ) 
+
+    Tree Words 
+    Tree is a RECURSIVE data structure. i.e. we have BASE Condition of (Leaf nodes ) and every subtree is Tree itself. 
+    a. Node 
+    b. Root Node -- TOp most node of Tree , It is origin of Data Strcutre . has only 1 Root node. 
+    c. Edge / Link - link between 2 Tree Nodes. 
+    d. Parent Node / Parent - It has Branches to the Other Nodes.. Parent Node has Linkage to other 2 Nodes.. 
+    e. Sibling Node - if node belongs to Same Parents is Sibling node. 
+    f. Leaf node or External Node OR Terminal Node - Node which does not have any child. 
+    g. Internal Node - Node having at least 1 child is internal Node. 
+    h. Path - Sequence of Node and Edges is Path.. from Node A to Node D >> Path is >> A --- b ---c -- D. 
+    i. Degree of Node Tree - How many Childrens does Nodes Have >> Degree of Tree..
+    j. Level of Node - Level starts from Root Node == 0 
+    k. Height of Node - Height of Node is the LONGEST Path to the Node name. 
+    l. Depth of Node 
+
+    Root Node can be used to traverse to any other node. It is Root node since it is Root origin of tree. 
+    N node  then Edges No == N -1 edges are there. 
+    Every Child Node has a Single 1 Parent but Parent can have Multiple Children's. 
+    Tree data Structure is used to Tree, Sub Tree, 
+
+Tree and Graph... 
+
+    Tree are nothing but a RESTRICTED type of Graph data structure DS. Tree has a ROOT Node and from the ROOT Node >> it has Several Child's. 
+    Every Tree is a Graph but not all Graph's is a Tree. 
+    Tree is Sub-Set of Graph. Graph can be collection of Vertices and Edges . 
+    Graph G = ( V, E ) 
+    Vertices = { A, B, C, D, E, F }
+    Edges = { } Unordered Collections items are there in Graphs... 
+
+    Graph Data Structure can be used in the Suggestion of Friends suggestion in FB. Friends suggestion in FB. 
+
+Graph Categorization based on the Direction >> Types of Graph >> 
+
+Graph Direction >> Directed graph  &&  Undirected Graph... 
+Based on weight 
+Weighted Graph >> can be KMS, Distiance, Cost price... 
+UnWeighted Graph >> there is no Weight assigned to the graphs... 
+cycle , Uncuclel grpah .. cyclic grpah comes to the same 1st positions values.. 
+
+Tree is Uncyclic graph. It has Direction and from these direction it reaches from 1 node to the another node's... 
+
+#  None and False Values. 
+    None can be used to signifiy that there is no values in the variables. for example - Function with not any return types will have None Values... 
+
+
+Pre Order  ROOT >> LEFT >> RIGHT Nodes 
+In Order   Left >> ROOT >> RIGHT Nodes 
+Post Order   Left >> RIGHT  >> ROOT Nodes.... 
+
+Binary Tree >> Has 2 Nodes at Max 
+
+Binary Search Tree >> 
+    >> No Duplicate ELements 
+    >> SET Concept in the python 
+    >> Elements are in the ORdered List i.e.  Left Side of Node is always Smaller in Number than the Right Side of Node... 
+    >> BST is especial form of the Tree that has ordered number in the left side SMALLER than RIGHT side Node Values. 
+    >> Binary Search Tree >> You reduce the Search Complexity by HALFVES.. 
+    >> Binary Search can be implemented using the Binary Search mechanism where the Right sub tree has Greater value than Root Node. Left sub tree has Less values than Root Node. This helps to implement Sorting mechanisms Faster in Binary Search Tree. 
+    >> through RECURSIVE mechanism, it tries to implement the SEARCH features in the HALVES time frame in BST. 
+
+    Traversalling Binary Search Tree has 2 Techniques to Search. 
+    1. Select any vertex 
+        a. Explore all the Adjancent Edges at Once.  ( Breadth First Search BFS )
+        b. Select any near by 1st Edge and then do the Traversal Operations in Depth.  ( Depth Frist Search )
+
+    a. Depth first Search ( Apply the RECURSIVE mode for Traversal Operation's in BST ) 
+         Where do you PUT your ROOT node ... 
+    1. Pre Order Traversal >> Root, Left , Right Node ... 
+    2. In Order traversal  >> Left, Root , Right NOde... 
+    3. Post Order Traversal  >> Left , Right, Root Node... 
+    DFS is like a STACK ds  where you go on keeping the vertex edges in the Stack Data Strcture DS. 
+
+    b. Breadth First Search 
+    BFS is like a Level Node level.  you traverse each Vertex at each Level first there..
+    Data Structure are kept in a QUEUEUE. 
+
+
+DIJKSTRA algorithm 
+    >> to find the shortest path between the Vertex. 
+    > here the shortest path is the Minimization problem.. these minimization solution help to find the optimal solution of the problem. 
+    >> Minimization cost. 
+    >> can be applied to both the weighted and Unweighted Graphs there. 
+
+    Approach used in the Dijkstra algorithm 
+    > Start with any Vertex. 
+    > find the distance and cost associated to reach the end point of Vertex. 
+    > Assume the End point cost is infinity sign.. 
+    > now replace the cost of infinity with the adjancent vertex cost.. 
+
+    programming Approach 
+    > Take a List [] visited_Node 
+    > take a List with [] Un_visited_node ( you can put the Unvisited Node here in the List )
+    > Map a Table with the values of Current_node, Distance, Previous_Node... 
+
+Graph Use Cases
+    >> Friend Suggestion in the Facebook. You are freind of someone so that might be cases other might be freind of someone. 
+    >> Flight / Bus Route Journey map... You can find the destination flight through particular routes in the Grpah database. 
+    The cost associated in the flight routes can be help to find out the Minimum Cost pattern through Dijkstra algorithm mecahnisms... 
+
+    you can implement the graph data stracuture in python through 
+    node of pairs >> can be represented by TUPLES () tuples concept.. here tuples won't change at all for the values... 
+
+SEARCH & SORT are commonly used algorithm in the CS. 
+
+    Searching Algorithm: 
+    1. Linear Search : 
+        in the linear search, you iterate over each element in the DS (array, list) and then find out the element. COmplexity of Time Search O(n)... 
+        Imagine you have million of records then you will iterate over several elements in the search mecahnisms... 
+
+        Wrost case >> Searching Last Element 
+        Best Case >> Searching First Element 
+        No element at all. 
+        Complexity == O(n)  you iterate over each element in the linear search. 
+
+    2. Binary Search : 
+        Pre Condition >> You need to arrange the element in the Sorted order already there.. 
+        you are dividing the search Space by halfes ( n /2 ) 
+        Complexity in Binary search is log(n)   
+
+        Binary search requires the list or array to be in the SORTED order. if the list is not Sorted order then this algorithm does not work. 
+        Also might not be case for Small no of entities number... 
+
+    3. Hash Search : 
+        Hash Search can be used to transform the data to the ARRAY index number position. 
+        suppose size of array n = 11 elements 
+        then ascii value of data ( Sum of Ascii value / Divided by size of array "n") >> Modulus Remainder >> i.e. the INDEX no of array n[10]=  can be fast to access data.. 
+        Thus reduced the Time Complexity of O(1) in the array values.. 
+
+        The conversion of Hash value to the INDEX number in array is Hash Function fn(). 
+
+    4. Exponential Search : 
+        In the exponential search >> size of array is UnKnown i.e. UnBounded Array Size . 
+        List should be Sorted order .. and the size of array is unknown. 
+        you apply the Binary Search in the array. 
+        >> you DOUBLE the index number in the Exponential Search algo. 
+        Use case::: exponential search is useful in the Searching of File System in the Database. 
+
+    5. Interpolation Search : 
+        Interpolation search can be applied in the Statistical Technqiues of having GAP element to same Equality distribution level or uniformly distributed elements there... 
+        Here the Gap of Element is Uniform there.. 
+        Uniformity of data distribution then >> you can find the Correct Index Position values of the values in interpolations search techniques.. 
+
+
+
+
+
+Sorting algorithms 
+
+    1. Bubble sort:  
+    you compare the 1st element to the next elements and then keep on comparing the values. 
+    If the value is Higher then you SHIFT that element to the Right side in Array List []. 
+    Thus the Higher Element in list BUBBLED in the upper portion of the List [] and smaller element are in the 1st order positions. 
+    Time Complexity : O(n square) 
+    Space Complexity :  O(1) >> we are just keeping 1 Temporary variables in the For Loop for iterations.   
+    Iteratively working on the elements here... 
+
+    2. Quick sort: 
+        Quick sort is the DIVIDE & Conquer procedure with some PIVOT element. 
+        you choose the PIVOT element in the List and place in the right position that has Left side Less than PIVOT value and Right side Greater than Pivot value. 
+        and you keep on process RECURSIVELY there... 
+        You are putting the Partitioning schemes.. 
+        a. HOrare Partitions: 
+        Elements are >>  PIVOT,  START (counter)  ,  END (counter) 
+        you compare PIVOT with the STAT Counter element. if Pivot is > Start Counter >> then you STOP there.... 
+        >> Then you compare PIVOT with END Counter >> If PIVOT is Greater than END Counter >> Then you STOP there... 
+        Now you have Stopped at the START and END Counter . 
+        SWAPPING elements would  be there >> if the counter position items are at same INDex. 
+        Now you SWAP PIVOT element with the INDEX values. 
+
+        Benefits: 
+        Time Complexity : You have reduced the Time Complexity O(nlog n) 
+        Space Complexity: you have O(1) since only Temporary variables need to be created even if size grows... 
+
+    3. INsertion Sort
+
+    in  this sorting algorithm, you make the 
+    New Array [] with Blank document and Put the 1st element there in list. 
+    Now you pull the 2nd element from the list and compare with ALREADY present element in list. if element is LESS than already present then you insert at INDEX 0th postin or else put at the 2nd Index Position. 
+
+    You can do this << without creating a NEW ARRAY >> you can assume in the same array at 1st Postion values 
+        >> Left side of Index element === SORTED array 
+        >> Right Side of Index Element === UnSORTED array . 
+        and move the counter... 
+        >> THus the Insertion sort works here.... 
+
+    4. Merge Sort 
+        >> Merge Sort works on the technique of Sorting of 2 Sorted arrays. Here you will sort the 2 array and combine in the 1 final array list for sorted array. 
+        >> Merge sort works on Divide and Conquer rule algorithmic mechanisms... 
+            You will divide the array into SIngle  1 individual elements and then apply the sorting techniques to MERGE array data structure DS list...
+
+    5. Shell Sort ( Insertion Sort with Gap Factor)
+        >> you start with some Gap factor ( take Gap = n/2 and then n/4 then n/8 until  Gap reaches at n = 1) 
+        >> at the GAP of n =1 level; you apply INSERTION sorting technique here... 
+        >> you will come to REALISE that most of elements in LIST are already in SORTED order Form's. 
+
+    6. Selection Sort 
+        >> 1st find the MINIMUM element in the array 
+        >> insert minimum element at 1st index position ... Now you have Sorted Array (Left)  + Unsorted Array (Right) 
+        >> Now find the minimum element in the Unsorted array and SWAP the 2nd Index Position Values.. 
+        >> Now sorted array has 2 elements ( 1st index + 2nd index ) positions values... 
+
+
+CPU Scheduling algorithm for Operating System OS 
+
+CPU scheduling is the basis for the Multiprogramming OS. CPU scheduling can be done in several ways - 
+
+in the Single 1 Programming system >> for the I/O Input / Output operations, you have to WAIT for the Commands to be executed. Single processor locks the system to be running there... 
+with the Multi- Programming techniques, you make BUSY the processor that uses IDLE time frame... 
+    >> you utilize the I/O time frame with other usages there... 
+    I/O  >> leads to File Reading File Writing options there... 
+
+schedling >> you prepare the list of work task to be done.. 
+
+Process Execution begins with CPU Brust >> I/O brust 
+CPU Brust time >> time for the cpu execution .. 
+I/O Brust >> time taken for the Input Output timing frame. 
+
+wait for I/O Brust algorithms.... 
+
+Scheduler >> which process will execute after wards to execute .. 
+DisPatcher >> Module which give control to the CPU to the process that was selected by CPU scheduler.. 
+Dispatch latency >> time taken by the processor to switch between different processor.. 
+
+Processor State :
+    >> Running State 
+    >> Waiting State 
+    >> Ready State 
+
+PreEmptive CPU algorithm >> Here Pre-emptive algo will REMOVE the process if other process arrived. eg - SJFS 
+
+Non PreEmptive CPU algorithm >> Non Preemptive algo will put the new process in QUEUUE State until the running process is completly executed. 
+
+Scheduling Criteria: 
+
+CPU utilization >> metrics for CPU busy time frame. range from 0 to 100. Good range lightly system 40% to heavy system 90% of CPU Utiliation. 
+
+Throughput >> if the cpu is busy then work is being done by the system. Since the work is done by system, the process is completed. Thus Throughput is the measure of the process completed by CPU. 
+
+Turn Around Time >> Time taken by the Process Submitted to the Completely Executed is Turn Around Time TAT. 
+
+Waiting Time >> Time to be in QUEUE for the waiting state. 
+
+Response Time >> Time for the job to be done completely is Response time.. 
+
+Algorithms for Scheduling are : 
+GNATT Chart can be used for these CPU schedulign algorithm. 
+
+1. First Come First Serve (FCFS) - in the QUEUE ways where the first process to be executed in a first come ways. 
+        >> in FCFS algorithm, the process are need to be executed completely then only other process get time to execute. 
+        >> FCFS algorithm is the Non Preemptive algorithm since it does Not remove the process working there. 
+
+2. Shortest Job First Scheduling (SJFS) - the shortest process time will be executed first . Here the long process keep on waiting there.. 
+        SJFS can be pre-emptive algorithm since it does empty or remove the working process if some other process time is shorter there. 
+        >> SJFS is a type of Priority algorithm where larger the CPU Brust Time it has LOWER the priority of CPU Execution time frame. 
+
+3. Round Robin Scheduling RRS - Round robin scheudling is the a like a FCFS algorithm with TIME QUANTUM assigned for each process. 
+        >> it has Pre Emptive pattern in the FCFS algo where everyone will get's a Particular Time Frame for Scheduling algorithms. 
+        >> Circular Fashion of the Round Robin Execution of Process.  
+        >> New Process will be added in the Tail of Queue with quantum time frame. 
+
+4. Multi Level Queue Scheduling -  Here the process are CATEGORIZED so that priority of execution can be made as per categorizations. 
+        >> Foreground Process - FG process can have HIGHER priority and fast response time for user. 
+        >> Background Process - BG process have Lower prority 
+        >> Multi Level QUeue means there are MULTIPLE QUEUE as per CATEGORIZATION and scheduling will take place's within these queue's. 
+        >> Foreground Process can be scheduled by ROUND ROBIN RR algo. 
+        >> Background Process can be scheudled by First Come First Serve FCFS algorithm. 
+
+
+Graph Data Structure DS: 
+
+     >> To store graph in Computer memory, we can't use the circle and edge lines. We have to represent Nodes, Vertices and path in different way's in computer memeory for graph data structure ds. 
+     Adjancent Matrix  & Adjacent List >> Graph storage in computer 
+
+     Adjacent means connection between the NODES . whether the Nodes are connected or not. 
+     
+    Adjacent Matrix : 
+    Matrix is the representation of Rows & Columns ( R & C ) . 
+    How to represent in matrix form ?  through 1 ( connected to edges ) and 0 ( no connection at all ) 
+    >> Representation in the form of " K * K " matrix where k is number of Nodes Vertex's. 
+    Self Loop >> edge in the same loop ( A to A  >> 1 ) 
+    >> Representation would be DIfferent for the UNDIRECTED & DIRECTED graph's. 
+        >> for the undirected and Directed graph, you can store 1 or 0 for the connection's. 
+
+    Weighted Graphs
+        >> for the Weighted Graph , you can store the COST of the Edges to the Vertex's in the Graph. 
+        the cost is written in the Graph Picture's. 
+
+    the beauty of Adjacent Matrix is by looking the values in the Matrix, you can say whether it is SYMMETRIC or UnSYmmetric Graph type or WEIGHTED Graph. 
+    >> for the Symmetric graph, the value on either sides of DIAGONAL is SAME I.E. Undirected graph.. 
+
+Python Programming >> you can represent the Adjacent Matrix with the Nested List [] types where Nested List is 
+
+        Sparse Graph >> Graph with more no of Zeros ( 0) 
+        Dense Graph >> Graph with more number of 1's . that means Vertex Nodes are connected more in this Graph. 
+
+        to store the SPARSE Graph, it is not a good idea to store 0 values since it consumes the memory. Thus use the List with only those values here... 
+        or either you can use the DIctinoary Key: value pairs for storing edges. 
+
+        for the weighted graph you can use List + Tuple to stoarge.. 
+        [ (A,5) (B, 15)....]
+        or either use Ditionary for weighted graph: 
+        {
+            "A" :{ "b" : 5 , "c": 11, "d": 45},  ....
+        }
+
+Graph Operations : 
+Insertion 
+>> Vertex Addition ::: You need to 1st check whether new Vertex's is present in Graph or Not.. 
+if not present New Vertex >> then add the new Vertex in Graph. 
+>> Edge Addition :: in the Edge addition, you can check whether the connected in edge vertex( V1, v2) for the directed graph it shows the v1 >> Points to V2 there . 
+for the edge weights you can pass 3 parameters add_edge(v1, v2, weight) .. 
+
+Multiple Edges in Graph :: 
+    Multiple Edges means there are multiple path in the graph Vertex where each path has different Weight's associated to vertex. 
+    you can save COUNTER function to vertex. 
+
+Graph Traversal : 
+
+Add Node in Graph >> Node are unique in Graph. can be represented using the SET() function here... 
+set() funtion here.. 
+
+
+Binary heap data structure 
+
+Binary tree >> Tree with complete node 2 nos is complete binary tree. 
+
+Min- Binary Heap DS:  
+    Min Binary heap has KEY / Root element less than < children node value. 
+
+
+Max Binary Heap DS: 
+    Max binary heap has Key / Root element More than > children Node value's. 
+
+
+Use case of Min heap : 
+    A min heap data structure is a type of binary tree that satisfies the min-heap property, which states that the value of each node in the tree is less than or equal to the values of its children nodes. This data structure is commonly used in computer science and has many use cases, including:
+
+1. Priority Queues: Min heap data structure is commonly used in the implementation of priority queues, where elements are arranged in order of their priority. In this case, the smallest element is always placed at the root of the heap and can be retrieved in constant time.
+
+2. Dijkstra's Algorithm: Dijkstra's algorithm is a shortest path algorithm that is commonly used in network routing protocols and other applications that require finding the shortest path between two nodes in a graph. In this algorithm, a min heap data structure is used to keep track of the vertices that have not yet been visited and their corresponding distances.
+
+3. Huffman Coding: Huffman coding is a data compression algorithm that is commonly used in digital communications and storage systems. This algorithm uses a min heap data structure to construct a binary tree that represents the optimal prefix code for a given set of characters.
+
+4. Merge Sort: Merge sort is a sorting algorithm that uses a divide-and-conquer approach to sort an array of data items. In this algorithm, a min heap data structure is used to merge two sorted arrays in O(n log n) time.
+
+Overall, the min heap data structure is a powerful tool in computer science that can be used to solve a wide range of problems efficiently. Its use cases include priority queues, shortest path algorithms, data compression, sorting algorithms, and minimum spanning tree algorithms.
+
+Use case of Max - Heap: 
+
+    A max heap is a binary tree data structure that satisfies the max-heap property, which states that the value of each node in the tree is greater than or equal to the values of its children nodes. The max heap data structure is commonly used in computer science and has several use cases, including:
+
+1. Priority Queue: A priority queue is a data structure that is used to store elements with associated priorities and retrieve them in order of their priority. A max heap can be used as the underlying data structure to implement a priority queue, where the element with the highest priority is always placed at the root of the heap and can be retrieved in constant time.
+
+2. Heap Sort: Heap sort is a sorting algorithm that uses a heap data structure to sort an array of elements. A max heap can be used to implement the heap sort algorithm, where the elements are sorted in decreasing order by repeatedly removing the root element of the heap.
+
+3. Selection Algorithm: The selection algorithm is a type of sorting algorithm that is used to find the kth smallest or largest element in an unsorted array. A max heap can be used to implement the selection algorithm to find the kth largest element in the array.
+
+4. Job Scheduling: A max heap can be used in job scheduling algorithms, where jobs are scheduled based on their priority or execution time. The jobs with the highest priority or shortest execution time are placed at the root of the heap and are executed first.
+
+5. Median Finding: A max heap can be used in median-finding algorithms, where the median of a set of values is computed. The max heap can be used to store the smaller half of the values, and the median can be computed from the root element of the max heap and the top element of a min heap that stores the larger half of the values.
+
+Overall, the max heap data structure is a powerful tool in computer science that can be used to solve a wide range of problems efficiently. Its use cases include priority queues, sorting algorithms, selection algorithms, job scheduling, and median finding algorithms.
+
+

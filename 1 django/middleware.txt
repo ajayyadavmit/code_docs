@@ -1,0 +1,80 @@
+Middleware works on the ORDER OF EXECUTION in MIDDLEWARE [] List . 
+> PLUg in / PLugs OUT 
+
+> you tap the Request and may tap even the Response Patterns. 
+
+> MW Hooks works only on Class Based Middleware. 
+
+*** Middleware works properly on the Function Based View, However for the Class Based Views you need to work on extra things.... 
+
+A. Function Based Middleware 
+
+		def my_middlware(get_response):
+		  print("One Time initialization")
+		  def mwfunction(request):
+		    print("Before MW")
+		    response = get_response(request)
+		    print("After MWS")
+		    return response
+		  return mwfunction
+
+
+
+		Settings.py
+
+		# Order of Execution in a Middlewares 
+		MIDDLEWARE = [
+		'mw.middlewares.my_middlware',
+		]
+
+B. Class Based Middleware 
+
+		class Middlware_class:
+		  def __init__(self, get_response):
+		    self.get_response = get_response
+		    print("Class based Initialization")
+
+		  def __call__(self, request):
+		    print("Before CLASS CLASS")
+		    response = self.get_response(request)
+		    print("After Class")
+		    return response 
+
+C. Order of Execution of the Middleware ( MW1 >> MW2 >> Server "THEN"  Server >> MW2 >> MW1 )
+
+
+D. You can make the Request NOT REACH to the VIEW Functions by directly return httpResponse()
+
+		from django.http import HttpResponse
+
+		def my_middlware(get_response):
+		  print("One Time initialization")
+		  def mwfunction(request):
+		    print("Before MW")
+		    # response = get_response(request)
+		    print("After MWS")
+		    # return response
+		    return HttpResponse("Nikalo")
+		  return mwfunction
+
+E. Hooks available to Only Class Based Middleware . 
+
+
+  def process_exception(self, request, exception):
+    msg = exception
+    return HttpResponse(msg)
+
+
+  def process_view(request, *args, **kwargs):
+    print("This is Process View ")
+    return HttpResponse("Before View")
+    return None 
+
+   def process_template_response(self, request, response):
+   	response.context_data['name'] = "Sonam"
+   	return response 
+
+
+F. Common Middleware 
+
+APPEND_SLASH = False   

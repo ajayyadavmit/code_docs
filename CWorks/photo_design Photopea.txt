@@ -1,0 +1,166 @@
+Photopea
+GravityWrite >> For Text Generations ( ChatGPT)
+Steve.ai >> For Creating the Animations of the Text File 
+(Different Characters & Different Actions Types... ) 
+
+
+GIF making... 
+
+Through the photopea Animation Frames Commands.. 
+
+VEED.iO 
+> you can add the videos. split the Frames here.. Insert the frames here.. 
+> Have TIMINGS for the videos values.. 
+
+SRT File 
+> Sub Ripe Title Files 
+You can ADD the subtitles in the videos. 
+Subtitle helps to EASILY understand your video contents. Your videos would be understandable by audiences.. 
+Sub Titles are required to make understandables... 
+
+SRT FIle Details are ::: 
+  >> Caption No:: 
+  >> DUration ==  Start Time ( HH: MM: SS )  to END Time (HH: MM : SS )
+  >> Text (Message for the SRT Files There ) 
+
+Photo Editing Tool 
+Photopea 
+Web Apps vs Website. 
+Website can be worked on ONLINE mode only.. 
+Web apps can be worked on Offline Mode. 
+
+Only the Front End Developer part of work is required here.. Since all the work processing are done at the Front side of applications only.. 
+
+Video Editors ( Veed.IO) 
+Text Generator ( GravityWrite ) AI Tool for writing the Text based contents
+Animations Generators ( Steve.ai)  Create the ANimations Frame from the Text Based Contents 
+
+
+SCripts File :: Text to Scenes Based Contents... Scene is the basic part for the animations videos types... 
+
+
+**** You can Modify any PNG File Images in the CSS Codes ***
+
+    CodePen Home
+    CSS filter generator to convert from black to target hex color
+
+    PNG File with Transparent Background >> No Background Color Code is there. So only the LINE WIDTH is changed there... 
+
+    PNG File with Background Color >> Full Color Code is Changed Here... 
+
+
+http://127.0.0.1:8000/silk/   
+Django Debugging Tools 
+
+$ TREE Structure Files System in the NODE for UNIX  ( ROOT NODE /  ,  )
+
+chmod Calculator // Binary Digits Owner - Group - Public 
+
+
+
+
+Photopea
+
+>> TYpe in Nepali Font Numeric ( ANEK DEVANAGARI )
+
+CTRL + C  ( COpy the section of area of the IMAGE LAYER )
+
+CTRL + V ( Paste the section of Area of the IMage layer)
+
+CTRL + T ( Selection of the Layer )
+
+CTRL + D ( DEselect any TOOLS)
+
+CTRL + Z ( Previous Staate)
+
+CMD + V ( PAste Photo from Internet)
+  > Select Layer 
+  > convert to "Smart Object"
+  > conver to "RASTERIZE "
+
+
+TOols : 
+
+Magic Wind (W)
+> Hightlight AREAS >> then >> Delete 
+
+Q. Select the Different UBL text in the logo.. 
+
+color pallet use cases.. 
+
+
+
+
+Exception to be used NOT for PRogramming Error But other Unhandled situations error like ( File NOT found/ No SPace in the disk for File Saving etc...)
+
+
+Git >> Local Version Control system 
+
+Git HUB >> Hosted Cloud VCS. 
+
+
+
+
+
+
+web flow 
+
+>> Box models 
+
+PhotoPea
+
+Print >> 5000 px X 5000 px 
+DPI >> 300 DPI for printing. 
+for web , the dpi can be 72 dpi
+
+
+select tool >> Select area of pixels 
+
+CMD + D >> Deselect the Rectanguglar areas tools. 
+
+
+Shift Key press in SELECTION >> Perfect Square , Perfect Circle 
+
+CTRL + J >> Duplicate selected Layers by Lasso Tool .. 
+
+Lasso is the Free Hand tool for selecting areas in the photos.. 
+
+
+lasso Tool : 
+
+>> You can do either COPY and Paste with Lasso Tool. 
+or CMD + J ( this will make a new layers values )
+
+
+Seelction Tools ; 
+
+Rectangulare / Ellipse Select Tool >> you can select the Layers and then Move ( V) will move to any Locations.. 
+
+Layers >> are the FUN part of the Digital Paintings Tools. 
+Layers would help them to PAINT the Data in the CANVAS areas... 
+
+Lasso Select >> Free Form Select 
+Polygonial Sect >> Point Vector based selections
+Magnetic select >> Auto Detect the object Types to select 
+
+COLOR Selectios Features ... 
+Magic Wand >> To detect the COlors and Removes 
+Quick Selection >> to Remove certains colors or areas in the Pictures... 
+
+
+Crop Tool ..
+
+>> You can select certain area of the ARTBOARD image CANVAS to CROP the areas... 
+
+
+EyeDropper Tooll 
+
+select the color in the areas and you can change the colors in images.. 
+
+Dodge Tool >> for Darken the color side.. 
+
+Burn Tool >> for Lighten the Color side.. 
+
+2 color options in photopea are >> FOREGROUND color &&  BACKGROUND color ... 
+
+

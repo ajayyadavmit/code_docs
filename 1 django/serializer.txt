@@ -1,0 +1,390 @@
+Learning Philosophy 
+	Theory -- Can write theory well however lacks in Coding 
+	Code -- Can Code only without Logically Understanding 
+	Concepts - Reasoning Makes to Open 3rd Eyes for Theory & Code in Parallel. 
+
+
+API End Points:
+	API endpoint is a specific URL that provides access to a resource in your web application. Endpoints are essentially the routes defined in your application that correspond to specific views, typically handling HTTP requests (GET, POST, PUT, DELETE) to interact with data.
+
+
+Serializer
+
+	>> Serializer means Conversion of Data in different Data Structure (DS). 
+	>> API has method get, post (create), put(update), patch(update only particular data), delete similar to CRUD operations in a DataBase. 
+	>> with Python "Request" Module, you can perform these operations in a API. 
+
+# Decorators function is SIMILAR alike a Class with INheritances Features Supported. 
+
+$ python --version
+$ django-admin --version
+$ pip install djangorestframework (DRF)
+$ pip freeze > req.txt
+
+Python to JSON data  ( dumps )
+
+Json to Python ( loads )
+
+Difference between Python and Json 
+	true 
+	Double Inverted Comma (JSON) ""
+
+
+Django REST framework (DRF)
+	DRF is used to describe a component that "serializes" and "deserializes" data. 
+	The terminology comes from the process of serialization, which is the conversion of a data structure or object state into a format that can be easily stored, transmitted, and reconstructed later.
+
+
+	Serialization is the process of converting complex data types (like Django model instances, Python objects, or querysets) into a simpler format that can be easily rendered into a format suitable for storage or transmission, such as JSON, XML, or CSV.
+
+	Deserialization is the reverse process, where serialized data (e.g., JSON) is converted back into complex data types that can be used within the application (like creating or updating Django model instances).
+
+
+	Model Instances: Represent a single record in the database with attributes, methods, meta information, and relationship handling, making them complex data types.
+
+	QuerySets: Represent collections of model instances with lazy evaluation, chainability, and support for complex query construction, aggregation, and optimization, making them powerful and complex.
+
+		A Django queryset represents a collection of model instances. It is a complex data type because it is lazy, chainable, and can perform a wide range of database operations efficiently.
+
+		    Lazy Evaluation:
+		        QuerySets are not evaluated until you explicitly iterate over them, allowing efficient chaining of filters and other operations.
+
+		queryset = Book.objects.filter(author__name="George Orwell")
+		print(queryset)  # No query executed yet
+		books = list(queryset)  # Query executed here
+
+	A Django model instance represents a single record in a database table. It is complex because it contains not just the data for that record but also methods and properties to interact with that data.
+	book_instance = Book(title="1984", author="George Orwell", published_date="1949-06-08")
+
+	Model instances have methods to interact with the database, such as save(), delete(), and custom methods defined on the model.
+
+Why the Term "Serializer" in Django REST Framework?
+
+	The term "serializer" is used in DRF because it accurately describes the role these components play in the process of data interchange between different layers of an application and between different systems:
+
+    Data Conversion: Serializers handle the conversion of data structures into a format suitable for APIs and back into Python objects.
+    Validation: They provide validation mechanisms to ensure that the data being serialized and deserialized meets the expected format and constraints.
+
+
+Template 
+	template is a pre-designed, reusable pattern that can be used to generate multiple items. In the context of web development, a template provides a framework for the HTML structure of a web page, allowing you to fill in dynamic content.
+
+	Purpose: It serves as a blueprint for creating consistent web pages with a common layout and structure, where only the specific data changes.
+
+
+	Modularity: Templates allow developers to reuse common elements (like headers, footers, and navigation menus) across different pages, promoting modularity and reducing redundancy.
+
+
+Django Template Language
+
+	Django templates use a simple language for including dynamic content and control structures:
+
+    Variables:
+        Syntax: {{ variable_name }}
+        Used to include dynamic data.
+        Example: {{ user.name }}
+
+    Tags:
+        Syntax: {% tag %}
+        Used for control structures like loops and conditionals.
+        Example: {% if user.is_authenticated %}...{% endif %}
+
+    Filters:
+        Syntax: {{ variable|filter }}
+        Used to modify the value of variables.
+        Example: {{ user.name|upper }} to convert the name to uppercase.
+
+
+Serializers.py
+
+	from rest_framework import serializers
+
+	from .models import Student
+
+	class StudentSerializer(serializers.Serializer):
+	  # id = serializers.IntegerField()
+	  name = serializers.CharField(max_length=22)
+	  roll = serializers.IntegerField()
+	  city = serializers.CharField(max_length=22)
+
+	  def create(self, validate_data):
+	    return Student.objects.create(**validate_data)
+
+
+	class OrderSerializer(serializers.ModelSerializer):
+	    class Meta:
+	        model = Order
+	        fields = ['id', 'customer', 'items', 'status', 'total']
+	        
+
+Class based View CBV Serializers 
+
+	from django.utils.decorators import method_decorator
+	from rest_framework.views import APIView
+	from rest_framework.response import responses, Response
+	from rest_framework import status
+	from .models import Student
+	from .serializers import StudentSerializer
+
+	class StudentAPI(APIView):
+	  def get(self,request, pk= None, format = None):
+	    id = pk
+	    if id is not None:
+	      stu = Student.objects.get(id=id)
+	      serializer = StudentSerializer(stu)
+	      return Response(serializer.data)
+	    
+	    stu = Student.objects.all()
+	    serializer = StudentSerializer(stu, many=True)
+	    return Response(serializer.data)
+	  
+	  def post(self, request, format= None):
+	    serializer = StudentSerializer(data = request.data)
+	    if serializer.is_valid():
+	      serializer.save()
+	      return Response({'msg': 'Data Created'}, status=status.HTTP_201_CREATED)
+	    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+	  
+	  def put(self, request, pk=None, format=None):
+	    id = pk
+	    stu = Student.objects.get(pk=id)
+	    serializer = StudentSerializer(stu, data = request.data)
+	    if serializer.is_valid():
+	      serializer.save()
+	      return Response({'msg': 'Data PUT udpated'})
+	    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+	  
+	  def patch(self, request, pk=None, format=None):
+	    id = pk
+	    stu = Student.objects.get(pk=id)
+	    serializer = StudentSerializer(stu, data = request.data, partial = True)
+	    if serializer.is_valid():
+	      serializer.save()
+	      return Response({'msg': 'Partial Data  udpated'})
+	    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+	  
+	  def delete(self, request, pk=None, format= None):
+	    id = pk
+	    stu = Student.objects.get(pk=id)
+	    stu.delete()
+	    return Response({'msg': 'Deleted Data Here'})
+  
+
+FUnction Based Views FBV
+
+	from django.shortcuts import render
+
+	# Create your views here.
+	from .models import Student
+	from .serializers import StudentSerializer
+	from rest_framework.renderers import JSONRenderer
+	from django.http import HttpResponse, JsonResponse
+
+
+	def student_details(request,pk):
+	  stu = Student.objects.get(id=pk)
+	  print(stu)
+	  serializer = StudentSerializer(stu)
+	  # print(serializer)
+	  # print("#####",serializer.data)
+	  # json_data = JSONRenderer().render(serializer.data)
+	  # print(json_data)
+	  # return HttpResponse(json_data,content_type='application/json')
+	  return JsonResponse(serializer.data, safe=False)
+
+	def std_all(request):
+	  stu = Student.objects.all()
+	  print(stu)
+	  serializer = StudentSerializer(stu, many=True) #conver to Pythonic approach 
+	  json_data = JSONRenderer().render(serializer.data)
+	  return HttpResponse(json_data, content_type = 'application/json')
+
+	from .serializers import StudentSerializer
+	import io
+	from rest_framework.parsers import JSONParser
+	from rest_framework.renderers import JSONRenderer
+	from django.views.decorators.csrf import csrf_exempt
+
+	@csrf_exempt
+	def student_create(request):
+	  if request.method == 'POST':
+	    jdata = request.body
+	    stream = io.BytesIO(jdata)
+	    pythondata = JSONParser().parse(stream)
+	    serializer = StudentSerializer(data = pythondata)
+	    if serializer.is_valid():
+	      serializer.save()
+	      res = {'data': 'record inserted'}
+	      jdata = JSONRenderer().render(res)
+	      return HttpResponse(jdata, content_type = 'application/json')
+	    
+	    jdata = JSONRenderer().render(serializer.errors)
+	    return HttpResponse(jdata,content_type = 'application/json')
+
+
+Request Module in Python 
+
+	import requests
+	import json
+
+	data = {
+	    'name': 'aman',
+	    'roll': 45,
+	    'city': 'kathmandu'
+	}
+	json_data = json.dumps(data)
+	print(json_data)
+
+	r = requests.post(url='http://127.0.0.1:8000/create/', data=json_data)
+	data = r.json()
+
+	r = requests.get('http://127.0.0.1:8000/std/2')
+	print(r.json())
+
+
+
+Differences Between API Endpoints and Normal URLs:
+
+	Normal URLs: These URLs are generally used to render HTML content and serve web pages. They map to view functions or class-based views that generate HTML responses.
+
+	API Endpoints: These URLs are designed to serve data (usually in JSON or XML format) rather than HTML. They map to views that handle CRUD operations on data, providing an interface for other applications or frontend frameworks to interact with the backend.
+
+	Response Format:
+	Normal URLs: The response is typically HTML, often rendered from templates.
+
+	API Endpoints: The response is usually structured data such as JSON or XML, suitable for consumption by client-side applications or other services.
+
+Advantages of Using API Endpoints in DRF:
+
+	Decoupled Frontend and Backend: API endpoints allow the frontend and backend to be developed and scaled independently.
+	Reusability: APIs can be consumed by different clients (web apps, mobile apps, other servers).
+	Consistency: Using RESTful principles provides a consistent way to access and manipulate resources.
+
+
+
+
+What is API End Points in this url ? and what others parameters signifies ?
+	ALl Student Data :  127.0.0.1/student/
+	Specific Student data :  127.0.0.1/student/1
+	PUT:   127.0.0.1/student/1
+	patch: 127.0.0.1/student/1
+	Post: 127.0.0.1/student/
+
+
+	API Endpoints and Parameters:
+	All Student Data: 127.0.0.1/student/
+
+	Endpoint: /student/
+	HTTP Method: GET
+	Description: This endpoint is used to retrieve a list of all students. The server responds with a collection of student records, typically in JSON format.
+	Specific Student Data: 127.0.0.1/student/1
+
+	Endpoint: /student/1
+	HTTP Method: GET
+	Description: This endpoint is used to retrieve data for a specific student identified by their unique ID (1 in this case). The server responds with the details of that particular student.
+	Update Specific Student Data (Replace Entire Resource): 127.0.0.1/student/1
+
+	Endpoint: /student/1
+	HTTP Method: PUT
+	Description: This endpoint is used to completely replace the existing data of a specific student identified by their unique ID. The request should include the full updated student data in the body.
+	Update Specific Student Data (Partial Update): 127.0.0.1/student/1
+
+	Endpoint: /student/1
+	HTTP Method: PATCH
+	Description: This endpoint is used to partially update the existing data of a specific student identified by their unique ID. The request should include only the fields that need to be updated.
+	Create New Student Data: 127.0.0.1/student/
+
+	Endpoint: /student/
+	HTTP Method: POST
+	Description: This endpoint is used to create a new student record. The request should include the student data to be created in the body.
+
+
+OTHER of Main HTTP Methods
+	Method	Purpose	Safe	Idempotent	Example Usage
+
+	HEAD	Retrieve headers	Yes	Yes	HEAD /students/1
+	OPTIONS	Describe communication options	Yes	Yes	OPTIONS /students/
+	CONNECT	Establish a network tunnel	No	No	CONNECT www.example.com:443
+	TRACE	Perform message loop-back test	Yes	Yes	TRACE /students/
+
+
+Routers 
+
+	Routing in Django Rest Framework simplifies the process of mapping URL patterns to views. By using ViewSets and Routers, you can automatically generate URL patterns, reducing the amount of boilerplate code and keeping your API endpoints organized and consistent.
+	
+	### Key Concepts of Routing in DRF
+
+	1. **URLConf (URL Configuration)**: The URL configuration in Django defines the URL patterns and their corresponding views. In DRF, URLConf is extended to work with API views, making it easy to set up routes for your API endpoints.
+
+	2. **ViewSets**: DRF introduces the concept of ViewSets, which bundle together common view logic for handling a set of related views. A ViewSet can handle multiple HTTP methods (GET, POST, PUT, DELETE, etc.) in a single class, which simplifies the routing process.
+
+	3. **Routers**: DRF provides routers to automatically generate URL patterns for your ViewSets. Routers help in organizing and reducing the boilerplate code needed for URL configurations.
+
+	### Types of Routers
+
+	1. **DefaultRouter**: Automatically generates routes for the standard set of actions (`list`, `create`, `retrieve`, `update`, `partial_update`, `destroy`). It also includes an optional API root view and optional schema view for easy browsing of the API.
+
+	2. **SimpleRouter**: Similar to `DefaultRouter` but without the API root view or schema view.
+
+	3. **Custom Routers**: You can also create custom routers if you need more control over the routing process.
+
+	#### Serializers
+
+	Create a serializer for the `Student` model in `serializers.py`:
+
+	from rest_framework import serializers
+	from .models import Student
+
+	class StudentSerializer(serializers.ModelSerializer):
+	    class Meta:
+	        model = Student
+	        fields = ['id', 'name', 'age', 'grade']
+
+	#### ViewSets
+
+	Define a ViewSet for the `Student` model in `views.py`:
+
+	from rest_framework import viewsets
+	from .models import Student
+	from .serializers import StudentSerializer
+
+	class StudentViewSet(viewsets.ModelViewSet):
+	    queryset = Student.objects.all()
+	    serializer_class = StudentSerializer
+
+
+	#### Routers and URL Configuration
+
+	Use a router to register the ViewSet and generate the URL patterns in `urls.py`:
+
+	from django.urls import path, include
+	from rest_framework.routers import DefaultRouter
+	from .views import StudentViewSet
+
+	router = DefaultRouter()
+	router.register(r'students', StudentViewSet)
+
+	urlpatterns = [
+	    path('', include(router.urls)),
+	]
+	```
+
+	### Explanation
+
+	- **Models**: The `Student` model defines the structure of student records in the database.
+	- **Serializers**: The `StudentSerializer` converts model instances to JSON format and vice versa.
+	- **ViewSets**: The `StudentViewSet` bundles the logic for handling CRUD operations for the `Student` model.
+	- **Routers**: The `DefaultRouter` automatically creates the URL patterns for the `StudentViewSet`. The registered URL pattern `students` maps to the `StudentViewSet`.
+
+	### Generated URL Patterns
+
+	By using the `DefaultRouter`, the following URL patterns are automatically generated:
+
+	- `GET /students/` - List all students
+	- `POST /students/` - Create a new student
+	- `GET /students/{id}/` - Retrieve a specific student by ID
+	- `PUT /students/{id}/` - Update a specific student by ID
+	- `PATCH /students/{id}/` - Partially update a specific student by ID
+	- `DELETE /students/{id}/` - Delete a specific student by ID
+
+

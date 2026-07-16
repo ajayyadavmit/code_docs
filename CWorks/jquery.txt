@@ -1,0 +1,93 @@
+Jquery 
+    
+    $(selector).action()
+
+    A $ sign to define/access jQuery
+    A (selector) to "query (or find)" HTML elements
+    A jQuery action() to be performed on the element(s)
+
+    Examples:
+
+    $("p").hide() - hides all <p> elements.
+
+    $(".test").hide() - hides all elements with class="test".
+
+    $("#test").hide() - hides the element with id="test".
+
+
+<script>
+      $(document).ready(function(){
+
+      // jQuery methods go here...
+
+        }); 
+
+    OR 
+
+    $(function(){
+
+      // jQuery methods go here...
+
+    }); 
+
+
+
+3 types of sleector in jquery
+
+$(selector).action();
+
+1. Element selector 
+
+('p').click(function(){})
+
+2. ID selector 
+('#idP').click();
+
+3. Class selector 
+
+('.pclass').hide();
+
+// Events in Jquery === any interactions that user do with the webpages. 
+
+
+a. mouse 
+b. keyboard
+c. forms
+d. documents / windows 
+
+mouse down >> you clicked any button of mouse. 
+
+mouse Up >> you released the down button of Mouse. 
+
+ON Method >> like the Case.. 
+
+
+
+AJAX 
+//used in parallel with Backend Coding practice. 
+// Art of reloading data withouth Reloading the DOM . 
+
+$.get('url')  // AJAX GET URL 
+$.post('url')  // ajax POST Request for URL 
+
+
+a. XML HTTP Request object  (): 
+https STATUS ONLOAD () : 
+
+
+
+
+Font Awesome is designed to be used with inline elements (we like the <i> tag for brevity, but using a <span> is more semantically correct). icon If you change the font-size of the icon's container, the icon gets bigger. Same things goes for color, drop shadow, and anything else that gets inherited using CSS.
+
+
+Why <script> tags should be placed at the end of body tag?
+
+As we know that HTML is loaded and executed line by line. So, when the browser encounters a <script> tag, it loads and executes the javascript code on the spot. This may slow down the page rendering speed and thus webpage will take more time to load.
+
+Javascript is often used to manipulate DOM and add new functionality to the webpage. If <script> tag is not added at end of the <body> tag, DOM may not be ready by that time, thus preventing javascript to work on it, leading to unknown behaviors.
+
+Therefore, we should always add <script> tag at the end of the <body> tag to prevent unknown behaviors and make the webpage load faster. 
+
+
+
+

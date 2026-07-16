@@ -1,0 +1,188 @@
+1. Keyword analysis Model 
+
+2. Grade Prediction Model 
+
+3. ML Posnet Model 
+
+
+Feature Engineering >> Says which feature is important for the model and other features factors there in the data Sets... 
+
+Model >> 
+Machine Learning :: USe different engineering models 
+
+
+
+# if you want to scrap the website then you can use by multiple ways... 
+1. Use the API that is provided by the Company like Facebook Graph API tools.. . 
+2. HTML Web Scraping >> use Beautiful soap tool to get the website Raw Data.. 
+
+Reason is Website owners don't want that there website is scrapped by some other tools thats why they give API tools.. 
+
+
+Web Socket in Django Channels 
+  >> web socket protocol  ws:// 
+  web socket protocol uses the connetions . Normal Http request will Forget the session after being Done.. 
+  Web socket protocol will NOT forget the connections. It will remember the connections after being placed.. Consumer are there for the protocl WS:// 
+
+
+  
+AI Model Name # "distilbert-base-uncased-finetuned-sst-2-english" follows a hierarchical naming convention that provides information about the architecture, pre-training, fine-tuning, and language of the model.
+
+Here's a breakdown of each component of the name:
+
+    distilbert: This refers to the architecture of the model, which is based on the DistilBERT architecture. DistilBERT is a smaller and faster version of the popular BERT language model that has been distilled using a technique called knowledge distillation.
+
+    base: This refers to the size of the model. The "base" version of the model has fewer parameters than the "large" version and is faster to train and use.
+
+    uncased: This refers to the case sensitivity of the model. The "uncased" version of the model treats uppercase and lowercase letters as equivalent, which can be useful for tasks where case doesn't matter.
+
+    finetuned: This indicates that the model has been fine-tuned on a specific task. In this case, the model has been fine-tuned on the SST-2 task, which involves classifying movie reviews as positive or negative.
+
+    sst-2: This refers to the specific task that the model has been fine-tuned on, which is the Stanford Sentiment Treebank task.
+
+    english: This indicates the language of the text that the model is designed to work with, which is English in this case.
+
+Overall, the naming convention provides a clear and structured way to communicate important information about the model, making it easier for developers and researchers to understand and use the model.
+
+
+Redis REPL 
+Redis REPL stands for Redis Read-Eval-Print Loop. It is an interactive command-line interface for Redis, a popular in-memory data store.
+
+Redis uses the Key Value Pair system.. 
+Cache in the Databaseds >> Key Cache se
+
+Thorugh the PIP Library, you can use the Redis database DB Redis database to access the data from the system here... 
+
+Redis Database DB file >>>  Redis 
+
+To get the python data loaded in the HTML file you need to have the server installed in the app. To get the server, you can make use of several Framework's there.. 
+Several Frameworks will be connected to get the data from python file to the HTML index file system... 
+
+Asgi vs Wsgi server.. 
+
+Asgi server :: Fast API server ... 
+Django channels allows for the chat communications applications.. 
+
+in the TCP communication >> bind the address between the connectivity. Make sure the packets are send between orignators and receivers .. 
+
+UDP >> no problem in the loss of packets for communications signals... 
+
+Servers: 
+
+Uvicorn >> is the ASGI server for python. Asgi is the asynchrounous server in python. You can sedn the parallel concurrent request in python server datas. 
+
+Gunicorn is Server 
+NGIX acts as the Worker Process for the Load Balancer act. Here the 1st request is handled by NGINX server and then it is transferred to the GUNICORN Server and then it sends the response tot he client. 
+
+Clinet <<>>> NGIX server  <<>>> GUNICORN server.. 
+Client << to >> Server request .. 
+
+NGIX can be used to server the Static Files in the Web Server. ngix to server static file sin the web server.. Gunivron for the Scalabitiy purpose of the connectivity data... 
+ngix <<>> communicates via a SOCKET  <<>> GUnicorn server <<>> Callable objects of the Django applications.. applications.. 
+
+virtual environent application sin the system there... 
+python mnagelpy makemigraitons commands >> will create an intermediatory PY File for the server 
+python manage.py migrates  commands >> will create a Server for the PY Files system.. 
+
+bind the application to tbind the valueso fthe servers system there.. bind() functions.. 
+gunivron .socket file >> this scoket file creates a connection system there... 
+
+Vanilla Django >> Just handles the HTTP Request > Process it >> Send it back to HTTP RESPONSE Data Set's.  
+Vanilla Django uses the HTTP request / response web servers that are mapped through the VIEW Functions fns. 
+Vanilla Django uses only the http request porcotocol data types. 
+when in Django use the web socket protocol for the ws:// for client server communications >> ws://  c-s communics then we need to use other tools like NGIX (Static file caching)  GUnivcron fo the production sacalabitiy pruposes.. 
+Daphen Daphen techology for the protocol seggregrations types in DJango 
+gunicorn wsgi server http :///  daphne ws:// channel types 
+
+Django uses the directory structure to organize the applicaton in project .. it uses the DRY principles. DONT REPEAT YOURSELFVES principles to organize the COde in system.. 
+
+DRY principles... Dont Repeat yourself principles n the project here... 
+uses the DIRECTORY strcuture in prject . 
+manage.py >> all comnds 
+init .lpy >> to dient the the files in django applications python package commands 
+setting.py all setting of applications files are listed here. 
+urls .py  all the url routing of applications are listed here.. urls py 
+models .py all the data base created things are listed here
+views py function to write the code formapping mapping urls to function python ways.. 
+wsgi .py asgi.py  server side code to run the web server of applications are listed here.. the server side code is used to make th e server side apps running fast in hot reload ways.. 
+you have folllowing FOLDERs in the django project applications.. 
+apps folder >> this folder contains the list of all applications in the folder .. 
+media folder >> all the media data ( vidoes , images ) are listed here in applications .. 
+static folder >> all the static files are listed here . static tfiles are hosted for the fast network response patterns.. 
+templates folder >> all the servering of templates files are listed here .. These Templates files can be used to combine with several networks  http resonspese views... 
+
+Data analytics... 
+
+Steps ofr data analytics.. 
+1. data loading 
+2. making the data frame with pandas format 
+loading data in array with numpy functions numpy funs .. 
+Data cleanign aalyze the data with different fucntions of da head tail . once the data no are more with no values then you can drop the Null values of data fromt he dramee.. frame .. Then again analyze the data frame to see how the data looks like. 
+
+Data Cleaning >> is the ways to make data more effective towards working of databases.. 
+null not null ... 
+do the exploratory analysos of data in the frame.. 
+
+
+AI models
+
+Generative AI is a model that has uses of generating the Text based, Image based or Codex contents. 
+It uses the AI Technology to generate the mechanisms. 
+
+https://platform.openai.com/docs/introduction/overview
+
+Temperature Variables >> 
+    Setting the temperature varialbes in the AI Model will Return different Response Types Data in AI Model. 
+    If Temp == 0 then it set to return same or similar response types.. 
+    Parameter ( Temp = 0 to 2 ) 
+
+Machine Learning (ML Models) AI Models 
+ML Model == Mathematics forumla 
+Computer vision == Eye to see 
+Deep Learning == Mathematical FOrmula + Understand Self 
+Natural Language Processing NLP == Text Process, Text Understand, Text Generate There... 
+
+
+Defining a model 
+    AI Model refers to creating a mathematical or computational representation of a system, such as a neural network model for machine learning tasks. Here's a general outline of how you can define a model in AI:
+
+    Choose a model architecture: Select the appropriate model architecture based on the problem you are trying to solve. For example, if you are working on image classification, you might choose a convolutional neural network (CNN) architecture. If you are working on text generation, you might choose a recurrent neural network (RNN) architecture.
+
+    Define the model structure: Specify the layers and connections of your model. In frameworks like TensorFlow or PyTorch, you would define the model as a sequence of layers. Each layer represents a specific operation or transformation of the input data.
+
+    Set the model parameters: Configure the parameters or hyperparameters of the model, such as the number of layers, the size of each layer, activation functions, learning rates, and regularization techniques. These parameters affect the behavior and performance of the model.
+
+
+Content Creator >>> TO >>> Content Consumer ( Multi Modal Assignment) i.e Assignment using more than 1 human brain power ( cognitive, affective + Pyschomotor powers)
+
+Multimodal assignment in school refers to an assignment or project that involves the use of multiple modes or forms of communication to express and present knowledge or understanding. Traditionally, assignments in schools have often been limited to written essays or reports. However, multimodal assignments encourage students to utilize a variety of communication modes such as text, images, videos, audio, and interactive elements.
+
+  benefits of multimodal assignments in schools include:
+
+      Enhancing creativity: Multimodal assignments allow students to explore and express their creativity by combining different media and formats.
+
+      Engaging different learning styles: Students have different learning preferences and strengths. Multimodal assignments accommodate visual, auditory, and kinesthetic learners, providing a more inclusive learning experience. 
+
+
+Adaptive Questioning  with AI Tools : 
+    Simple >> Complex >> More Complex Questions. 
+
+
+Types of Django models:
+
+    Standard models: These are the most basic type of Django models. They represent a database table and are defined by subclassing the django.db.models.Model class. Standard models consist of fields that define the data types and attributes of the model's attributes, such as CharField, IntegerField, DateField, etc.
+
+    Abstract models: Abstract models are models that are not intended to be created directly but serve as a base for other models to inherit from. They define common fields and behavior that can be shared across multiple models. Abstract models are defined by setting the abstract = True attribute in the Meta class.
+
+    Proxy models: Proxy models allow you to create a different representation of an existing model without creating a new database table. They can be used to add extra methods, customized managers, or change the default behavior of an existing model. Proxy models are created by subclassing an existing model and setting the proxy = True attribute in the Meta class.
+
+    One-to-One relationships: One-to-One relationships define a one-to-one correspondence between two models. Each instance of one model can be associated with exactly one instance of the other model, and vice versa. This relationship is defined using the OneToOneField field.
+
+    Foreign Key relationships: Foreign Key relationships represent a one-to-many relationship between two models. One model has a foreign key to another model, allowing multiple instances of one model to be associated with a single instance of another model. Foreign Key relationships are defined using the ForeignKey field.
+
+    Many-to-Many relationships: Many-to-Many relationships represent a many-to-many relationship between two models. Multiple instances of one model can be associated with multiple instances of another model. Many-to-Many relationships are defined using the ManyToManyField field.
+
+
+Django Models are Abstract Model, Proxy Model in wich no table is created.. 
+    Here abstract == True 
+

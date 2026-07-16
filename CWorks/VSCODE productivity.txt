@@ -1,0 +1,167 @@
+VS Code Productivity Tips 
+
+Draw IO Diagram for class diagrams > 
+    >>  create file with extensions .drawio , .dio, .drawio.svg , .drawio.png 
+
+    >>  Create a file with extension :  .excalidraw, .excalidraw.svg or .excalidraw.png 
+
+    >> .DOT File create ( Django it helps to create an application diagram in the diagraph file...  Click on 3 dots .... Open to Preview ( to see Image ))
+    
+
+# PIn the File to Top so it wont move 
+# CMD + C / Option + MOve UP Down . YOu can put the cursor anywhere to copy paste or move line 
+
+# user Snippet Manually Create it 
+# Emmeet abbreviations for the $1 signs 
+# EMeet feature of "Balance OUT "  / " Balance IN" for selecting . KEYWORD BINDING ... 
+
+Snippet gives the predefined Code .. 
+Linter gives the Suggestive for the errors like variables not used in the Code... 
+
+keyBoard Shortcuts JSON in the VSCODE >> For Code Executions 
+*** KeyBinding.JSON  ***  This helps to create a SHort Cut in the VSCODE .. 
+    {
+        "key": "cmd+4 cmd+r",
+        "command": "python.execInTerminal-icon"
+    }
+
+"Outline" Feature in the VS CODE 
+>> Helps to Navigate directly between FUNCTION's Code Fastly... 
+
+"WOrkSpace" 
+  >> You can add any dfdf directly to WOrkspace. 
+  >> Add another New dfdf or REMOVE from WorkSpace. 
+
+Tab = 2 Space or 4 Spaces for the Indentations Mechanisms in Python Code. 
+
+GIT Hub Developer in the WEB VS CODE. 
+  >> Press  DOT (.)  in the GIT HUB Code Editor so that you can see the web views. 
+
+GIt HUB >> Add 1s to github: url to open the project 
+
+vscode.dev helps to open any files directly from browsers... vscode.dev helps to open any files directly from browser.. 
+
+
+https://vscode.dev/ 
+    >> Vs dev Dev can open any files from the browser.
+vs code Mutli selection list 
+  > Select TEXT and press key "CMD + D " . the more you select key press, it will choose the next text value's. 
+
+VS Code Select all Occurances  
+  > select key " CMD + SHIFT + L " in mac. This will select all the values in file. 
+
+VS COde ZEN Mode >> Productivity Tips for Full Screen Mode. ( ZEN Mode VsCode)
+VS COde COmment TIPS for prouductivity
+    >> Give different color for different style of Comment Code. 
+    >> Dark Green, Red, **, ? etc. style for commments tips.. 
+
+Code Productivity Tips 
+  > Declare Variable with CamelCase , Function Name , Class Name . Use appropriate naming convention for variable names. 
+  > Write Stand Alone Single Line Function. 
+
+
+HTML Div Tag Productivity VS Code 
+    > Balance Out ( CMD + CTRL + B )
+    > Balance IN ( CMD + CTRL + V )  :: Deselecting the tree values 
+
+quokka usage in VSCODe for the Javascript Code files. 
+    > you can directly run th JS File output with QUokka Code tool. 
+    > QUokka is good for the java script code execution. It executes the code in the real time enviornment fashions. 
+    > Status different COLOR for the COde Statement . eg: Red, Green color to mark show up that code is wrong with ERROR, or Executed well. 
+    QUokka exeution status with sign values Q + Execute quokka ,   Q -   Stop quokka ,  Q --  STOP all quokka file execution 
+    >> Time Machine Feature for the Javascript code >> This lets to hold the Code Status for Debugging Purposes. 
+
+    >> Wallaby Tools : QUOKKA >> helps to see the variables VALUES in this tool set. 
+    >> QUOKKA new tool widgets in the VS Code feature will help to analyze the variables in tools. 
+
+
+REPL envirnoment ( Read Evaluate Print Loop ) 
+    Repl helps to fast productivity use cases of programming aprpaoch. It is useful for the prototyping of applications. 
+    Read the code here. 
+    Evaluate the code . analyze any mistakes in the code. 
+    print the output to the user . 
+    Loop it back to run again. like a HOT Reload Button parts. 
+    Good for Exploratory programing, Data analyzis approach and Prototyping of applications.. 
+
+JS Extensions >> QUOKKA JS extension file ( Q+ Q-  Q-- )
+
+document.body.contentEditable = True # This value will makes html page contents editable directly by user. 
+
+    HTML elements 
+    sup  <super scirpts type >
+    sub <sub scripts type >
+    datalist id # < option value list >
+    TOoltip Html tag attribute : title = "" 
+
+
+jupyter notebook extension 
+    touch test.ipynb  ( interactive python notebook >> jupyter Lab Extension Notebook )
+
+PRoblme are Part of Life .. Facing Problem is ART of life... 
+
+This is too good slogan.. Life is Qualitative NOT Quantitative Research process. 
+Life gives you are LEARN from MiSTAKES and you need to improve Life and Goodness Together. 
+
+if you are NOT at PRESENT MOMENT then you can NOT enjoy life.. Living at PRESENT MOMENT is ART for life. 
+
+
+cURL  (Client URL ) to get data, to post data, to update data, to modify data's. 
+client URL cURL commands 
+
+Through cURL you can get the data from the websites... you can perform all operations thorugh cURL command. 
+GET , pOst, delete, PUT etc... 
+
+cURL http://google.com
+curl -X POST -H "Content-Type: application/json" -d '{"name": "John", "age": 30}' http://api.example.com/users
+
+client URL with dict:// protocol for accessing the dictionary type of objects in Databases db. 
+
+Use Case of cURL :  
+  > Downloading Files from InterNET. 
+  > Uploading files to internet. Supports multiple concurrency files downloading / uploading files... 
+  > Automating task with cURL >> you can get the request of webpage through CURL . check if source is alive.. 
+
+Command Meaning with DOUBLE UnderScore __ 
+    > DObule UnderScore is used as a Special Variables or Reserved Identifiers in python. __name__  __doc__ special vraible reserved identifiers in pythion language 
+    Name Manging in python .. you specify with DOuble Underscore __ variable names to Mangle / MOdify variable_name.  
+    Depnding upon Context of Programming, Dobule underscore __ variableName__ can be used in programming... 
+
+Code Runner  >> RUn any Language script through Extension Code Runner ( python, Javascript )
+
+
+VS CODE Setting 
+
+Minimap >> You can DISABLE the MiniMap settings.. 
+Tab >> You can modify the tab spaces 4 or 2 sizes for indentations.. 
+
+
+JS Variables: 
+
+_ underscore >> Used as Private variables in OOP. 
+
+$ Dollar >> used for the framework Jquery . 
+
+
+Var - Global scope
+
+let - BLOCK scope { } only. 
+let >> is more Focussed approach of code. 
+
+Const - constant variables (But we can add values in the OBject constant for array / Objects)
+
+arr1 =[45,'djf',23];
+console.log(arr1);
+arr1.push(55);
+console.log(arr1);   // Inserted the data in Arrary Object .. 
+
+typeof(variablename)   // Signifies the data Types varibles in JS. 
+
+
+C / C++ static type language since you need to mention data types before
+
+Java script is dynamic data type. 
+
+
+
+
+

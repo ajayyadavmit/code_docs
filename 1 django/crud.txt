@@ -1,0 +1,105 @@
+python manage.py collectstatic
+
+pip3 freeze > requirement.txt ( collect Packages in servers list for Virtual Environments ) 
+
+Static Files 
+    STATIC_ROOT = os.path.join(BASE_DIR,"static/")
+
+
+
+def home(request, tree):
+    if request.method == 'POST':
+        s = StdForm(request.POST)
+        if s.is_valid():
+            name = s.cleaned_data['name']
+            rn = s.cleaned_data['rollno']
+            grade = s.cleaned_data['grade']
+            fees = s.cleaned_data['fees']
+            data = Student(name=name, rollno=rn, grade=grade, fees=fees)
+            data.save()
+        p = ParentForm(request.POST)
+        if p.is_valid():
+            des = p.cleaned_data['des']
+            parent = p.cleaned_data['parent']
+            occ = p.cleaned_data['occupation']
+            data2 = Student(des=des, parent=parent, occupation=occ)
+            data2.save()
+            print(des, parent)
+
+    else:
+        s = StdForm()
+        p = ParentForm()
+
+    return render(request, "Base.html", {'std': s, 'parent': p, 'tree': tree})
+
+
+def student_detail(request):
+    s = Student.objects.all()
+    return render(request, "details.html", {'std_details': s})
+
+
+def update(request, no):
+    if request.method == 'POST':
+        s = Student.objects.get(id = int(no))
+        fm = StdForm(request.POST, instance=s)
+        if fm.is_valid():
+            fm.save()
+            return HttpResponseRedirect("/std/details/")
+    else:
+        s = Student.objects.get(id=int(no))
+        sf = StdForm(instance=s)
+        return render(request, "update.html", {'s': s, 'sf':sf})
+
+Instance Update keyword in FORMS:
+    The instance keyword in Django forms is used to bind an existing model instance to a form. This is crucial when you want to update an existing database record using a form. Here’s a detailed explanation of why the instance keyword is necessary in the update method of your code:
+
+    Purpose of the instance Keyword
+    Populate the Form with Existing Data: When a form is instantiated with an instance, the form fields are pre-filled with the data from that instance. This is useful for edit forms where you want to show the current data to the user so they can modify it.
+
+    Update Existing Records: When you save a form that has been instantiated with an instance, Django knows that it should update the existing record instead of creating a new one. Without the instance, Django would create a new record in the database.
+
+
+def delete(request, no):
+    print(request.method, "Delete Function")
+    s = Student.objects.get(id=int(no))
+    s.delete()
+    return HttpResponseRedirect("/std/details")
+
+
+HYperlinks to be defined at Front End with 
+Anchor Tags <a> # tags, # is for Section division with id 
+
+#one ( id = one )
+#two  ( id = two )
+
+
+
+Form 
+
+    <form action="" method="POST">
+    {% csrf_token %}
+
+    {{form}}
+    <input type="submit" value='submit'>
+
+    **  if the action is BLANK or "" then it processess in the SAME PAGE there.. 
+
+
+Context Manager "with" statement Block 
+
+    The with statement in Python is referred to as a "context manager" because it is designed to manage resources, ensuring they are properly acquired and released. When used for file handling, the with statement ensures that files are correctly opened and closed, even if an error occurs during the file operations. This behavior aligns with the broader concept of context management in programming, where a context manager controls the setup and teardown of resources.
+
+Context Managers in Python
+    A context manager in Python is an object that defines the runtime context to be established when executing a with statement. The context manager handles the entry into, and the exit from, the desired runtime context. This is typically done using the __enter__ and __exit__ methods.
+
+How the with Statement Works
+    When you use the with statement, the following steps are executed:
+
+    Context Management Protocol:
+    The __enter__ method is called. This method sets up the context and returns an object to be used within the with block.
+    The code inside the with block is executed.
+    The __exit__ method is called when the block is exited, even if an exception is raised within the block. This method is responsible for cleaning up the context, such as closing a file or releasing a lock.
+
+
+
+    

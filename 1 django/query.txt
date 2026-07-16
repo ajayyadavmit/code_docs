@@ -1,0 +1,101 @@
+Form Class Concept 
+  >> for Code Reusability there.. 
+  >> Form Class ( you can define several features and Inherits data there.. )
+  >> Form can be used with SERIALIZERS object. it directly acts as a API mechanic's. 
+
+View can Return Several Data types.. 
+    >> Templates can be Rendered directly..
+    >> from JSON Data ( you can use the data from backend to front end AJAX Values... )
+
+
+
+Fresh Files in Django 
+  1. Migrations File delete 
+  2. database file 
+  3. Cached Files 
+
+  >> Now the Django runs in the fresh file systems. 
+
+Logice to be added at 3 Stage's Message Hierarchy 
+  >> 1. Model -- DataBase Level directly... 
+  2. View Level -- at the Logic Code level... 
+  3. Template Level -- Hide the Field or Restrict the values to be Shown here.. 
+
+
+1. Query Set & .Query Properties (shows actual SQL Query Statements )
+
+
+Model Inheritances in Django 
+  1. Abstract Class (Meta properties )
+  2. Multi-table Inheritances ( separate Table created although Inherited)
+  3. Proxy Inheritances ( proxy = Changes the Behaviors of Modal class through META Class).. all Fields remains SAME... 
+
+  
+OneToOneField 
+  >> CASCADE -- if parents deletes then Child is deleted. 
+  >> Protect -- Cant Delete Parents. It informs to deletes Child First then only Parents... 
+  >> Reverse Case -- if Child deletes in 1 to 1 then parent should be deleted ( Here the Use of SIGNALS is used ) i.e. PreSend Signals Message from the Models. 
+
+
+def home(request):
+  std_data = Student.objects.all()
+  print(std_data) # queryset objects 
+  print(std_data.query) #property of the query that shows the actual SQL Query Executed 
+  return render(request, 'school/home.html', {'students':std_data})
+
+
+
+get() 
+  >> Uniquely identifies the Row Values... 
+  >> Can be used to identify the unique values only there... 
+
+
+
+Session id 
+    >> Server Side Storage 
+    >> URL ublcloud.me/students.aspx... 
+
+    >> Facebook ( on the server side.. where users left .... >> Tracked through Session Id's... )
+
+
+Browser Saves ( session id & Cookie Id )
+  >> Cookie Id ( on CLIENT side )
+
+UserTypes in UBL 
+  4 types of User types in UBL 
+  a. Center Admin
+  b. Teacher 
+  c. Student
+  d. Super User ( can access to all things in applications )
+
+
+QUERYSET API
+
+    In Django's QuerySet API, an aggregate() call is referred to as a "terminal clause" because it marks the end of the query chain.
+
+    Here's why it's called a "terminal clause":
+
+    Query Chain: In Django, you can chain multiple queryset methods together to build complex queries. For example, you can filter, annotate, and order a queryset in a single statement.
+
+    Intermediate Clauses: Methods like filter(), exclude(), annotate(), order_by(), etc., are intermediate clauses because they modify the queryset but do not execute the query immediately. Instead, they return a modified queryset that can be further manipulated or executed.
+
+    Terminal Clause: When you call aggregate() on a queryset, it performs a computation across the queryset and returns a single result. This is the final operation that you perform on the queryset before executing it. Once you call aggregate(), you cannot chain any more queryset methods because it produces a single value rather than a queryset.
+
+    By calling aggregate(), you're essentially saying, "I've finished building my query, now compute this aggregate value." Hence, it's referred to as a "terminal clause" because it marks the end of the query chain. After aggregate(), you typically fetch the result and continue with other parts of your application logic.
+
+
+OFFSET , LIMIT 
+
+    In SQL, OFFSET is a clause used in conjunction with the LIMIT clause to control the number of rows returned by a query and to specify how many rows should be skipped from the beginning of the result set.
+
+    Here's a basic explanation:
+
+    LIMIT sets the maximum number of rows to return in the result set.
+    OFFSET specifies how many rows should be skipped from the beginning of the result set before starting to return rows.
+
+
+
+Form POSt data::: 
+
+  make sure that the form action attribute points to the URL associated with the view you want to handle the form submission. Ensure that the view associated with the specified URL is configured to handle POST requests correctly. 
+  

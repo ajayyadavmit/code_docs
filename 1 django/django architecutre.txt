@@ -1,0 +1,146 @@
+COntext Processor Templates 
+		
+		In Django, context processors are used to make certain variables available in the context of every template. They are functions that take a request object as an argument and return a dictionary of context data that is added to the context of all templates.
+
+		Context processors in Django are powerful tools that allow you to inject global variables into the context of all templates. This simplifies template logic and reduces redundancy in your views by enabling you to define commonly used context variables in one place.
+
+		1. Define a Context Processor
+
+		A context processor is simply a Python function that accepts a request object and returns a dictionary.
+
+		2. Add the Context Processor to Settings
+
+		You need to add your custom context processor to the context_processors option in the TEMPLATES setting in your settings.py file.
+
+		3. Access Context Variables in Templates
+
+		Once you have defined and added your context processor, the variables it returns will be available in all your templates.
+
+		Built-in Context Processors
+
+		Django provides several built-in context processors that are commonly used:
+
+		    django.template.context_processors.debug: Adds variables related to debugging.
+		    django.template.context_processors.request: Adds the request object to the context.
+		    django.contrib.auth.context_processors.auth: Adds user, perms, and messages to the context.
+		    django.contrib.messages.context_processors.messages: Adds messages from the messages framework.
+		    django.template.context_processors.i18n: Adds translations to the context.
+		    django.template.context_processors.media: Adds MEDIA_URL to the context.
+		    django.template.context_processors.static: Adds STATIC_URL to the context.
+		    django.template.context_processors.tz: Adds time zone information to the context.
+
+
+Django Architecutre High level Packages 
+
+	Django provides a range of high-level modules that serve various purposes, each designed to handle specific aspects of web application development. Here’s a brief overview of some of these modules and their objectives:
+
+	### 1. `django.conf`
+
+	**Objective**: Configuration management.
+
+	- **Purpose**: Manages Django settings and configuration options.
+	- **Key Features**:
+	  - `settings`: Provides access to Django's settings.
+	  - `urls`: Helps manage URL routing.
+	  
+	### 2. `django.shortcuts`
+
+	**Objective**: Simplifying common patterns.
+
+	- **Purpose**: Provides utility functions to simplify common tasks like rendering templates and redirecting users.
+	- **Key Features**:
+	  - `render`: Combines a given template with a context dictionary and returns an `HttpResponse` object.
+	  - `redirect`: Returns an `HttpResponseRedirect` to a given URL.
+	  - `get_object_or_404` and `get_list_or_404`: Fetch objects from the database and raise `Http404` if the object doesn't exist.
+
+	### 3. `django.forms`
+
+	**Objective**: Form handling.
+
+	- **Purpose**: Manages form creation, validation, and rendering.
+	- **Key Features**:
+	  - `Form` and `ModelForm` classes: Create and validate forms based on models.
+	  - `fields` module: Provides various form field classes like `CharField`, `EmailField`, etc.
+	  - `widgets` module: Allows customization of form input elements.
+
+	### 4. `django.models`
+
+	**Objective**: Database interaction.
+
+	- **Purpose**: Defines and interacts with the database schema using Python classes.
+	- **Key Features**:
+	  - `Model` class: Base class for defining database models.
+	  - ORM (Object-Relational Mapping): Allows querying and manipulation of database records using Python code.
+	  - Model fields: Define the types of data each model can hold, such as `CharField`, `IntegerField`, etc.
+
+	### 5. `django.http`
+
+	**Objective**: HTTP handling.
+
+	- **Purpose**: Provides classes and functions to handle HTTP requests and responses.
+	- **Key Features**:
+	  - `HttpRequest`: Represents an HTTP request.
+	  - `HttpResponse`: Represents an HTTP response.
+	  - `JsonResponse`: A subclass of `HttpResponse` that returns JSON data.
+
+	### 6. `django.urls`
+
+	**Objective**: URL routing.
+
+	- **Purpose**: Manages URL patterns and routing.
+	- **Key Features**:
+	  - `path` and `re_path`: Functions to define URL patterns.
+	  - `include`: Allows including other URL configurations.
+	  - `reverse` and `reverse_lazy`: Functions to get the URL of a view by its name.
+
+	### 7. `django.template`
+
+	**Objective**: Template rendering.
+
+	- **Purpose**: Manages the rendering of HTML templates.
+	- **Key Features**:
+	  - `Template` and `Context` classes: Render templates with a given context.
+	  - Template tags and filters: Allow dynamic data insertion and manipulation within templates.
+
+	### 8. `django.views`
+
+	**Objective**: View handling.
+
+	- **Purpose**: Defines and manages views for handling web requests.
+	- **Key Features**:
+	  - `View` class: Base class for creating class-based views.
+	  - Generic views: Provide common patterns for list, detail, create, update, and delete views.
+
+	### 9. `django.db`
+
+	**Objective**: Database abstraction.
+
+	- **Purpose**: Provides a higher-level API for interacting with various databases.
+	- **Key Features**:
+	  - `connections`: Manages database connections.
+	  - `transaction`: Provides transaction management.
+
+	### 10. `django.core`
+
+	**Objective**: Core utilities and base functionality.
+
+	- **Purpose**: Contains various core utilities and base classes.
+	- **Key Features**:
+	  - `mail`: Utilities for sending email.
+	  - `management`: Command-line utilities for managing Django projects.
+	  - `serializers`: Tools for converting complex data types into native Python data types and vice versa.
+
+	### 11. `django.contrib`
+
+	**Objective**: Commonly used modules.
+
+	- **Purpose**: Provides reusable applications that are often used in Django projects.
+	- **Key Features**:
+	  - `admin`: Admin interface for managing site content.
+	  - `auth`: Authentication framework.
+	  - `sessions`: Session management.
+	  - `sitemaps`: Framework for generating sitemaps.
+
+	 Django allows developers to focus on building features rather than reinventing the wheel for common tasks.
+
+

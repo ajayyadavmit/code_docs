@@ -1,0 +1,269 @@
+Semi-Colon in Javascript
+	In JavaScript, including jQuery, it's not always mandatory to include semicolons at the end of each statement, but it's generally considered a good practice to do so. Semicolons help to explicitly mark the end of a statement and can prevent unexpected behavior, especially when code is minified or concatenated.
+
+
+SPAN INPUT NAME 
+	<input type="text" name="data" id="datainput" value="King is King ">
+
+	Name Field is used for the form to send the data to server in KEY: Value Format 
+
+	<span> Tag is very usefu when you want to put contents inside some block. Span is Inline elements whereas Div is Block or Line Level element. 
+
+jquery Functions 
+	// $(selector).action(function()call_back{  });
+
+	$("#btn1").click(function () {
+	  alert("Hellos")
+	  $("#btn2").click(function () {
+	    alert("INside butn2")
+	  })
+	})
+
+Ready Function 
+
+	$(document).ready(function () {
+	  //write your jquery code here. 
+	  // This ensures only if full HTML Page is Rendered then only Jquery runs here... 
+	  $("btn1").click(function () {
+	    alert("Good Bye");
+	  });
+	});
+
+No Conflicts 
+	// $ sign conflicts with other packages in SHort FOrm
+	jQuery.noConflict();
+	jQuery(document).ready(function ($) {
+	  // you are passing $ sign for the NO CONFICTS with other Packages here. 
+	  $("#btn1").click(function () {
+	    alert("NOw click");
+	  });
+	});
+
+Console.log == Print Statement to know Outputs
+
+	// function jQuery(selector, context)   //Non-minified Code of Javascript 
+	// function E(e, t)    //Minified Code of Javascript 
+
+	Minification is the process of removing all unnecessary characters from source code without changing its functionality. This typically includes shortening variable names, removing whitespace, and other optimizations.
+
+Selectors
+
+	Tag Selectors
+	p, h1, etc. 
+
+	ID Selector 
+	#
+
+	class selector 
+	.DOT 
+
+	Universal Selector
+	  * Asterik Sign
+
+
+
+Normal Function
+	A normal function is a block of code designed to perform a specific task. It is defined and can be called (invoked) directly within your code. The execution of a normal function is immediate when it is called.
+
+	Example of a Normal Function
+
+	function greet(name) {
+	    alert('Hello, ' + name);
+	}
+
+
+Callback Function
+	A callback function is a function that is passed as an argument to another function and is executed after some operation has been completed. It is a way to ensure that a function is not run before a task is completed but will run right after the task has completed.
+
+Example of a Callback Function in jQuery
+
+	$(document).ready(function() {
+	    $('button').click(function() {
+	        alert('Button was clicked!');
+	    });
+	});
+	In this example, the function passed to $(document).ready is a callback function. It will be executed once the DOM is fully loaded. Similarly, the function passed to $('button').click is a callback function that will be executed when the button is clicked.
+
+
+
+Slide UP slideDown() vs Windows.Maximize() 
+
+	While these functions create animations that involve vertical movement and can mimic the behavior of minimizing and maximizing, they operate within the context of the webpage's DOM (Document Object Model) and do not interact with the browser or operating system's window management functions.
+
+	For minimizing and maximizing browser windows or application windows, you would typically use JavaScript's window object methods, such as window.minimize() or window.maximize() in a desktop application context, or specific browser APIs for controlling window behavior in web applications. 
+
+Jquery Code : 
+
+
+$(document).ready(function () {
+
+  // 4 Selectors added Here 
+
+  $('p').click(function () {
+    alert("Paragraph element Selectors clicked")
+  })
+
+  $("#btn1").click(function () {
+    alert("BUtton ID Tag Clicked")
+  })
+
+  $('.btnone').click(function () {
+    alert("CLass ID clicked Here")
+  })
+
+  //Mouse Events 
+  $("#two").click(function () {
+    console.log("Single Click ")
+  })
+
+  $("#two").dblclick(function () {
+    console.log("Doubl click   ")
+  })
+
+  $("#two").mouseenter(function () {
+    console.log("mouse enter  ")
+  })
+
+  $("#two").mouseleave(function () {
+    console.log("mouse leave  ")
+  })
+
+  //Keyboard events 
+  $("#datainput").keypress(function () {
+    console.log("Key PRESS")
+  })
+
+  $("#datainput").keydown(function () {
+    console.log("key down")
+  })
+
+  $("#datainput").keyup(function () {
+    console.log("Key UP")
+  })
+
+  //Form events 
+  // Submit works on the RELOAD of Page Data by Default. 
+
+  $("#loc").blur(function () {
+    console.log("BLur Event")
+  })
+
+  $("#loc").focus(function () {
+    console.log("FOcused Events ")
+  })
+
+  //on submit button events, the full page reloads and Refreshes. 
+
+  $("#formid").submit(function (e) {
+    console.log("Submit Form data ")
+    // e.preventDefault() //This will Prevent Submit form function
+  })
+
+  //Windows Event
+  $(window).resize(function () {
+    console.log("Windows Resize ")
+  })
+  //Image action SHOW() HIDE() Toggle
+  // $(selector).show(speed, easing, callback);
+  // slideUp(), slideDown() , slideToggle()
+  // fadeIn() , fadeOut(), fadeToggle(), fadeTo()
+
+  $("#bird").click(function () {
+    $("#img-bird").hide(function () {
+      console.log("hide image")
+    })
+  })
+
+  $("#showbird").click(function () {
+    $("#img-bird").show(5000, 'linear', function () {
+      console.log("show image")
+    })
+  })
+
+  $("#togglebird").click(function () {
+    $("#img-bird").toggle(5000, 'linear', function () {
+      console.log("show image")
+    })
+  })
+
+  $("#fadeout").click(function () {
+    $("#img-bird").fadeOut(5000, 'linear', function () {
+      console.log("show image")
+    })
+  })
+
+  $("#fadeout").click(function () {
+    $("#formid").fadeOut(5000, 'linear', function () {
+      console.log("show image")
+    })
+  })
+
+  $("#fadein").click(function () {
+    $("#img-bird").fadeIn(5000, 'linear', function () {
+      console.log("show image")
+    })
+  })
+
+  $("#fadetoggle").click(function () {
+    $("#img-bird").fadeToggle(5000, function () {
+      console.log("show image")
+    })
+  })
+
+  $("#fadeto").click(function () {
+    $("#img-bird").fadeTo(5000, 0.5, function () {
+      console.log("show image")
+    })
+  })
+
+  $("#slideup").click(function () {
+    $("#img-bird").slideUp(5000, function () {
+      console.log("show image")
+    })
+  })
+
+  $("#sidedown").click(function () {
+    $("#img-bird").slideDown(5000, function () {
+      console.log("show image")
+    })
+  })
+
+  $("#slidetoggle").click(function () {
+    $("#cfluid").slideToggle(5000, function () {
+      console.log("show image")
+    })
+  })
+
+  // Get Data 
+  let value = $('#data').text()
+  console.log(value)
+
+  // Set Data 
+  $("#changedata").click(function () {
+    let value = "324324234234324"
+    console.log(value)
+    let v1 = $("#datainput").val()
+    $('#data').text(v1)
+    console.log(v1)
+  })
+
+  //css style manaipulations add class 
+  $('p').addClass('col2')
+  $('p').removeClass('col2')
+  $('p').toggleClass('col2')
+
+  // Set CSS property Single form (Key, value)
+
+  $("#btncss").click(function () {
+    $("#cssone").css("font-size", 65)
+  })
+
+  //Multiple CSS Property to be written in OBJECT Format {}
+  $("#btncssmultiple").click(function () {
+    $("#cssone").css({ "font-size": 25, "background-color": "red" })
+  })
+
+
+})
+
+

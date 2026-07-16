@@ -1,0 +1,237 @@
+JS Extensions >> QUOKKA JS extension file ( Q+ Q-  Q-- )
+
+document.body.contentEditable = True # This value will makes html page contents editable directly by user. 
+
+HTML elements 
+sup  <super scirpts type >
+sub <sub scripts type >
+datalist id # < option value list >
+TOoltip Html tag attribute : title = "" 
+
+
+Q. What is Document Object Model(DOM) ?
+Document >> HTML DOcument ROOT ELement 
+OBject >> all the Web Element are Individual Objects. 
+Model >> TREE form of Structure 
+
+DOM is technology by which you can Control all WEB ELEMENTS in webpage. You can control the HTML elements, CSS style through DOM. 
+> getElementById()
+> getElementByClass()
+> getElementByTag()
+> document.querySelector()  if ID then #  , for class DOT .  
+> querySelectorALL()  by Tag name 
+
+Q. Ways to Add JavaScript Code in the Web Page ?
+>> Javascript should be written at Bottom of HTML Page since it make sure that all your 
+Web Elements are RENDERED First >> Then Only JScript Code are Executed.. 
+
+Another Ways to add JS COde :: 
+>> Event Listener Method ## document.addEventListener("DOMCONTENTLOADED", function(){
+
+})
+>> External JavaScript Files >>-->> "DEFER" or "ASYNC"  attribute to the External JavaScript Source File.. 
+ <script defer  | async >  "Types" 
+
+JavaScript is DYNAMICALLY TYPED LANGUAGE ?
+Q. What id dynamically typed language DTL ?  
+>> Dynamic typing means that the type of the variable is determined only during runtime.
+>> DTL means compiler or assembler will understood by SELF the data Type of the variable of language. 
+for example : 
+var a = 54 // NUmeric Type 
+var a = "Name"  // String Type 
+>> Automatic Understanding by Compiler of the Data Type Variables Typed.. 
+
+Primitive Data TYpe of Java Script: 
+a. Boolean type 
+>> with the CHECK or UNCHECK values . 
+>> Boolean Value of TRUE(1 == CHECK ) or FALSE( 0 == UNCHECK )
+
+b. Undefined Type: 
+>> Here for any Value that is Declared but the variable is NOT Initialized here. So Undefined here.. 
+var a_value; // undefined here 
+alert(a_value)  //undefined 
+
+c. User Defined Data Types 
+>> Objects 
+    >> Containers of the Variables HOLDING object Data types... 
+
+OPERATOR 
+>> we need to perform Different OPERATIONS with some operator ( assignment = , addition + - * )
+
+
+Events >> are Signals
+Once you send SIGNALS >> Then there is SOMEONE to LISTEN that EVENTS... 
+
+eg: form SUBMIT, sidebar CLOSE, DOM events, CSS Transitions EVENTS. 
+    window.open()
+    window.close()
+    onkeydown() , onKeyUp(), onKeyPress()   >> Events associated with Keyword button's.  
+    focus()   document.getElementById("myText").focus();
+
+Event LISTNER example in Java Script: 
+
+<P id="one">Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ad quasi cupiditate, aperiam sunt, dolorem delectus libero sit quos quibusdam, soluta atque numquam vitae placeat voluptates laboriosam ullam iusto accusamus.</P>
+
+    <script>
+        let para = document.getElementById('one');
+        para.addEventListener('mouseover',function(){
+            alert("mouse inside")
+        })
+    </script>
+<button id="btnone" onclick="hidebtn()">show_hide</button>
+
+<script>
+let btn1 = document.getElementById('btnone');
+let para1 = document.getElementById('one')
+
+function hidebtn(){
+
+    if (para1.style.display != 'none')
+    {
+        para1.style.display = 'none'
+    }
+    else {
+        para1.style.display = 'block'
+    }
+}
+</script>
+</body>
+
+document.write("Thsi is write inside the brwoser")
+document.write("<h1>heading one</h1>")
+
+>> document.write() function lets you to write in the Browser directly. Since you are interacting with BROWSWER thus you can use the HTML tags for interacting with browser. 
+
+<script> TAG can be written at ANY PLACE. Either at the Start of <BODY> Tag or Middle of <BODY> Tag or END of <BODY> Tag. 
+It depends upon your requirements of the CODE Executions. 
+
+JavaSCript files to be INCLUDED .. 
+a. INTERNAL JavaSCRIPT File <script> TAG </script>
+b. External Javascript file ( filename.js )
+b.1.  Include External Javascript file in the BODY Section at appropriate place where you NEED it. 
+c. through CONSOLE FUnction ( it helps to PRINT The data)
+
+alert()
+windows.alert()
+prompt()
+confirm()  >> Return True or False from user 
+document.write() >> To write in the Web Page 
+document.getElementById("IDNAME").innerHTML("Write HTML CODE HERE ")
+typeof() function >> lets you TELL about the Data TYPES values in Code . 
+
+document.write()  vs windows.alert() 
+document.write let you to interact with the WEB Page. It renders the COde in the HTML document in the BROWSER. you can see in the Source Code generated. 
+
+windows.alert() is the javascript code that is RUN in the JS File. 
+
+HTML can'T be debugged since HTML is rendered at ONCE. 
+javascript file can be DEBUGGED since it helps it is script file and helps to PAUSE BREAKPOINTS.. 
+
+No Breakpoints for HTML & CSS . Since it is RENDERED at once directly... 
+
+<h1 id="content"></h1>
+document.getElementById("content").innerHTML = "THIS IS TEST"
+
+***  To WRITE THE VARIABLES VALUES ***  
+
+var a = 45
+var b = 55
+document.write(a+b,"<br>")
+document.write("a + b =  ",(a+b))
+
+
+what are Keywords ?
+keywords are those words which is KNOWN TO COMPILER / INTERPRETER . 
+
+what are IDENTIFIER ?
+Identififer words are decided by USER. 
+
+var abc = 45 
+var is KEYWORD 
+abc is IDENTIFIER 
+
+45 is the LITERALS .  Literals are the direct data type values. 
+Literals are raw values or data that are stored in a variable or constant.
+
+Data Type in Javascript 
+> number ( no INteger or FLOAT data type)
+> String 
+> Boolean 
+> object ( like a DICTIONARY data type)
+
+name1 = "abc def ighkl mnop"
+document.write(name1.toUpperCase(), name1.toLowerCase(), name1.length)
+
+Java SCript Code can be DEBUGGED only through the CONSOLE tab.. 
+var ob = {}
+data1 = {'name' :'ram'}
+document.write("    ",data1['name'])
+
+loop in Javascript 
+> if else 
+> for loop 
+
+Q. What does ==$0 (double equals dollar zero) mean in Chrome Developer Tools?
+It's the last selected DOM node index. Chrome assigns an index to each DOM node you select. So $0 will always point to the last node you selected, while $1 will point to the node you selected before that. Think of it like a stack of most recently selected nodes.
+
+You can select an element in the elements tab and switch to console tab in chrome. Just type $0 or $1 or whatever number and press enter and the element will be displayed in the console for your use.
+
+
+
+
+ANONYMOUS FUNCTION IN THE javascript >> Function without NAME but STORED in variables. 
+
+var x = function(){
+ return 'abc'
+ console.log("ANonymous function defined ")
+}
+alert(x)
+
+************************************************************
+
+
+Q. To know whether a webpage is using JavaScript variables, you can follow these steps:
+
+    Open the webpage in your web browser.
+    Right-click on the webpage and select "Inspect" or "Inspect Element" from the context menu. This will open the browser's developer tools.
+    In the developer tools, click on the "Console" tab.
+    Type "window" in the console and press Enter. This will display a list of properties and methods associated with the window object.
+    Look for any variables that start with "var" or "let" in the list. These are likely JavaScript variables used by the webpage.
+    Alternatively, you can also search for the keywords "var" or "let" in the webpage's source code. To do this, right-click on the webpage and select "View Page Source" or "View Source" from the context menu. Then, use the browser's search function (usually accessed by pressing Ctrl+F) to search for "var" or "let".
+
+
+Q. What is $ dollar in JQuery ?
+    In jQuery, the "$" symbol (dollar sign) is an alias for the jQuery function, which is used to select and manipulate DOM elements on a web page.
+
+    When you use the "$" symbol in your code, you are actually calling the jQuery function. 
+
+
+Q. Keyword EVENTS 
+CSS EVENTS Can be combined with JAVA SCRIPT through STYLE TAG in the function (). 
+
+    <form action="" id="frm">
+    <label for="">Name Details : </label>
+    <input type="text" onkeydown="document.getElementById('frm').style.background = this.value"> <br><br>
+    <label for="">Marks </label>
+    <input type="text" onkeyup="document.getElementById('frm').style.background =  this.value">
+
+    <label for="">Symbol </label>
+    <input type="text" onkeypress="document.getElementById('frm').style.background =  this.value">
+
+    </form>
+
+
+Q. what is difference between windows and document in javascript
+    In JavaScript, "window" and "document" are both global objects that are used to interact with the browser environment, but they have different roles and functions.
+
+    The "window" object is the top-level object in the browser's object hierarchy. It represents the browser window or tab itself and provides access to a wide range of properties and methods related to the browser environment, such as the current URL, browser history, and window dimensions. The "window" object is the parent object of all other browser objects, including the "document" object.
+
+    The "document" object represents the web page or HTML document currently loaded in the browser window or tab. It provides access to the content of the document and its elements, such as forms, images, and links. The "document" object is a child object of the "window" object, and it is one of the most commonly used objects in JavaScript programming for manipulating and accessing HTML elements on a web page.
+
+Q. canvas  v/s   SVG element in web Page. 
+
+    Canvas and SVG are both technologies used in HTML for creating graphical content.
+
+    Canvas is a drawing surface that allows you to create and manipulate graphics using JavaScript. It is essentially a bitmap that can be modified with JavaScript to create visual effects. You can draw shapes, lines, text, and images using various canvas methods. Canvas is great for creating dynamic graphics, such as games, data visualizations, and animations.
+
+    SVG (Scalable Vector Graphics) is an XML-based format that defines vector graphics using mathematical equations. Unlike Canvas, SVG is resolution independent, meaning it can be scaled without losing image quality. SVG is great for creating static graphics, such as icons, logos, and illustrations. It also has a wide range of advanced features, such as animation, interactivity, and accessibility.
